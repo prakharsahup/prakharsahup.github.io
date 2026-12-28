@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prakhar Sahu — AI &amp; ML Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Live Cursor FX Canvas (#1 Pixel Cross Trail + #3 Magnetic Pixel Brackets) -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Accessibility Motion & Theme Controls (top-right subtle utility) -->
+    <div class="motion-region" role="region" aria-label="Display settings">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="motion-btn theme-btn"
+        aria-pressed="false"
+        aria-label="Switch to dark theme"
+      >
+        <span class="theme-glyph" id="theme-glyph" aria-hidden="true">◐</span>
+        <span id="theme-label">Dark theme</span>
+      </button>
+      <button
+        type="button"
+        id="motion-toggle"
+        data-motion-toggle
+        class="motion-btn"
+        aria-pressed="false"
+      >
+        Pause animations
+      </button>
+    </div>
+
+    <!-- Fixed Left Sidebar Navigation -->
+    <nav class="side-nav" id="side-nav" aria-label="Page sections">
+      <a href="#work" class="side-nav-item active" data-section="work">
+        <span class="nav-crosses" aria-hidden="true"></span>
+        <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M2 1h6l2 2v8H2V1zm1 1v8h6V4H7V2H3zm1 3h4v1H4V5zm0 2h4v1H4V7zm0 2h2v1H4V9z" fill="currentColor" />
+        </svg>
+        <span class="nav-label">WORK</span>
+      </a>
+      <a href="#playground" class="side-nav-item" data-section="playground">
+        <span class="nav-crosses" aria-hidden="true"></span>
+        <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M9 1h2v2h-1v1H9v1H8v1H7v1h1v1H7v1H6V8H5v1H4v1H3v1H1V9h1V8h1V7h1V6H3V5h1v1h1V5h1V4h1V3h1V2h1V1z" fill="currentColor" />
+        </svg>
+        <span class="nav-label">SIDE QUESTS</span>
+      </a>
+      <a href="#speaking" class="side-nav-item" data-section="speaking">
+        <span class="nav-crosses" aria-hidden="true"></span>
+        <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M4 1h4v5H4V1zm1 1v3h2V2H5zM2 5h1v2h6V5h1v3H7v2h2v1H3v-1h2V8H2V5z" fill="currentColor" />
+        </svg>
+        <span class="nav-label">CERTS &amp; EDU</span>
+      </a>
+      <a href="#about" class="side-nav-item" data-section="about">
+        <span class="nav-crosses" aria-hidden="true"></span>
+        <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M1 2h4l1 1 1-1h4v8H7l-1 1-1-1H1V2zm1 1v6h3l1 1V4L5 3H2zm8 0H7L6 4v6l1-1h3V3z" fill="currentColor" />
+        </svg>
+        <span class="nav-label">ABOUT ME</span>
+      </a>
+      <a href="#contact" class="side-nav-item" data-section="contact">
+        <span class="nav-crosses" aria-hidden="true"></span>
+        <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M3 1h2v3h2V1h2v3h1v2H9v2H7v3H5V8H3V6H2V4h1V1zm1 4v2h4V5H4z" fill="currentColor" />
+        </svg>
+        <span class="nav-label">CONNECT</span>
+      </a>
+    </nav>
+
+    <!-- Main Centered Editorial Container -->
+    <main class="page">
+      <!-- ==================== HERO ==================== -->
+      <header class="hero" id="top">
+        <div class="top-utility">
+          <div class="weather-wrap">
+            <span id="weather-phrase">CLEAR TODAY</span>
+            <button type="button" class="pixel-link weather-trigger" id="weather-trigger" aria-expanded="false">
+              WHERE I AM
+            </button>
+            <div class="weather-tooltip" id="weather-tooltip" role="tooltip" hidden>
+              <div class="wt-loc">THIRUPORUR · TAMIL NADU, INDIA</div>
+              <div class="wt-cond" id="wt-cond">CLEAR · 28°C</div>
+              <div class="wt-grid">
+                <div><span>FEELS LIKE</span><strong id="wt-feels">30°C</strong></div>
+                <div><span>HUMIDITY</span><strong id="wt-hum">72%</strong></div>
+                <div><span>WIND</span><strong id="wt-wind">12 KM/H</strong></div>
+                <div><span>PRECIP</span><strong id="wt-precip">0.0 MM</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="live-clock" id="live-clock">12:00 PM IST</div>
+        </div>
+
+        <!-- Animated Bayer 4×4 Dithered Cloud Wordmark -->
+        <div class="wordmark-stage" id="wordmark-stage">
+          <canvas id="wordmark-canvas" aria-label="Prakhar Sahu"></canvas>
+          <span class="sr-only">Prakhar Sahu</span>
+        </div>
+
+        <h1 class="hero-h1">
+          I BUILD, RESEARCH<br />AND SHIP AI SYSTEMS.
+        </h1>
+
+        <div class="hero-copy">
+          <p>
+            I'm an AI Intern at
+            <a href="#work" class="pixel-link">Sentrix Robotics</a>
+            and Ex-Research Intern at
+            <a href="#work" class="pixel-link">CAIR, IIT Mandi</a>,
+            currently pursuing a BTech in Artificial Intelligence &amp; Machine Learning at Vellore Institute of Technology.
+          </p>
+          <p>
+            My focus spans Natural Language Processing (NLP), Computer Vision, and Large Language Models (LLMs) — turning research ideas into reliable, production-ready software.
+          </p>
+        </div>
+      </header>
+
+      <!-- ==================== WORK ==================== -->
+      <section class="section" id="work">
+        <div class="section-header">
+          <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M2 1h8l4 4v10H2V1zm2 2v10h8V6H9V3H4zm1 5h6v1.5H5V8zm0 3h4v1.5H5V11z" fill="currentColor" />
+          </svg>
+          <h2>WORK</h2>
+        </div>
+
+        <!-- Job 1: Sentrix Robotics -->
+        <div class="job-block">
+          <div class="job-row">
+            <div class="job-meta">
+              <div class="company-lockup">
+                <span class="company-mark mark-juro" aria-hidden="true">SR</span>
+                <span class="company-name">Sentrix Robotics Pvt. Ltd.</span>
+              </div>
+              <h3 class="job-title">AI INTERN</h3>
+              <div class="job-date">August 2026 — Present · Chennai, India</div>
+            </div>
+            <div class="job-copy">
+              <p>Currently working as an AI Intern at Sentrix Robotics Pvt. Ltd. in Chennai, focusing on applied Artificial Intelligence across NLP, Computer Vision, and LLM-driven systems.</p>
+              <p>
+                Explore highlights from my work and focus areas below — click any card for details (ready to swap in your exact project descriptions, screenshots, and links anytime).
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Card Asymmetric Bento Grid -->
+          <div class="work-bento">
+            <!-- Row 1: Full-width Interactive AI Review Mockup -->
+            <button type="button" class="work-card span-full" data-open-case="ai-review" data-read-more>
+              <div class="work-frame frame-ai-review">
+                <div class="ai-doc-bg">
+                  <div class="ai-doc-head">
+                    <span class="ai-pill">MSA · Draft v3</span>
+                    <span class="ai-meta-dot">Auto-saved</span>
+                  </div>
+                  <div class="ai-doc-title">Master Services Agreement</div>
+                  <div class="ai-doc-line w90"></div>
+                  <div class="ai-doc-line w80"></div>
+                  <div class="ai-doc-highlight">
+                    <span class="ai-redline">Section 4.2 — Liability Cap:</span>
+                    Unlimited consequential damages shall apply to both parties without exception.
+                  </div>
+                  <div class="ai-doc-line w85"></div>
+                  <div class="ai-doc-line w60"></div>
+                  <div class="ai-doc-line w75"></div>
+                </div>
+                <div class="ai-float-card" id="ai-float-card">
+                  <div class="afc-head">
+                    <span class="afc-title">✦ AI REVIEW</span>
+                    <span class="afc-pct" id="ai-pct">36%</span>
+                  </div>
+                  <div class="afc-bar"><div class="afc-bar-fill" id="ai-bar-fill"></div></div>
+                  <ul class="afc-list" id="ai-list">
+                    <li class="done"><span class="afc-dot">✓</span>Processing playbook</li>
+                    <li class="active"><span class="afc-dot">●</span>Identifying clauses</li>
+                    <li><span class="afc-dot">○</span>Checking compliance</li>
+                    <li><span class="afc-dot">○</span>Suggesting responses</li>
+                  </ul>
+                  <div class="afc-footer">
+                    <span class="afc-input">Ask Juro AI to redline...</span>
+                    <span class="afc-send">↑</span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-caption">
+                <div class="wc-year">2026</div>
+                <div class="wc-title-row">
+                  <span class="wc-title">AI-ASSISTED REVIEW FOR CONTRACTS</span>
+                  <span class="wc-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="wc-desc">End-to-end product design, including research, prototyping and motion.</p>
+              </div>
+            </button>
+
+            <!-- Row 2 Left (65%): Viewing Mode -->
+            <button type="button" class="work-card span-wide" data-open-case="viewing-mode" data-read-more>
+              <div class="work-frame frame-viewing">
+                <div class="vm-bar">
+                  <div class="vm-brand">Juro <span>/ NDA — Acme Corp</span></div>
+                  <div class="vm-dropdown">
+                    <span class="vm-eye">◉</span> Viewing as: <strong>Counterparty ▾</strong>
+                  </div>
+                </div>
+                <div class="vm-sheet">
+                  <div class="vm-badge">COUNTERPARTY VIEW · READ-ONLY</div>
+                  <div class="vm-h">Mutual Non-Disclosure Agreement</div>
+                  <div class="vm-line w92"></div>
+                  <div class="vm-line w84"></div>
+                  <div class="vm-line w68"></div>
+                  <div class="vm-sig-row">
+                    <div class="vm-sig signed">✓ You signed</div>
+                    <div class="vm-sig pending">Waiting for Counterparty</div>
+                  </div>
+                </div>
+              </div>
+              <div class="work-caption">
+                <div class="wc-year">2026</div>
+                <div class="wc-title-row">
+                  <span class="wc-title">PREVIEWING DOCUMENTS AS THE OTHER PARTY WOULD SEE THEM</span>
+                  <span class="wc-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="wc-desc">Designed, coded and shipped solo in under a week.</p>
+              </div>
+            </button>
+
+            <!-- Row 2 Right (35%): MS Word Add-in -->
+            <button type="button" class="work-card span-narrow" data-open-case="word-addin" data-read-more>
+              <div class="work-frame frame-word">
+                <div class="word-sidebar">
+                  <div class="ws-head">
+                    <span class="ws-w">W</span>
+                    <span>Juro AI Review</span>
+                  </div>
+                  <div class="ws-card">
+                    <div class="ws-tag">CRITICAL</div>
+                    <strong>Governing Law</strong>
+                    <p>Change Delaware to England &amp; Wales per playbook.</p>
+                    <div class="ws-btns"><span>Apply</span><span>Dismiss</span></div>
+                  </div>
+                  <div class="ws-card soft">
+                    <div class="ws-tag ok">SYNCED</div>
+                    <strong>2 comments linked</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="work-caption">
+                <div class="wc-year">2025 – 2026</div>
+                <div class="wc-title-row">
+                  <span class="wc-title">BRING DOCUMENTS IN SYNC BETWEEN JURO AND MS WORD</span>
+                  <span class="wc-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="wc-desc">0 → 1 product and interaction design for contract workflows in Microsoft Word.</p>
+              </div>
+            </button>
+
+            <!-- Row 3: Full-width Figma ↔ GitHub Diagram -->
+            <button type="button" class="work-card span-full" data-open-case="design-system" data-read-more>
+              <div class="work-frame frame-ds">
+                <div class="ds-diagram">
+                  <div class="ds-node-wrap">
+                    <div class="ds-shadow"></div>
+                    <div class="ds-node" aria-label="Figma">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                        <path d="M8 2h4v6H8a3 3 0 0 1 0-6z" fill="#F24E1E"/>
+                        <path d="M12 2h4a3 3 0 0 1 0 6h-4V2z" fill="#FF7262"/>
+                        <path d="M12 8h4a3 3 0 0 1 0 6h-4V8z" fill="#1ABCFE"/>
+                        <path d="M8 8h4v6H8a3 3 0 0 1 0-6z" fill="#A259FF"/>
+                        <path d="M8 14h4v3a3 3 0 1 1-4-3z" fill="#0ACF83"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="ds-dash"></div>
+                  <div class="ds-sync-circle" title="Sync">↻</div>
+                  <div class="ds-dash"></div>
+                  <div class="ds-node-wrap">
+                    <div class="ds-shadow"></div>
+                    <div class="ds-node" aria-label="GitHub">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="#FAFAFA">
+                        <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-labels">
+                  <span>TOKENS &amp; COMPONENTS</span>
+                  <span>MCP CONTEXT SYNC</span>
+                  <span>PRODUCTION CODE</span>
+                </div>
+              </div>
+              <div class="work-caption">
+                <div class="wc-year">2026</div>
+                <div class="wc-title-row">
+                  <span class="wc-title">MAKING OUR DESIGN SYSTEM WORK WITH AND FOR AI</span>
+                  <span class="wc-arrow" aria-hidden="true">→</span>
+                </div>
+                <p class="wc-desc">Designed and coordinated the Figma-to-code workflow to support engineers and AI coding agents.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Job 2: CAIR, IIT Mandi -->
+        <div class="job-block job-divider">
+          <div class="job-row">
+            <div class="job-meta">
+              <div class="company-lockup">
+                <span class="company-mark mark-mono" aria-hidden="true">IIT</span>
+                <span class="company-name">CAIR, IIT Mandi</span>
+              </div>
+              <h3 class="job-title">SUMMER RESEARCH INTERN</h3>
+              <div class="job-date">May 2026 — Present · IIT Mandi</div>
+            </div>
+            <div class="job-copy">
+              <p>Summer Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi.</p>
+              <p>Details coming soon — <a href="#contact" class="pixel-link">Contact me</a> for more information about this research.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 3: Scorp Tech Innovations -->
+        <div class="job-block job-divider">
+          <div class="job-row">
+            <div class="job-meta">
+              <div class="company-lockup">
+                <span class="company-mark mark-tred" aria-hidden="true">ST</span>
+                <span class="company-name">Scorp Tech Innovations Pvt. Ltd.</span>
+              </div>
+              <h3 class="job-title">BACKEND INTERN</h3>
+              <div class="job-date">May 2025 — July 2025</div>
+            </div>
+            <div class="job-copy">
+              <p>Worked as a Backend Intern at Scorp Tech Innovations Pvt. Ltd. (3 months), building and supporting server-side software and backend workflows.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SIDE QUESTS ==================== -->
+      <section class="section" id="playground">
+        <div class="section-header">
+          <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M12 1h3v3h-1.5v1.5H12V7h-1.5v1.5H9V10h1.5v1.5H9V13H7.5v-1.5H6V13H4.5v1.5H3V15H1v-2h1.5v-1.5H4V10h1.5V8.5H4V7h1.5v1.5H7V7h1.5V5.5H10V4h1.5V2.5H12V1z" fill="currentColor" />
+          </svg>
+          <h2>SIDE QUESTS</h2>
+        </div>
+        <p class="section-intro">I love to design, tinker and build. These are some of the results—both small and big.</p>
+
+        <div class="quest-grid">
+          <!-- Row 1: F*cking Good Libraries (Full Width, Orange Frame) -->
+          <button type="button" class="quest-card q-full q-orange" aria-label="F*cking Good Libraries" data-open-quest="fglibs">
+            <div class="q-inner q-fglibs">
+              <div class="q-modal-mock">
+                <div class="qm-head">F*CKING GOOD LIBRARIES</div>
+                <div class="qm-grid">
+                  <div class="qm-tile" style="background:#FF6B2B"></div>
+                  <div class="qm-tile" style="background:#0146FC"></div>
+                  <div class="qm-tile" style="background:#C7F268"></div>
+                  <div class="qm-tile" style="background:#FFE047"></div>
+                  <div class="qm-tile" style="background:#F2529C"></div>
+                  <div class="qm-tile" style="background:#38D4C2"></div>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 2: Weekly Hannover (Tall Left) + Open Doors & ASCII (Right Stack) -->
+          <button type="button" class="quest-card q-tall q-blue-top" aria-label="Weekly Hannover" data-open-quest="weekly">
+            <div class="q-inner q-weekly">
+              <div class="qw-eyebrow">ISSUE 042 · HANNOVER</div>
+              <div class="qw-title">Weekly<br />Hannover</div>
+              <div class="qw-line"></div>
+              <div class="qw-copy">Design, coffee, exhibitions &amp; hidden corners around the city every Friday.</div>
+              <div class="qw-cta">Subscribe →</div>
+            </div>
+          </button>
+
+          <div class="q-stack">
+            <button type="button" class="quest-card q-short q-yellow" aria-label="Open Doors illustration & motion" data-open-quest="doors-art">
+              <div class="q-inner q-doors-art">
+                <div class="arch-door" style="background:#0146FC"></div>
+                <div class="arch-door" style="background:#FF6B2B"></div>
+                <div class="arch-door" style="background:#1B9E6A"></div>
+              </div>
+            </button>
+            <button type="button" class="quest-card q-short q-dark" aria-label="ASCII Experiments" data-open-quest="ascii">
+              <canvas id="ascii-canvas" class="q-ascii-canvas"></canvas>
+            </button>
+          </div>
+
+          <!-- Row 3: Judge Cards + The List (Left Stack) + Open Doors (Tall Right) -->
+          <div class="q-stack">
+            <button type="button" class="quest-card q-short q-dark" aria-label="Judge cards" data-open-quest="judge">
+              <div class="q-inner q-judge">
+                <div class="jc" style="background:#FF6B4F;transform:rotate(-8deg) translateX(-22px)"></div>
+                <div class="jc" style="background:#FF72B6;transform:rotate(0deg)"></div>
+                <div class="jc" style="background:#FFE047;transform:rotate(8deg) translateX(22px)"></div>
+              </div>
+            </button>
+            <button type="button" class="quest-card q-short q-blue" aria-label="The List" data-open-quest="thelist">
+              <div class="q-inner q-list">
+                <div class="ql-note" style="transform:rotate(-4deg)">★ Favorite cafés</div>
+                <div class="ql-note" style="transform:rotate(3deg)">✎ Book recs</div>
+              </div>
+            </button>
+          </div>
+
+          <button type="button" class="quest-card q-tall q-yellow" aria-label="Open Doors" data-open-quest="opendoors">
+            <div class="q-inner q-opendoors">
+              <div class="qod-head">OPEN DOORS</div>
+              <div class="qod-sub">Helping junior designers land their first role.</div>
+              <div class="qod-bars">
+                <span>Portfolio Reviews</span>
+                <span>Job Board</span>
+                <span>Newsletter</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Row 4: Drift (Full Width, Soft Blue Bottom Bar) -->
+          <button type="button" class="quest-card q-full q-blue-bottom" aria-label="Drift" data-open-quest="drift">
+            <div class="q-inner q-drift">
+              <div class="qd-head"><strong>Drift</strong><span>142 saved references</span></div>
+              <div class="qd-folders">
+                <div class="qd-folder"><div class="qd-tab"></div><span>Typography</span></div>
+                <div class="qd-folder"><div class="qd-tab" style="background:#C7F268"></div><span>Shaders</span></div>
+                <div class="qd-folder"><div class="qd-tab" style="background:#FFE047"></div><span>Interfaces</span></div>
+                <div class="qd-folder"><div class="qd-tab" style="background:#FF8A5C"></div><span>Print</span></div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== CERTIFICATIONS & EDUCATION ==================== -->
+      <section class="section" id="speaking">
+        <div class="section-header">
+          <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M5 1h6v7H5V1zm2 2v3h2V3H7zM2 7h2v3h8V7h2v4h-5v2h3v2H4v-2h3v-2H2V7z" fill="currentColor" />
+          </svg>
+          <h2>CERTIFICATIONS &amp; EDUCATION</h2>
+        </div>
+        <div class="section-intro-stack">
+          <p>Formal education in Artificial Intelligence &amp; Machine Learning alongside focused certifications across deep learning, LLMs, and prompt engineering.</p>
+        </div>
+
+        <div class="eyebrow">EDUCATION &amp; CREDENTIALS</div>
+        <div class="speaking-list" id="speaking-list">
+          <div class="speak-row" data-preview="figma">
+            <div class="sp-date">2024 – 2028</div>
+            <div class="sp-main">
+              <div class="sp-title">BTECH IN ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING</div>
+              <div class="sp-org">Vellore Institute of Technology (VIT) — Tamil Nadu, India</div>
+            </div>
+            <div class="sp-type">DEGREE</div>
+          </div>
+          <div class="speak-row" data-preview="uxcel">
+            <div class="sp-date">2023 – 2024</div>
+            <div class="sp-main">
+              <div class="sp-title">HIGHER SECONDARY CERTIFICATE (HSC)</div>
+              <div class="sp-org">Army Public School (APS)</div>
+            </div>
+            <div class="sp-type">EDUCATION</div>
+          </div>
+          <div class="speak-row" data-preview="hatch">
+            <div class="sp-date">CERTIFIED</div>
+            <div class="sp-main">
+              <div class="sp-title">FUNDAMENTALS OF DEEP LEARNING</div>
+              <div class="sp-org">Neural Networks &amp; Deep Learning Foundations</div>
+            </div>
+            <div class="sp-type">CERTIFICATION</div>
+          </div>
+          <div class="speak-row" data-preview="chaos">
+            <div class="sp-date">CERTIFIED</div>
+            <div class="sp-main">
+              <div class="sp-title">FUNDAMENTALS OF LLM</div>
+              <div class="sp-org">Large Language Models &amp; Transformer Architectures</div>
+            </div>
+            <div class="sp-type">CERTIFICATION</div>
+          </div>
+          <div class="speak-row" data-preview="reviews">
+            <div class="sp-date">CERTIFIED</div>
+            <div class="sp-main">
+              <div class="sp-title">CHATGPT PROMPT ENGINEERING FOR DEVELOPERS</div>
+              <div class="sp-org">Applied LLM Prompting &amp; Workflows</div>
+            </div>
+            <div class="sp-type">CERTIFICATION</div>
+          </div>
+          <div class="speak-row" data-preview="figma">
+            <div class="sp-date">CERTIFIED</div>
+            <div class="sp-main">
+              <div class="sp-title">SUPERVISED MACHINE LEARNING: REGRESSION &amp; CLASSIFICATION</div>
+              <div class="sp-org">Core ML Modeling &amp; Evaluation</div>
+            </div>
+            <div class="sp-type">CERTIFICATION</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT ME ==================== -->
+      <section class="section" id="about">
+        <div class="section-header">
+          <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M1 2h6l1 1.5L9 2h6v11H9l-1 1.5L7 13H1V2zm1.5 1.5v8h4l1.5 1.5V5L6.5 3.5h-4zm11 0h-4L8 5v8l1.5-1.5h4v-8z" fill="currentColor" />
+          </svg>
+          <h2>ABOUT ME</h2>
+        </div>
+
+        <div class="about-visual-split">
+          <div class="about-portrait-card">
+            <canvas id="portrait-canvas" aria-label="Dithered blue halftone portrait"></canvas>
+          </div>
+          <div class="about-artifacts-grid" id="artifacts-grid" aria-label="Selected interests"></div>
+        </div>
+
+        <div class="about-copy">
+          <p>I’m Prakhar Sahu, an AI &amp; Machine Learning undergraduate at Vellore Institute of Technology based in Thiruporur, Tamil Nadu.</p>
+          <p>My core interests sit at the intersection of <strong>Natural Language Processing (NLP)</strong>, <strong>Computer Vision</strong>, and <strong>Large Language Models (LLMs)</strong> — combining research curiosity with hands-on software engineering.</p>
+          <p>Drop in your full bio, portrait photo, and personal interests anytime to make this section completely yours.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- #13 Scroll-Linked Bayer 4×4 Dither Gradient Curtain (Paper -> #0146FC) -->
+    <div class="dither-curtain-wrap" aria-hidden="true">
+      <canvas id="dither-curtain-canvas" class="dither-curtain-canvas"></canvas>
+    </div>
+
+    <!-- ==================== FOOTER (#contact) ==================== -->
+    <footer class="footer" id="contact">
+      <div class="footer-band">
+        <canvas id="footer-canvas-top" class="footer-dither" aria-hidden="true"></canvas>
+        <h2 class="footer-headline">WANNA CONNECT?</h2>
+        <div class="footer-cutout">
+          <div class="footer-links-row">
+            <svg class="footer-plug" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M3 1h2v3h2V1h2v3h1v2H9v2H7v3H5V8H3V6H2V4h1V1zm1 4v2h4V5H4z" fill="currentColor" />
+            </svg>
+            <button type="button" class="pixel-link" id="copy-email">prakhar.sahu.2701@gmail.com</button>
+            <span class="copy-hint" id="copy-hint">⧉</span>
+            <a href="https://www.linkedin.com/in/prakharsahup" target="_blank" rel="noreferrer" class="pixel-link">LinkedIn</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="pixel-link">GitHub</a>
+            <a href="https://x.com/" target="_blank" rel="noreferrer" class="pixel-link">X</a>
+          </div>
+        </div>
+        <canvas id="footer-canvas-bottom" class="footer-dither" aria-hidden="true"></canvas>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Prakhar Sahu · Plain-text profile</span>
+      </div>
+    </footer>
+
+    <!-- Floating Cursor Tooltip ("Read more") -->
+    <div class="read-more-tip" id="read-more-tip" aria-hidden="true">Read more</div>
+
+    <!-- Floating Speaking Row Preview (with Bayer 8×8 diagonal dither mask) -->
+    <div class="speak-preview" id="speak-preview" aria-hidden="true">
+      <canvas id="speak-preview-canvas" width="280" height="175"></canvas>
+    </div>
+
+    <!-- Retro OS Expanded Case Study Modal -->
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="os-window" role="dialog" aria-modal="true" aria-labelledby="os-title-text">
+        <div class="os-titlebar">
+          <div class="os-tb-left">
+            <span class="os-tb-dot">J</span>
+            <span id="os-title-text">JURO / AI-ASSISTED REVIEW FOR CONTRACTS</span>
+          </div>
+          <button type="button" class="os-close" id="os-close" aria-label="Close modal">×</button>
+        </div>
+        <div class="os-body">
+          <aside class="os-sidebar">
+            <button type="button" class="os-tab active" data-tab="overview">OVERVIEW</button>
+            <button type="button" class="os-tab" data-tab="problem">PROBLEM</button>
+            <button type="button" class="os-tab" data-tab="did">WHAT I DID</button>
+            <button type="button" class="os-tab" data-tab="impact">IMPACT</button>
+          </aside>
+          <div class="os-content">
+            <h3 class="os-h3" id="os-h3">AI-ASSISTED REVIEW FOR CONTRACTS</h3>
+            <div class="os-meta-grid" id="os-meta-grid"></div>
+            <div class="os-panel" id="os-panel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./symbiote-pixel-demo/symbiote-pixel.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

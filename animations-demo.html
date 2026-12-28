@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Animation &amp; Scroll Gradient Demos — Prakhar Sahu</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0146FC;
+        --paper: #FAFAFA;
+        --body: #3E3E3B;
+        --muted: #7F827D;
+        --rule: #E5E5E0;
+        --lime: #C7F268;
+        --sky: #5A85FF;
+        --orange: #FF6B2B;
+        --font-display: "PP NeueBit", "Pixelify Sans", "VT323", monospace;
+        --font-mono: "Departure Mono", "Silkscreen", "VT323", monospace;
+        --font-body: "Satoshi", system-ui, sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--body);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        padding: 28px clamp(16px, 3vw, 40px) 80px;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 34px;
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+        line-height: 0.94;
+        color: var(--ink);
+      }
+
+      .back {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 2px dotted var(--ink);
+        padding-bottom: 2px;
+      }
+
+      h2.group-title {
+        margin: 42px 0 6px;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: var(--ink);
+      }
+
+      p.group-sub {
+        margin: 0 0 18px;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: 1px solid var(--rule);
+        background: #FFFFFF;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stage {
+        position: relative;
+        height: 190px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+        overflow: hidden;
+        cursor: crosshair;
+      }
+
+      .stage canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .num {
+        position: absolute;
+        top: 8px;
+        left: 10px;
+        z-index: 4;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink);
+        background: rgba(250, 250, 250, 0.88);
+        padding: 2px 5px;
+      }
+
+      .hint {
+        position: absolute;
+        bottom: 8px;
+        right: 10px;
+        z-index: 4;
+        font-family: var(--font-mono);
+        font-size: 9px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .info {
+        padding: 12px 14px 14px;
+      }
+
+      .info h3 {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 1.32rem;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .info p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--body);
+      }
+
+      /* Interactive hover widgets for Part 2 */
+      .center-flex {
+        display: grid;
+        place-items: center;
+        cursor: default;
+      }
+
+      .scramble-btn {
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        color: var(--ink);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px 16px;
+        letter-spacing: 0.02em;
+      }
+
+      .status-demo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #1A1A18;
+        border: 1px solid var(--rule);
+        background: #fff;
+        padding: 10px 14px;
+      }
+
+      .ping-wrap {
+        position: relative;
+        width: 10px;
+        height: 10px;
+      }
+
+      .ping-dot {
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        border-radius: 99px;
+      }
+
+      .ping-ring {
+        position: absolute;
+        inset: -4px;
+        border: 1.5px solid var(--ink);
+        border-radius: 99px;
+        animation: ping 1.8s var(--ease) infinite;
+      }
+
+      @keyframes ping {
+        0% { transform: scale(0.7); opacity: 0.9; }
+        100% { transform: scale(1.9); opacity: 0; }
+      }
+
+      .shimmer-box {
+        position: relative;
+        width: 78%;
+        height: 92px;
+        background: #FFFFFF;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink);
+        padding: 2px;
+        background-image: linear-gradient(90deg, var(--ink), var(--sky), var(--lime), var(--ink));
+        background-size: 260% 100%;
+        animation: borderShift 3.2s linear infinite;
+      }
+
+      .shimmer-box-inner {
+        width: 100%;
+        height: 100%;
+        background: #FFFFFF;
+        display: grid;
+        place-items: center;
+      }
+
+      @keyframes borderShift {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 260% 50%; }
+      }
+
+      .mag-target {
+        position: relative;
+        z-index: 3;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        background: #FFFFFF;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      /* Scroll Scrubber Controls for Part 3 */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        background: #FFFFFF;
+        border: 1px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+        margin-bottom: 18px;
+      }
+
+      .controls input[type="range"] {
+        flex: 1 1 220px;
+        accent-color: var(--ink);
+        cursor: pointer;
+      }
+
+      .ctrl-btn {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+
+      .ctrl-btn.active,
+      .ctrl-btn:hover {
+        background: var(--ink);
+        color: #FFFFFF;
+      }
+
+      .mono-pct {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink);
+        min-width: 40px;
+      }
+
+      /* Part 3 Scroll Gradient Previews */
+      .wash-stage {
+        display: grid;
+        place-items: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #1A1A18;
+      }
+
+      .pbar-track {
+        width: 82%;
+        height: 10px;
+        background: #EAEAE5;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pbar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--ink) 0%, var(--sky) 45%, var(--lime) 78%, var(--ink) 100%);
+      }
+
+      .grad-headline {
+        font-family: var(--font-display);
+        font-size: 2.35rem;
+        line-height: 0.94;
+        margin: 0;
+        text-align: center;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-size: 200% 100%;
+        background-image: linear-gradient(90deg, var(--ink) 0%, var(--sky) 40%, var(--lime) 68%, var(--orange) 100%);
+      }
+
+      .rail-demo {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .rail-track {
+        position: relative;
+        width: 4px;
+        height: 130px;
+        background: #E5E5E0;
+      }
+
+      .rail-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0%;
+        background: var(--ink);
+      }
+
+      .rail-pip {
+        position: absolute;
+        left: -4px;
+        top: 0%;
+        width: 12px;
+        height: 12px;
+        background: var(--ink);
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 0 0 1px var(--ink);
+        transform: translateY(-50%);
+      }
+
+      .rail-labels {
+        display: grid;
+        gap: 18px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .rail-labels .on {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 620px) {
+        .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="eyebrow">INTERACTIVE PREVIEW · #0146FC / #FAFAFA / #C7F268</div>
+          <h1>LIVE ANIMATION &amp; SCROLL GRADIENT DEMOS</h1>
+        </div>
+        <a class="back" href="./index.html">← Back to Portfolio</a>
+      </header>
+
+      <!-- PART 1: CURSOR ANIMATIONS -->
+      <h2 class="group-title">01 / CURSOR ANIMATIONS</h2>
+      <p class="group-sub">Move (and click inside #4) directly on any box below to test each effect live.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="stage" id="s1"><span class="num">01</span><canvas id="c1"></canvas><span class="hint">MOVE</span></div>
+          <div class="info"><h3>Pixel Cross Trail</h3><p>Tiny fading <code>#0146FC</code> pixel crosses trailing gently behind your cursor.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage center-flex" id="s3">
+            <span class="num">03</span>
+            <canvas id="c3" style="position:absolute;inset:0;pointer-events:none;"></canvas>
+            <button type="button" class="mag-target" id="mag-target">HOVER ME</button>
+            <span class="hint">HOVER BUTTON</span>
+          </div>
+          <div class="info"><h3>Magnetic Pixel Brackets</h3><p>Sharp <code>[ ]</code> corner brackets that follow your cursor and snap around buttons &amp; links.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage" id="s4"><span class="num">04</span><canvas id="c4"></canvas><span class="hint">CLICK</span></div>
+          <div class="info"><h3>Pixel Square Ripple</h3><p>Minimal square pixel dot with an expanding <code>#0146FC</code> shockwave ring on every click.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage" id="s5"><span class="num">05</span><canvas id="c5"></canvas><span class="hint">MOVE</span></div>
+          <div class="info"><h3>Dot-Grid Repel Field</h3><p>Paper dot matrix that subtly parts away and highlights blue near the cursor.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage" id="s6"><span class="num">06</span><canvas id="c6"></canvas><span class="hint">MOVE</span></div>
+          <div class="info"><h3>Crosshair Coordinate HUD</h3><p>Hairline crosshairs with live <code>X / Y</code> pixel telemetry in monospace.</p></div>
+        </article>
+      </div>
+
+      <!-- PART 2: SUBTLE AMBIENT / HOVER ANIMATIONS -->
+      <h2 class="group-title">02 / SUBTLE LIVE &amp; HOVER ANIMATIONS</h2>
+      <p class="group-sub">Low-distraction touches that make the portfolio feel handcrafted and alive.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">07</span>
+            <button type="button" class="scramble-btn" id="scramble-btn" data-text="PRAKHAR SAHU">PRAKHAR SAHU</button>
+            <span class="hint">HOVER TEXT</span>
+          </div>
+          <div class="info"><h3>Pixel Text Scramble</h3><p>Headlines briefly decode through pixel glyphs before snapping cleanly into place.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">08</span>
+            <div class="status-demo">
+              <span class="ping-wrap"><span class="ping-ring"></span><span class="ping-dot"></span></span>
+              <span>OPEN TO AI / ML ROLES</span>
+            </div>
+          </div>
+          <div class="info"><h3>Live Signal Ping</h3><p>Calm pulsing ring dot for your top status bar or active role indicator.</p></div>
+        </article>
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">09</span>
+            <div class="shimmer-box"><div class="shimmer-box-inner">FEATURED PROJECT</div></div>
+          </div>
+          <div class="info"><h3>Gradient Border Shimmer</h3><p>Crisp travelling <code>#0146FC → #5A85FF → #C7F268</code> border on highlighted cards.</p></div>
+        </article>
+      </div>
+
+      <!-- PART 3: SCROLL-LINKED GRADIENT ANIMATIONS -->
+      <h2 class="group-title">03 / SCROLL-LINKED GRADIENT ANIMATIONS</h2>
+      <p class="group-sub">Scrub the slider (or let Auto-Play run) to preview how each gradient shifts as you scroll down your site.</p>
+
+      <div class="controls">
+        <span class="mono-pct">SCROLL</span>
+        <input type="range" id="scrubber" min="0" max="1000" value="0" />
+        <span class="mono-pct" id="pct">0%</span>
+        <button type="button" class="ctrl-btn active" id="autoplay">Pause</button>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="stage wash-stage" id="wash-stage">
+            <span class="num">10</span>
+            <span id="wash-label">PAPER → SKY → LIME → BLUE</span>
+          </div>
+          <div class="info"><h3>Ambient Page Gradient Wash</h3><p>Ultra-soft background wash transitioning smoothly through your exact palette as you scroll.</p></div>
+        </article>
+
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">11</span>
+            <div class="pbar-track"><div class="pbar-fill" id="pbar-fill"></div></div>
+          </div>
+          <div class="info"><h3>Top Gradient Scroll Progress</h3><p>Crisp hairline bar pinned to the top edge sweeping <code>#0146FC → #5A85FF → #C7F268</code>.</p></div>
+        </article>
+
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">12</span>
+            <p class="grad-headline" id="grad-headline">SELECTED WORK<br />&amp; AI SYSTEMS</p>
+          </div>
+          <div class="info"><h3>Gradient-Sweep Section Titles</h3><p>Section headings smoothly shift gradient tint left-to-right as you scroll past them.</p></div>
+        </article>
+
+        <article class="card">
+          <div class="stage center-flex">
+            <span class="num">13</span>
+            <canvas id="c13"></canvas>
+          </div>
+          <div class="info"><h3>Dither Gradient Curtain</h3><p>Ordered Bayer transition shifting from sparse <code>#FAFAFA</code> dots to solid <code>#0146FC</code> blue.</p></div>
+        </article>
+
+        <article class="card" style="grid-column: span 2;">
+          <div class="stage center-flex">
+            <span class="num">14</span>
+            <div class="rail-demo">
+              <div class="rail-track">
+                <div class="rail-fill" id="rail-fill"></div>
+                <div class="rail-pip" id="rail-pip"></div>
+              </div>
+              <div class="rail-labels" id="rail-labels">
+                <span data-i="0">01 / HERO (#0146FC)</span>
+                <span data-i="1">02 / WORK (#C7F268)</span>
+                <span data-i="2">03 / SIDE QUESTS (#FF6B2B)</span>
+                <span data-i="3">04 / CONNECT (#0146FC)</span>
+              </div>
+            </div>
+          </div>
+          <div class="info"><h3>Color-Shifting Margin Rail</h3><p>Vertical sidebar progress rail that morphs color to match each section you enter.</p></div>
+        </article>
+      </div>
+    </div>
+
+    <script>
+      function fitCanvas(id) {
+        const c = document.getElementById(id);
+        const r = c.parentElement.getBoundingClientRect();
+        c.width = Math.max(200, Math.floor(r.width));
+        c.height = Math.max(140, Math.floor(r.height));
+        return c;
+      }
+
+      /* 01. Pixel Cross Trail */
+      const c1 = fitCanvas("c1"), ctx1 = c1.getContext("2d");
+      const trail = [];
+      document.getElementById("s1").addEventListener("pointermove", (e) => {
+        const r = c1.getBoundingClientRect();
+        trail.push({ x: e.clientX - r.left, y: e.clientY - r.top, a: 1 });
+        if (trail.length > 26) trail.shift();
+      });
+
+      const BAYER4 = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map((v) => v / 16);
+
+      /* 03. Magnetic Pixel Brackets */
+      const c3 = fitCanvas("c3"), ctx3 = c3.getContext("2d");
+      const s3 = document.getElementById("s3"), magBtn = document.getElementById("mag-target");
+      const bState = { x: c3.width / 2, y: c3.height / 2, w: 36, h: 36, tx: c3.width / 2, ty: c3.height / 2, tw: 36, th: 36 };
+      s3.addEventListener("pointermove", (e) => {
+        const r = s3.getBoundingClientRect();
+        const over = e.target === magBtn;
+        if (over) {
+          const br = magBtn.getBoundingClientRect();
+          bState.tx = br.left - r.left + br.width / 2;
+          bState.ty = br.top - r.top + br.height / 2;
+          bState.tw = br.width + 18;
+          bState.th = br.height + 16;
+        } else {
+          bState.tx = e.clientX - r.left;
+          bState.ty = e.clientY - r.top;
+          bState.tw = 32;
+          bState.th = 32;
+        }
+      });
+
+      /* 04. Pixel Square Ripple */
+      const c4 = fitCanvas("c4"), ctx4 = c4.getContext("2d");
+      const p4 = { x: c4.width / 2, y: c4.height / 2 };
+      const ripples = [];
+      const s4 = document.getElementById("s4");
+      s4.addEventListener("pointermove", (e) => {
+        const r = c4.getBoundingClientRect();
+        p4.x = e.clientX - r.left; p4.y = e.clientY - r.top;
+      });
+      s4.addEventListener("click", (e) => {
+        const r = c4.getBoundingClientRect();
+        ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, s: 6, a: 1 });
+      });
+
+      /* 05. Dot-Grid Repel Field */
+      const c5 = fitCanvas("c5"), ctx5 = c5.getContext("2d");
+      const p5 = { x: -200, y: -200 };
+      const s5 = document.getElementById("s5");
+      s5.addEventListener("pointermove", (e) => {
+        const r = c5.getBoundingClientRect();
+        p5.x = e.clientX - r.left; p5.y = e.clientY - r.top;
+      });
+      s5.addEventListener("pointerleave", () => { p5.x = -200; p5.y = -200; });
+
+      /* 06. Crosshair Coordinate HUD */
+      const c6 = fitCanvas("c6"), ctx6 = c6.getContext("2d");
+      const p6 = { x: c6.width / 2, y: c6.height / 2 };
+      document.getElementById("s6").addEventListener("pointermove", (e) => {
+        const r = c6.getBoundingClientRect();
+        p6.x = e.clientX - r.left; p6.y = e.clientY - r.top;
+      });
+
+      /* 07. Text Scramble */
+      const scr = document.getElementById("scramble-btn");
+      const chars = "×+#@%*/";
+      let scrTimer;
+      scr.addEventListener("pointerenter", () => {
+        const target = scr.dataset.text;
+        let frame = 0;
+        clearInterval(scrTimer);
+        scrTimer = setInterval(() => {
+          scr.textContent = target
+            .split("")
+            .map((ch, i) => (ch === " " || i < frame / 2 ? ch : chars[Math.floor(Math.random() * chars.length)]))
+            .join("");
+          frame++;
+          if (frame > target.length * 2 + 2) {
+            scr.textContent = target;
+            clearInterval(scrTimer);
+          }
+        }, 32);
+      });
+
+      /* Part 3: Scroll Gradient Controls */
+      const c13 = fitCanvas("c13"), ctx13 = c13.getContext("2d");
+      const scrubber = document.getElementById("scrubber");
+      const pctEl = document.getElementById("pct");
+      const autoBtn = document.getElementById("autoplay");
+      const washStage = document.getElementById("wash-stage");
+      const pbarFill = document.getElementById("pbar-fill");
+      const gradHead = document.getElementById("grad-headline");
+      const railFill = document.getElementById("rail-fill");
+      const railPip = document.getElementById("rail-pip");
+      const railLabels = Array.from(document.querySelectorAll("#rail-labels span"));
+
+      let scrollP = 0, autoPlay = true, dir = 1, lastT = performance.now();
+      autoBtn.addEventListener("click", () => {
+        autoPlay = !autoPlay;
+        autoBtn.textContent = autoPlay ? "Pause" : "Auto-Play";
+        autoBtn.classList.toggle("active", autoPlay);
+      });
+      scrubber.addEventListener("input", () => {
+        autoPlay = false;
+        autoBtn.textContent = "Auto-Play";
+        autoBtn.classList.remove("active");
+        scrollP = Number(scrubber.value) / 1000;
+        pctEl.textContent = `${Math.round(scrollP * 100)}%`;
+      });
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function drawScrollDither(p) {
+        const w = c13.width, h = c13.height, cell = 4;
+        const img = ctx13.createImageData(w, h);
+        const d = img.data;
+        for (let y = 0; y < h; y += cell) {
+          const by = Math.floor(y / cell) & 3;
+          for (let x = 0; x < w; x += cell) {
+            const bx = Math.floor(x / cell) & 3;
+            const threshold = BAYER4[by * 4 + bx];
+            const ratio = Math.min(1, Math.max(0, p * 1.4 - (x / w) * 0.45));
+            const isBlue = ratio > threshold;
+            const r = isBlue ? 1 : 250, g = isBlue ? 70 : 250, b = isBlue ? 252 : 250;
+            for (let dy = 0; dy < cell && y + dy < h; dy++) {
+              for (let dx = 0; dx < cell && x + dx < w; dx++) {
+                const i = ((y + dy) * w + (x + dx)) * 4;
+                d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255;
+              }
+            }
+          }
+        }
+        ctx13.putImageData(img, 0, 0);
+      }
+
+      const sectionCols = ["#0146FC", "#C7F268", "#FF6B2B", "#0146FC"];
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+
+        // 01 Trail
+        ctx1.clearRect(0, 0, c1.width, c1.height);
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const p = trail[i];
+          p.a -= 0.032;
+          if (p.a <= 0) { trail.splice(i, 1); continue; }
+          ctx1.strokeStyle = `rgba(1, 70, 252, ${p.a.toFixed(2)})`;
+          ctx1.lineWidth = 1.6;
+          const s = 4;
+          ctx1.beginPath();
+          ctx1.moveTo(p.x - s, p.y - s); ctx1.lineTo(p.x + s, p.y + s);
+          ctx1.moveTo(p.x + s, p.y - s); ctx1.lineTo(p.x - s, p.y + s);
+          ctx1.stroke();
+        }
+
+        // 03 Magnetic Brackets
+        ctx3.clearRect(0, 0, c3.width, c3.height);
+        bState.x = lerp(bState.x, bState.tx, 0.16);
+        bState.y = lerp(bState.y, bState.ty, 0.16);
+        bState.w = lerp(bState.w, bState.tw, 0.16);
+        bState.h = lerp(bState.h, bState.th, 0.16);
+        const l = bState.x - bState.w / 2, r = bState.x + bState.w / 2;
+        const t = bState.y - bState.h / 2, b = bState.y + bState.h / 2, k = 8;
+        ctx3.strokeStyle = "#0146FC"; ctx3.lineWidth = 2;
+        ctx3.beginPath();
+        ctx3.moveTo(l, t + k); ctx3.lineTo(l, t); ctx3.lineTo(l + k, t);
+        ctx3.moveTo(r - k, t); ctx3.lineTo(r, t); ctx3.lineTo(r, t + k);
+        ctx3.moveTo(l, b - k); ctx3.lineTo(l, b); ctx3.lineTo(l + k, b);
+        ctx3.moveTo(r - k, b); ctx3.lineTo(r, b); ctx3.lineTo(r, b - k);
+        ctx3.stroke();
+
+        // 04 Pixel Ripple
+        ctx4.clearRect(0, 0, c4.width, c4.height);
+        ctx4.fillStyle = "#0146FC";
+        ctx4.fillRect(p4.x - 3, p4.y - 3, 6, 6);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.s += 3.4; rp.a -= 0.025;
+          if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+          ctx4.strokeStyle = `rgba(1, 70, 252, ${rp.a.toFixed(2)})`;
+          ctx4.lineWidth = 1.6;
+          ctx4.strokeRect(rp.x - rp.s / 2, rp.y - rp.s / 2, rp.s, rp.s);
+        }
+
+        // 05 Dot-Grid Repel
+        ctx5.clearRect(0, 0, c5.width, c5.height);
+        for (let y = 14; y < c5.height; y += 18) {
+          for (let x = 14; x < c5.width; x += 18) {
+            const dx = x - p5.x, dy = y - p5.y, d = Math.hypot(dx, dy);
+            let ox = 0, oy = 0, sz = 2.2, col = "#D2D2CA";
+            if (d < 72 && d > 0.1) {
+              const f = (1 - d / 72) * 14;
+              ox = (dx / d) * f; oy = (dy / d) * f;
+              sz = 2.2 + (1 - d / 72) * 2.5;
+              col = "#0146FC";
+            }
+            ctx5.fillStyle = col;
+            ctx5.fillRect(x + ox - sz / 2, y + oy - sz / 2, sz, sz);
+          }
+        }
+
+        // 06 Crosshair Coordinates
+        ctx6.clearRect(0, 0, c6.width, c6.height);
+        ctx6.strokeStyle = "rgba(1, 70, 252, 0.25)";
+        ctx6.lineWidth = 1;
+        ctx6.beginPath();
+        ctx6.moveTo(p6.x, 0); ctx6.lineTo(p6.x, c6.height);
+        ctx6.moveTo(0, p6.y); ctx6.lineTo(c6.width, p6.y);
+        ctx6.stroke();
+        ctx6.fillStyle = "#0146FC";
+        ctx6.font = '10px "Silkscreen", monospace';
+        ctx6.fillText(`X:${Math.round(p6.x)} Y:${Math.round(p6.y)}`, Math.min(c6.width - 96, p6.x + 8), Math.max(16, p6.y - 8));
+
+        // Part 3 Scroll Gradients
+        if (autoPlay) {
+          scrollP += dt * 0.18 * dir;
+          if (scrollP >= 1) { scrollP = 1; dir = -1; }
+          if (scrollP <= 0) { scrollP = 0; dir = 1; }
+          scrubber.value = String(Math.round(scrollP * 1000));
+          pctEl.textContent = `${Math.round(scrollP * 100)}%`;
+        }
+
+        const washHue = scrollP < 0.5 ? `rgba(1, 70, 252, ${(scrollP * 0.22).toFixed(3)})` : `rgba(199, 242, 104, ${((scrollP - 0.3) * 0.36).toFixed(3)})`;
+        washStage.style.background = `linear-gradient(${Math.round(90 + scrollP * 140)}deg, #FAFAFA 15%, ${washHue} 100%)`;
+        pbarFill.style.width = `${(scrollP * 100).toFixed(1)}%`;
+        gradHead.style.backgroundPosition = `${(scrollP * 100).toFixed(1)}% 50%`;
+        drawScrollDither(scrollP);
+
+        const secIdx = Math.min(3, Math.floor(scrollP * 3.99));
+        railFill.style.height = `${(scrollP * 100).toFixed(1)}%`;
+        railFill.style.background = sectionCols[secIdx];
+        railPip.style.top = `${(scrollP * 100).toFixed(1)}%`;
+        railPip.style.background = sectionCols[secIdx];
+        railLabels.forEach((el, i) => el.classList.toggle("on", i === secIdx));
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venom Theme Transition Demos — Prakhar Sahu</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0146FC;
+        --paper: #FAFAFA;
+        --dark-paper: #0A0B10;
+        --dark-ink: #5A90FF;
+        --body: #3E3E3B;
+        --muted: #7F827D;
+        --rule: #E5E5E0;
+        --font-display: "PP NeueBit", "Pixelify Sans", "VT323", monospace;
+        --font-mono: "Departure Mono", "Silkscreen", "VT323", monospace;
+        --font-body: "Satoshi", system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--body);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        padding: 28px clamp(16px, 3vw, 40px) 80px;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+        line-height: 0.94;
+        color: var(--ink);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .back {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 2px dotted var(--ink);
+        padding-bottom: 2px;
+      }
+
+      .trigger-all {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #FFFFFF;
+        padding: 7px 12px;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 rgba(1, 70, 252, 0.25);
+      }
+
+      .trigger-all:hover {
+        opacity: 0.9;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        border: 1px solid var(--rule);
+        background: #FFFFFF;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .viewport {
+        position: relative;
+        height: 240px;
+        overflow: hidden;
+        cursor: pointer;
+        border-bottom: 1px solid var(--rule);
+        background: #FAFAFA;
+        color: #3E3E3B;
+        user-select: none;
+      }
+
+      .viewport.is-dark {
+        background: #0A0B10;
+        color: #D6D9E6;
+      }
+
+      .mini-site {
+        position: absolute;
+        inset: 0;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .mini-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 9px;
+        color: #0146FC;
+      }
+
+      .viewport.is-dark .mini-top {
+        color: #5A90FF;
+      }
+
+      .mini-toggle {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        text-transform: uppercase;
+        border: 1px solid #E5E5E0;
+        background: rgba(250, 250, 250, 0.9);
+        color: #3E3E3B;
+        padding: 4px 8px;
+        cursor: pointer;
+      }
+
+      .viewport.is-dark .mini-toggle {
+        border-color: #262A3C;
+        background: rgba(16, 18, 28, 0.9);
+        color: #D6D9E6;
+      }
+
+      .mini-word {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        line-height: 0.88;
+        color: #0146FC;
+        margin: 8px 0 6px;
+      }
+
+      .viewport.is-dark .mini-word {
+        color: #5A90FF;
+      }
+
+      .mini-sub {
+        font-size: 12px;
+        line-height: 1.4;
+        max-width: 30ch;
+        margin: 0;
+      }
+
+      .mini-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .mini-card {
+        height: 44px;
+        border-radius: 4px;
+        border: 1px solid #E5E5E0;
+        background: #FFFFFF;
+        padding: 6px 8px;
+        font-family: var(--font-mono);
+        font-size: 8.5px;
+        color: #0146FC;
+      }
+
+      .viewport.is-dark .mini-card {
+        border-color: #252A3D;
+        background: #141724;
+        color: #5A90FF;
+      }
+
+      .fx {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .num {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        z-index: 6;
+        font-family: var(--font-mono);
+        font-size: 9px;
+        color: #0146FC;
+        background: rgba(250, 250, 250, 0.88);
+        padding: 2px 6px;
+        pointer-events: none;
+      }
+
+      .viewport.is-dark .num {
+        color: #5A90FF;
+        background: rgba(10, 11, 16, 0.85);
+      }
+
+      .info {
+        padding: 13px 15px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .info h2 {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .info p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.46;
+        color: var(--body);
+      }
+
+      .play-btn {
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        border: 1px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        padding: 5px 9px;
+        cursor: pointer;
+      }
+
+      .play-btn:hover {
+        background: var(--ink);
+        color: #FFFFFF;
+      }
+
+      @media (max-width: 780px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="eyebrow">CLICK ANY PREVIEW OR "TEST" TO TOGGLE LIGHT ↔ DARK</div>
+          <h1>6 VENOM THEME TRANSITION DEMOS</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="trigger-all" id="trigger-all">Toggle All 6</button>
+          <a class="back" href="./index.html">← Back to Portfolio</a>
+        </div>
+      </header>
+
+      <main class="grid" id="grid"></main>
+    </div>
+
+    <script>
+      const DEMOS = [
+        {
+          id: "radial",
+          num: "01",
+          name: "Symbiote Radial Bloom",
+          desc: "Current style: organic multi-lobe tendril wave radiating from the toggle button, then parting open.",
+          dur: 1550,
+        },
+        {
+          id: "edges",
+          num: "02",
+          name: "Creeping Edge Tendrils",
+          desc: "Liquid symbiote spikes lunge inward from all four edges to engulf the center, then snap outward.",
+          dur: 1500,
+        },
+        {
+          id: "drip",
+          num: "03",
+          name: "Top-Down Symbiote Drip",
+          desc: "Thick glossy columns of dark/white liquid drip down unevenly from the top edge, then retract upward.",
+          dur: 1600,
+        },
+        {
+          id: "splatter",
+          num: "04",
+          name: "Venom Splash Shatter",
+          desc: "High-impact liquid burst from the button with trailing ink droplets and tendrils merging into the new theme.",
+          dur: 1450,
+        },
+        {
+          id: "diagonal",
+          num: "05",
+          name: "Diagonal Liquid Slash",
+          desc: "Razor-sharp jagged liquid curtain slicing corner-to-corner with a glowing electric-blue wet rim.",
+          dur: 1350,
+        },
+        {
+          id: "metaball",
+          num: "06",
+          name: "Gooey Metaball Melt",
+          desc: "Multiple symbiote blobs erupt across the screen, fuse seamlessly into one mass, and dissolve into bubbles.",
+          dur: 1650,
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      const instances = [];
+
+      DEMOS.forEach((d) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="viewport" data-id="${d.id}">
+            <div class="mini-site">
+              <div class="mini-top">
+                <span>PRAKHAR · IST</span>
+                <button type="button" class="mini-toggle">◐ Dark</button>
+              </div>
+              <div>
+                <div class="mini-word">PRAKHAR<br/>SAHU</div>
+                <p class="mini-sub">AI Intern @ Sentrix Robotics. NLP, Computer Vision &amp; LLMs.</p>
+              </div>
+              <div class="mini-cards">
+                <div class="mini-card">01 / AI SYSTEMS</div>
+                <div class="mini-card">02 / RESEARCH</div>
+              </div>
+            </div>
+            <canvas class="fx"></canvas>
+            <span class="num">${d.num}</span>
+          </div>
+          <div class="info">
+            <div>
+              <h2>${d.name}</h2>
+              <p>${d.desc}</p>
+            </div>
+            <button type="button" class="play-btn">Test</button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const vp = card.querySelector(".viewport");
+        const canvas = card.querySelector("canvas");
+        const toggleBtn = card.querySelector(".mini-toggle");
+        const playBtn = card.querySelector(".play-btn");
+        const ctx = canvas.getContext("2d");
+
+        const inst = {
+          def: d,
+          vp,
+          canvas,
+          ctx,
+          toggleBtn,
+          isDark: false,
+          busy: false,
+          trigger() {
+            if (inst.busy) return;
+            runTransition(inst);
+          },
+        };
+        instances.push(inst);
+
+        vp.addEventListener("click", (e) => {
+          e.preventDefault();
+          inst.trigger();
+        });
+        playBtn.addEventListener("click", () => inst.trigger());
+      });
+
+      document.getElementById("trigger-all").addEventListener("click", () => {
+        instances.forEach((inst, i) => setTimeout(() => inst.trigger(), i * 90));
+      });
+
+      function swapState(inst, nextDark) {
+        inst.isDark = nextDark;
+        inst.vp.classList.toggle("is-dark", nextDark);
+        inst.toggleBtn.textContent = nextDark ? "☀ Light" : "◐ Dark";
+      }
+
+      function drawOrganicBlob(ctx, cx, cy, radius, phase, stretch, spikes = 9) {
+        const lobes = 110;
+        ctx.beginPath();
+        for (let i = 0; i <= lobes; i++) {
+          const a = (i / lobes) * Math.PI * 2;
+          const wob =
+            Math.sin(a * 4 + phase * 1.1) * 0.08 +
+            Math.sin(a * 7 - phase * 1.4) * 0.06 +
+            Math.sin(a * 11 + phase * 0.9) * 0.04;
+          const sp = Math.pow(Math.max(0, Math.sin(a * spikes + phase * 1.7)), 6) * 0.34;
+          const r = Math.max(0, radius * (1 + (wob + sp) * stretch));
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function runTransition(inst) {
+        inst.busy = true;
+        const rect = inst.vp.getBoundingClientRect();
+        const W = Math.floor(rect.width);
+        const H = Math.floor(rect.height);
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        inst.canvas.width = W * DPR;
+        inst.canvas.height = H * DPR;
+        const ctx = inst.ctx;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        const nextDark = !inst.isDark;
+        const fill = nextDark ? "#0A0B10" : "#FAFAFA";
+        const edge = nextDark ? "#0146FC" : "#5A90FF";
+        const sheen = nextDark ? "rgba(90,144,255,0.45)" : "rgba(1,70,252,0.32)";
+        const ox = W - 44;
+        const oy = 28;
+        const maxR = Math.hypot(W, H) * 1.15;
+
+        // Pre-seed helpers per demo type
+        const drips = Array.from({ length: 18 }, (_, i) => ({
+          x: (i / 17) * W,
+          speed: 0.72 + Math.abs(Math.sin(i * 4.3)) * 0.58,
+          w: W / 12 + Math.sin(i * 2.1) * 10,
+        }));
+        const drops = Array.from({ length: 24 }, (_, i) => {
+          const ang = Math.PI * 0.55 + Math.random() * Math.PI * 0.65;
+          return {
+            ang,
+            spd: 0.6 + Math.random() * 1.15,
+            size: 5 + Math.random() * 14,
+            lag: Math.random() * 0.16,
+          };
+        });
+        const metas = Array.from({ length: 11 }, (_, i) => ({
+          x: W * (0.1 + Math.random() * 0.8),
+          y: H * (0.12 + Math.random() * 0.76),
+          rMax: 55 + Math.random() * 85,
+          delay: (i / 11) * 0.28,
+        }));
+
+        const start = performance.now();
+        let swapped = false;
+
+        function frame(now) {
+          const p = Math.min(1, (now - start) / inst.def.dur);
+          ctx.clearRect(0, 0, W, H);
+
+          const type = inst.def.id;
+
+          if (type === "radial") {
+            if (p < 0.5) {
+              const t = p / 0.5;
+              const ease = 1 - Math.pow(1 - t, 3);
+              drawOrganicBlob(ctx, ox, oy, 10 + ease * maxR + 10, t * 2.4, (1 - t * 0.45) * 1.2);
+              ctx.fillStyle = edge;
+              ctx.globalAlpha = 0.65;
+              ctx.fill();
+              drawOrganicBlob(ctx, ox, oy, 10 + ease * maxR, t * 2.4, 1 - t * 0.45);
+              ctx.fillStyle = fill;
+              ctx.globalAlpha = 1;
+              ctx.fill();
+              ctx.strokeStyle = sheen;
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+            } else {
+              if (!swapped) { swapped = true; swapState(inst, nextDark); }
+              const t = (p - 0.5) / 0.5;
+              const ease = t * t * (3 - 2 * t);
+              ctx.fillStyle = fill;
+              ctx.fillRect(0, 0, W, H);
+              ctx.save();
+              ctx.globalCompositeOperation = "destination-out";
+              drawOrganicBlob(ctx, ox, oy, ease * maxR * 1.1, 2.4 + t * 2.5, 0.85);
+              ctx.fillStyle = "#000";
+              ctx.fill();
+              ctx.restore();
+              drawOrganicBlob(ctx, ox, oy, ease * maxR * 1.1, 2.4 + t * 2.5, 0.85);
+              ctx.strokeStyle = edge;
+              ctx.globalAlpha = 1 - t;
+              ctx.lineWidth = 3 * (1 - t);
+              ctx.stroke();
+            }
+          } else if (type === "edges") {
+            const t = p < 0.5 ? 1 - Math.pow(1 - p * 2, 3) : 1 - Math.pow((p - 0.5) * 2, 2);
+            if (p >= 0.5 && !swapped) { swapped = true; swapState(inst, nextDark); }
+            ctx.fillStyle = fill;
+            ctx.fillRect(0, 0, W, H);
+            // Carve open a jagged symbiote eye in the center
+            const openR = (1 - t) * maxR * 0.62;
+            if (openR > 2) {
+              ctx.save();
+              ctx.globalCompositeOperation = "destination-out";
+              drawOrganicBlob(ctx, W / 2, H / 2, openR, p * 4, 1.35, 11);
+              ctx.fillStyle = "#000";
+              ctx.fill();
+              ctx.restore();
+              drawOrganicBlob(ctx, W / 2, H / 2, openR, p * 4, 1.35, 11);
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            }
+          } else if (type === "drip") {
+            const phase = p < 0.5 ? p * 2 : 1 - (p - 0.5) * 2;
+            const ease = p < 0.5 ? 1 - Math.pow(1 - phase, 2.6) : phase * phase;
+            if (p >= 0.5 && !swapped) { swapped = true; swapState(inst, nextDark); }
+            ctx.fillStyle = fill;
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            for (let i = 0; i < drips.length; i++) {
+              const dr = drips[i];
+              const y = Math.min(H + 34, ease * (H + 90) * dr.speed);
+              if (i === 0) ctx.lineTo(0, y);
+              else {
+                const prev = drips[i - 1];
+                const py = Math.min(H + 34, ease * (H + 90) * prev.speed);
+                ctx.quadraticCurveTo((prev.x + dr.x) / 2, Math.max(py, y) + 22 * Math.sin(p * Math.PI), dr.x, y);
+              }
+            }
+            ctx.lineTo(W, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          } else if (type === "splatter") {
+            if (p < 0.52) {
+              const t = p / 0.52;
+              const ease = 1 - Math.pow(1 - t, 3);
+              ctx.fillStyle = fill;
+              drawOrganicBlob(ctx, ox, oy, ease * maxR * 1.05, t * 3.2, 1.4, 12);
+              ctx.fill();
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+              // Detached flying venom droplets
+              drops.forEach((dr) => {
+                const dt = Math.max(0, t - dr.lag);
+                const dist = dt * maxR * dr.spd;
+                const x = ox + Math.cos(dr.ang) * dist;
+                const y = oy + Math.sin(dr.ang) * dist;
+                ctx.fillStyle = edge;
+                ctx.beginPath();
+                ctx.arc(x, y, dr.size * (1 - t * 0.4), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = fill;
+                ctx.beginPath();
+                ctx.arc(x, y, dr.size * 0.72 * (1 - t * 0.4), 0, Math.PI * 2);
+                ctx.fill();
+              });
+            } else {
+              if (!swapped) { swapped = true; swapState(inst, nextDark); }
+              const t = (p - 0.52) / 0.48;
+              ctx.fillStyle = fill;
+              ctx.globalAlpha = 1 - t * t;
+              ctx.fillRect(0, 0, W, H);
+            }
+          } else if (type === "diagonal") {
+            const ease = p < 0.5 ? 1 - Math.pow(1 - p * 2, 3) : (p - 0.5) * 2;
+            if (p >= 0.5 && !swapped) { swapped = true; swapState(inst, nextDark); }
+            const offset = p < 0.5 ? ease * (W + H + 120) : (W + H + 120) + ease * (W + H + 120);
+            ctx.save();
+            ctx.beginPath();
+            const pts = 40;
+            const startD = p < 0.5 ? 0 : offset - (W + H + 120);
+            const endD = p < 0.5 ? offset : W + H + 200;
+            ctx.moveTo(W, 0);
+            for (let i = 0; i <= pts; i++) {
+              const r = i / pts;
+              const jag = Math.sin(r * 22 + p * 8) * 18 + Math.pow(Math.max(0, Math.sin(r * 9 + p * 5)), 4) * 32;
+              const x = W - startD * r - jag;
+              const y = startD * (1 - r) + jag;
+              if (i === 0) ctx.moveTo(W, -40);
+              ctx.lineTo(x, y);
+            }
+            if (p < 0.5) {
+              ctx.lineTo(W + 60, H + 60);
+            } else {
+              ctx.lineTo(-80, -80);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
+          } else if (type === "metaball") {
+            if (p < 0.52) {
+              const t = p / 0.52;
+              metas.forEach((m) => {
+                const lt = Math.max(0, Math.min(1, (t - m.delay) / (1 - m.delay)));
+                const ease = 1 - Math.pow(1 - lt, 3);
+                drawOrganicBlob(ctx, m.x, m.y, ease * m.rMax * 2.1, t * 2.8 + m.delay * 6, 0.85, 8);
+                ctx.fillStyle = edge;
+                ctx.globalAlpha = 0.25;
+                ctx.fill();
+                ctx.fillStyle = fill;
+                ctx.globalAlpha = 1;
+                ctx.fill();
+              });
+            } else {
+              if (!swapped) { swapped = true; swapState(inst, nextDark); }
+              const t = (p - 0.52) / 0.48;
+              ctx.fillStyle = fill;
+              ctx.fillRect(0, 0, W, H);
+              ctx.save();
+              ctx.globalCompositeOperation = "destination-out";
+              metas.forEach((m) => {
+                const ease = t * t * (3 - 2 * t);
+                drawOrganicBlob(ctx, m.x, m.y, ease * m.rMax * 2.4, 2.8 + t * 3 + m.delay * 5, 0.9, 8);
+                ctx.fillStyle = "#000";
+                ctx.fill();
+              });
+              ctx.restore();
+            }
+          }
+
+          ctx.globalAlpha = 1;
+          if (p < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, W, H);
+            inst.busy = false;
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+    </script>
+  </body>
+</html>
