@@ -964,7 +964,7 @@
   }
 
   const scrambleTargets = document.querySelectorAll(
-    ".hero-h1, .section-header h2, .job-title, .wc-title, .sp-title"
+    ".hero-h1, .section-header h2, .job-title, .proj-title, .wc-title, .sp-title"
   );
   if ("IntersectionObserver" in window) {
     const scrambleObserver = new IntersectionObserver(
