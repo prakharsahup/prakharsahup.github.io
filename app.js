@@ -1,23 +1,12 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let paused = prefersReduced;
-  const motionBtn = document.getElementById("motion-toggle");
+  const paused = prefersReduced;
   const rootEl = document.documentElement;
   let isDark = false;
   try {
     isDark = localStorage.getItem("ps-theme") === "dark";
   } catch {}
   if (isDark) rootEl.setAttribute("data-theme", "dark");
-
-  function syncMotionBtn() {
-    motionBtn.textContent = paused ? "Play animations" : "Pause animations";
-    motionBtn.setAttribute("aria-pressed", String(paused));
-  }
-  syncMotionBtn();
-  motionBtn.addEventListener("click", () => {
-    paused = !paused;
-    syncMotionBtn();
-  });
 
   /* =========================================================
      0. DIGITAL VENOM WEBGL2 THEME TRANSITION + DARK THEME

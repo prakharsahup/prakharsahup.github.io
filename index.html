@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prakhar Sahu — AI &amp; ML Engineer</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="alternate" type="text/markdown" href="./agent.md" title="Agent-readable profile (agent.md)" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,15 +35,10 @@
         <span class="theme-glyph" id="theme-glyph" aria-hidden="true">◐</span>
         <span id="theme-label">Dark theme</span>
       </button>
-      <button
-        type="button"
-        id="motion-toggle"
-        data-motion-toggle
-        class="motion-btn"
-        aria-pressed="false"
-      >
-        Pause animations
-      </button>
+      <div class="mode-switch" role="group" aria-label="View mode">
+        <span class="mode-opt is-active" aria-current="page">Human</span>
+        <a href="./agent.html" class="mode-opt">Agent</a>
+      </div>
     </div>
 
     <!-- Fixed Left Sidebar Navigation -->

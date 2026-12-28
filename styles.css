@@ -161,6 +161,36 @@ body {
   color: var(--ink);
 }
 
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: rgba(250, 250, 250, 0.92);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-opt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.2;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.mode-opt:hover {
+  color: var(--ink);
+}
+
+.mode-opt.is-active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
 /* ============================================
    FIXED LEFT SIDEBAR NAVIGATION
    ============================================ */
@@ -1725,6 +1755,16 @@ body {
 [data-theme="dark"] .motion-btn:hover {
   border-color: var(--ink);
   color: var(--ink);
+}
+
+[data-theme="dark"] .mode-switch {
+  background: rgba(16, 18, 28, 0.9);
+  border-color: var(--rule);
+}
+
+[data-theme="dark"] .mode-opt.is-active {
+  background: var(--ink);
+  color: #0A0B10;
 }
 
 [data-theme="dark"] .company-name,
