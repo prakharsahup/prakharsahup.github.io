@@ -326,13 +326,27 @@ body {
 }
 
 .hero-h1 {
-  margin: 0 0 24px;
+  margin: 0 0 14px;
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 6.2vw, 4.1rem);
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.015em;
   color: var(--ink);
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  max-width: 560px;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.48;
+  color: var(--body);
+}
+
+.hero-sub strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .hero-copy {
