@@ -3323,10 +3323,13 @@ body {
 
 .ledger-row {
   display: grid;
-  grid-template-columns: 78px 220px minmax(0, 1fr) 82px;
-  gap: 14px;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "id repo badge"
+    "id desc badge";
+  gap: 3px 16px;
   align-items: center;
-  padding: 13px 6px;
+  padding: 14px 6px;
   border-bottom: 1px solid var(--rule);
   text-decoration: none;
   color: inherit;
@@ -3339,35 +3342,44 @@ body {
 }
 
 .lr-id {
+  grid-area: id;
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .lr-repo {
+  grid-area: repo;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .lr-desc {
+  grid-area: desc;
+  min-width: 0;
   font-size: 14px;
+  line-height: 1.45;
   color: var(--body);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .lr-badge {
+  grid-area: badge;
   justify-self: end;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.05em;
-  padding: 2px 6px;
+  padding: 3px 8px;
   background: rgba(22, 155, 79, 0.12);
   color: #169B4F;
   border: 1px solid rgba(22, 155, 79, 0.3);
+  white-space: nowrap;
 }
 
 /* Terminal breadcrumb footer */
@@ -3677,8 +3689,12 @@ body {
   }
 
   .ledger-row {
-    grid-template-columns: 68px minmax(0, 1fr) 74px;
-    row-gap: 4px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id repo badge"
+      "desc desc desc";
+    gap: 6px 10px;
+    padding: 12px 4px;
   }
 
   .lr-desc {
@@ -5214,6 +5230,9 @@ footer.footer {
 
   .ledger-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id repo badge"
+      "desc desc desc";
     gap: 6px 10px;
     padding: 12px 4px;
   }
