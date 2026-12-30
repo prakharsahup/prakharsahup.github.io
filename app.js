@@ -361,56 +361,541 @@
   }
 
   /* =========================================================
-     4. ABOUT ME: BLUE HALFTONE PORTRAIT + 3×3 DITHERED ARTIFACTS
+     4. ABOUT ME: REAL PFP -> BAYER DITHER / ASCII / DOTS / RAW
+        + CURSOR X-RAY LENS + PIXEL DECODE + CROP/FULL TOGGLE
      ========================================================= */
   const pCanvas = document.getElementById("portrait-canvas");
-  const pctx = pCanvas.getContext("2d");
-  function drawPortraitHalftone() {
-    const w = 300;
-    const h = 400;
-    pCanvas.width = w;
-    pCanvas.height = h;
-    // Soft pale blue ocean & sky backdrop
-    const sky = pctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, "#E4ECFF");
-    sky.addColorStop(0.55, "#BBD0FF");
-    sky.addColorStop(0.56, "#6D9BFF");
-    sky.addColorStop(1, "#4077F5");
-    pctx.fillStyle = sky;
-    pctx.fillRect(0, 0, w, h);
+  const pctx = pCanvas ? pCanvas.getContext("2d") : null;
+  const pStage = document.getElementById("portrait-stage");
+  const pCard = document.getElementById("portrait-card");
+  const pHint = document.getElementById("ap-hint");
+  const pCropBtn = document.getElementById("ap-crop-btn");
+  const pModeBtns = Array.from(document.querySelectorAll(".pf-mode-btn"));
 
-    // Friendly minimal stylized portrait silhouette + halftone grid overlay
-    pctx.fillStyle = "#FAFAFA";
-    pctx.beginPath();
-    pctx.ellipse(w / 2, h * 0.94, 118, 120, 0, Math.PI, 0);
-    pctx.fill();
-    pctx.fillStyle = "#0146FC";
-    pctx.beginPath();
-    pctx.arc(w / 2, h * 0.39, 54, 0, Math.PI * 2);
-    pctx.fill();
-    pctx.fillStyle = "#FAFAFA";
-    pctx.beginPath();
-    pctx.arc(w / 2, h * 0.41, 44, 0, Math.PI * 2);
-    pctx.fill();
-    // Subtle smile
-    pctx.strokeStyle = "#0146FC";
-    pctx.lineWidth = 3;
-    pctx.beginPath();
-    pctx.arc(w / 2, h * 0.41, 20, 0.25, Math.PI - 0.25);
-    pctx.stroke();
+  const P_W = 360;
+  const P_H = 440;
+  let pMode = "dither";
+  let pFullCrop = false;
+  let pDecoded = false;
+  let pInView = false;
+  let pDecodeTimer = null;
+  const pLens = { x: P_W / 2, y: P_H / 2, tx: P_W / 2, ty: P_H / 2, r: 0, tr: 0, active: false };
 
-    // Halftone blue dot overlay for authentic editorial print feel
-    pctx.fillStyle = "rgba(1, 70, 252, 0.26)";
-    for (let y = 4; y < h; y += 6) {
-      for (let x = 4; x < w; x += 6) {
-        const r = 0.8 + ((x + y) % 12 === 0 ? 0.9 : 0.3);
-        pctx.beginPath();
-        pctx.arc(x, y, r, 0, Math.PI * 2);
-        pctx.fill();
-      }
+  const pImg = new Image();
+  pImg.decoding = "async";
+  const pRawCanvas = document.createElement("canvas");
+  pRawCanvas.width = P_W;
+  pRawCanvas.height = P_H;
+  const pRawCtx = pRawCanvas.getContext("2d", { willReadFrequently: true });
+
+  const pStyledCanvas = document.createElement("canvas");
+  pStyledCanvas.width = P_W;
+  pStyledCanvas.height = P_H;
+  const pStyledCtx = pStyledCanvas.getContext("2d");
+
+  let pRawData = null;
+  let pHasImage = false;
+  let pTainted = false;
+  let pBakedCrop = null;
+  let pBakedFull = null;
+
+  function decodeB64Lum(b64) {
+    if (!b64) return null;
+    try {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    } catch {
+      return null;
     }
   }
-  drawPortraitHalftone();
+
+  if (window.PFP_LUM) {
+    pBakedCrop = decodeB64Lum(window.PFP_LUM.crop);
+    pBakedFull = decodeB64Lum(window.PFP_LUM.full);
+  }
+
+  let pCropT = 0; // 0 = waist-up crop, 1 = full bookstore shot
+  let pCropRaf = null;
+
+  // Shared photo placement geometry for smooth 60fps interpolation between crop & full
+  function getPortraitRect(t) {
+    const iw = pImg.naturalWidth || 1254;
+    const ih = pImg.naturalHeight || 1254;
+    // t = 0: generous 3:4.4 waist-up crop centered on Prakhar with headroom & bookshelves
+    const sw0 = iw * 0.68;
+    const sh0 = sw0 * (P_H / P_W);
+    const sx0 = Math.max(0, Math.min(iw - sw0, iw * 0.485 - sw0 / 2));
+    const sy0 = Math.max(0, Math.min(ih - sh0, ih * 0.15));
+    const s0 = P_W / sw0;
+    const dx0 = -sx0 * s0;
+    const dy0 = -sy0 * s0;
+    const dw0 = iw * s0;
+    const dh0 = ih * s0;
+    // t = 1: full letterboxed bookstore shot
+    const s1 = Math.min(P_W / iw, P_H / ih);
+    const dw1 = iw * s1;
+    const dh1 = ih * s1;
+    const dx1 = (P_W - dw1) / 2;
+    const dy1 = (P_H - dh1) / 2;
+    return {
+      dx: dx0 + (dx1 - dx0) * t,
+      dy: dy0 + (dy1 - dy0) * t,
+      dw: dw0 + (dw1 - dw0) * t,
+      dh: dh0 + (dh1 - dh0) * t,
+      fullRect: { dx: dx1, dy: dy1, dw: dw1, dh: dh1 },
+    };
+  }
+
+  // Unified luminance sampler (works identically on HTTP(S) live canvas AND file:// via pfp-data.js)
+  function samplePortraitLum(x, y) {
+    const cx = Math.max(0, Math.min(P_W - 1, Math.floor(x)));
+    const cy = Math.max(0, Math.min(P_H - 1, Math.floor(y)));
+    if (pRawData && !pTainted) {
+      const idx = (cy * P_W + cx) * 4;
+      return (0.299 * pRawData[idx] + 0.587 * pRawData[idx + 1] + 0.114 * pRawData[idx + 2]) / 255;
+    }
+    if (window.PFP_LUM) {
+      const lw = window.PFP_LUM.w;
+      const lh = window.PFP_LUM.h;
+      // Use sharp pre-cropped map when settled at t=0; interpolate inside pBakedFull during transition / full view
+      if (pCropT <= 0.001 && pBakedCrop) {
+        const lx = Math.max(0, Math.min(lw - 1, Math.floor((cx / P_W) * lw)));
+        const ly = Math.max(0, Math.min(lh - 1, Math.floor((cy / P_H) * lh)));
+        return pBakedCrop[ly * lw + lx] / 255;
+      }
+      if (pBakedFull) {
+        const rect = getPortraitRect(pCropT);
+        const u = (x - rect.dx) / rect.dw;
+        const v = (y - rect.dy) / rect.dh;
+        if (u < 0 || u > 1 || v < 0 || v > 1) return 0.08;
+        const fx = rect.fullRect.dx + u * rect.fullRect.dw;
+        const fy = rect.fullRect.dy + v * rect.fullRect.dh;
+        const lx = Math.max(0, Math.min(lw - 1, Math.floor((fx / P_W) * lw)));
+        const ly = Math.max(0, Math.min(lh - 1, Math.floor((fy / P_H) * lh)));
+        return pBakedFull[ly * lw + lx] / 255;
+      }
+    }
+    return 0.5;
+  }
+
+  function hasPortraitLum() {
+    return Boolean((pRawData && !pTainted) || pBakedCrop || pBakedFull);
+  }
+
+  function renderRawCrop() {
+    if (!pImg.complete || !pImg.naturalWidth) return false;
+    const rect = getPortraitRect(pCropT);
+    pRawCtx.fillStyle = isDark ? "#0E1324" : "#181412";
+    pRawCtx.fillRect(0, 0, P_W, P_H);
+    pRawCtx.drawImage(pImg, rect.dx, rect.dy, rect.dw, rect.dh);
+
+    pHasImage = true;
+    // During smooth tween on HTTP, keep pRawData live for real-time Bayer/ASCII/Dots zoom
+    if (!pTainted) {
+      try {
+        pRawData = pRawCtx.getImageData(0, 0, P_W, P_H).data;
+        pTainted = false;
+      } catch {
+        pRawData = null;
+        pTainted = true;
+      }
+    }
+    return true;
+  }
+
+  function animatePortraitCrop(toFull) {
+    if (pCropRaf) {
+      cancelAnimationFrame(pCropRaf);
+      pCropRaf = null;
+    }
+    clearInterval(pDecodeTimer);
+    pDecodeTimer = null;
+
+    const target = toFull ? 1 : 0;
+    if (paused) {
+      pCropT = target;
+      renderRawCrop();
+      renderStyledLayer();
+      paintPortraitFrame();
+      return;
+    }
+
+    const from = pCropT;
+    const duration = 560;
+    const start = performance.now();
+
+    function step(now) {
+      const u = Math.max(0, Math.min(1, (now - start) / duration));
+      // Smooth ease-in-out cubic camera pull-back / zoom-in
+      const eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      pCropT = from + (target - from) * eased;
+      renderRawCrop();
+      renderStyledLayer();
+      paintPortraitFrame();
+      if (u < 1) {
+        pCropRaf = requestAnimationFrame(step);
+      } else {
+        pCropT = target;
+        renderRawCrop();
+        renderStyledLayer();
+        paintPortraitFrame();
+        pCropRaf = null;
+      }
+    }
+
+    pCropRaf = requestAnimationFrame(step);
+  }
+
+  function renderStyledLayer(forceCell) {
+    if (!pHasImage && !hasPortraitLum()) return;
+    const w = P_W;
+    const h = P_H;
+
+    // 4) RAW: completely untouched warm full-color photograph
+    if (pMode === "raw" && !forceCell) {
+      pStyledCtx.save();
+      pStyledCtx.filter = "none";
+      pStyledCtx.clearRect(0, 0, w, h);
+      if (pHasImage) pStyledCtx.drawImage(pRawCanvas, 0, 0);
+      pStyledCtx.restore();
+      return;
+    }
+
+    if (!hasPortraitLum()) {
+      if (pHasImage) pStyledCtx.drawImage(pRawCanvas, 0, 0);
+      return;
+    }
+
+    // 1) DITHER: strict 1-bit Bayer 4×4 ordered dither checkerboard (zero midtones)
+    if (pMode === "dither" || (forceCell && pMode !== "ascii" && pMode !== "dots")) {
+      const cell = forceCell || 4;
+      const bg = isDark ? [10, 14, 27] : [248, 250, 255];
+      const ink = isDark ? [107, 162, 255] : [1, 70, 252];
+      const img = pStyledCtx.createImageData(w, h);
+      const d = img.data;
+      for (let y = 0; y < h; y += cell) {
+        const by = Math.floor(y / cell) & 3;
+        for (let x = 0; x < w; x += cell) {
+          const bx = Math.floor(x / cell) & 3;
+          let lum = samplePortraitLum(x + (cell >> 1), y + (cell >> 1));
+          // Crisp S-curve so face, glasses, sweatshirt & shelves pop in pure 1-bit
+          lum = Math.max(0, Math.min(1, (lum - 0.46) * 1.55 + 0.5));
+          const th = BAYER4[by * 4 + bx];
+          const col = lum < th ? ink : bg;
+          for (let dy = 0; dy < cell && y + dy < h; dy++) {
+            for (let dx = 0; dx < cell && x + dx < w; dx++) {
+              const i = ((y + dy) * w + (x + dx)) * 4;
+              d[i] = col[0];
+              d[i + 1] = col[1];
+              d[i + 2] = col[2];
+              d[i + 3] = 255;
+            }
+          }
+        }
+      }
+      pStyledCtx.putImageData(img, 0, 0);
+      return;
+    }
+
+    // 2) ASCII: crisp dark terminal character portrait with luminous cobalt + lime glyphs
+    if (pMode === "ascii") {
+      const stepY = forceCell ? Math.max(9, forceCell) : 8;
+      const stepX = Math.max(5, Math.round(stepY * 0.68));
+      const ramp = " .:-=+*#%@";
+      pStyledCtx.save();
+      pStyledCtx.fillStyle = "#070B16";
+      pStyledCtx.fillRect(0, 0, w, h);
+      pStyledCtx.font = `700 ${Math.round(stepY * 1.25)}px "VT323", "Courier New", monospace`;
+      pStyledCtx.textAlign = "center";
+      pStyledCtx.textBaseline = "middle";
+      for (let y = stepY / 2; y < h; y += stepY) {
+        for (let x = stepX / 2; x < w; x += stepX) {
+          let lum = samplePortraitLum(x, y);
+          // Boost highlights so light sweatshirt & face emerge brightly out of dark terminal
+          lum = Math.max(0, Math.min(1, (lum - 0.42) * 1.38 + 0.52));
+          const ci = Math.min(ramp.length - 1, Math.floor(lum * ramp.length));
+          const ch = ramp[ci];
+          if (ch === " ") continue;
+          if (lum > 0.72) pStyledCtx.fillStyle = "#C7F268";
+          else if (lum > 0.46) pStyledCtx.fillStyle = "#6DA4FF";
+          else pStyledCtx.fillStyle = "#314987";
+          pStyledCtx.fillText(ch, x, y);
+        }
+      }
+      pStyledCtx.restore();
+      return;
+    }
+
+    // 3) DOTS: classic 45°-rotated newspaper/comic Ben-Day halftone dots
+    if (pMode === "dots") {
+      const spacing = forceCell ? Math.max(10, forceCell + 2) : 9;
+      pStyledCtx.save();
+      pStyledCtx.fillStyle = isDark ? "#0A0E1B" : "#FFFFFF";
+      pStyledCtx.fillRect(0, 0, w, h);
+      pStyledCtx.fillStyle = isDark ? "#5A90FF" : "#0146FC";
+      const invSqrt2 = Math.SQRT1_2;
+      const cx = w / 2;
+      const cy = h / 2;
+      const diag = Math.hypot(w, h) * 0.6;
+      for (let v = -diag; v <= diag; v += spacing) {
+        for (let u = -diag; u <= diag; u += spacing) {
+          // Rotate grid coordinates by 45 degrees for authentic print halftone angle
+          const px = cx + (u - v) * invSqrt2;
+          const py = cy + (u + v) * invSqrt2;
+          if (px < -spacing || px > w + spacing || py < -spacing || py > h + spacing) continue;
+          let lum = samplePortraitLum(px, py);
+          lum = Math.max(0, Math.min(1, (lum - 0.48) * 1.35 + 0.5));
+          // Dark areas = big bold dots; bright areas = tiny dots or blank paper
+          const darkness = isDark ? lum : 1 - lum;
+          const rad = darkness * (spacing * 0.58);
+          if (rad < 0.7) continue;
+          pStyledCtx.beginPath();
+          pStyledCtx.arc(px, py, rad, 0, Math.PI * 2);
+          pStyledCtx.fill();
+        }
+      }
+      pStyledCtx.restore();
+    }
+  }
+
+  function paintPortraitFrame() {
+    if (!pCanvas || !pctx) return;
+    if (pCanvas.width !== P_W || pCanvas.height !== P_H) {
+      pCanvas.width = P_W;
+      pCanvas.height = P_H;
+    }
+    if (!pHasImage && !hasPortraitLum()) {
+      pctx.fillStyle = isDark ? "#0E1324" : "#E8EEFF";
+      pctx.fillRect(0, 0, P_W, P_H);
+      return;
+    }
+    pctx.drawImage(pStyledCanvas, 0, 0);
+
+    // Smooth cursor X-ray aperture lens revealing warm full-color photo
+    if (pMode !== "raw" && pLens.r > 1.5) {
+      pctx.save();
+      pctx.beginPath();
+      pctx.arc(pLens.x, pLens.y, pLens.r, 0, Math.PI * 2);
+      pctx.clip();
+      pctx.drawImage(pRawCanvas, 0, 0);
+      pctx.restore();
+
+      // Crisp cobalt registration ring + crosshair ticks
+      pctx.save();
+      pctx.strokeStyle = isDark ? "#C7F268" : "#0146FC";
+      pctx.lineWidth = 2;
+      pctx.beginPath();
+      pctx.arc(pLens.x, pLens.y, pLens.r, 0, Math.PI * 2);
+      pctx.stroke();
+
+      pctx.lineWidth = 1.5;
+      const rr = pLens.r;
+      pctx.beginPath();
+      pctx.moveTo(pLens.x - rr - 6, pLens.y); pctx.lineTo(pLens.x - rr + 5, pLens.y);
+      pctx.moveTo(pLens.x + rr - 5, pLens.y); pctx.lineTo(pLens.x + rr + 6, pLens.y);
+      pctx.moveTo(pLens.x, pLens.y - rr - 6); pctx.lineTo(pLens.x, pLens.y - rr + 5);
+      pctx.moveTo(pLens.x, pLens.y + rr - 5); pctx.lineTo(pLens.x, pLens.y + rr + 6);
+      pctx.stroke();
+      pctx.restore();
+    }
+  }
+
+  function runPortraitDecode() {
+    if (paused || !hasPortraitLum() || pMode === "raw") {
+      renderStyledLayer();
+      paintPortraitFrame();
+      return;
+    }
+    clearInterval(pDecodeTimer);
+    const steps = pMode === "raw" ? [14, 8, 4, 0] : [16, 10, 6, 0];
+    let si = 0;
+    pDecodeTimer = setInterval(() => {
+      const c = steps[si];
+      if (c === 0) {
+        clearInterval(pDecodeTimer);
+        pDecodeTimer = null;
+        renderStyledLayer();
+      } else {
+        renderStyledLayer(c);
+      }
+      paintPortraitFrame();
+      si++;
+      if (si >= steps.length) {
+        clearInterval(pDecodeTimer);
+        pDecodeTimer = null;
+      }
+    }, 95);
+  }
+
+  function drawPortraitHalftone() {
+    if (renderRawCrop()) {
+      renderStyledLayer();
+    }
+    paintPortraitFrame();
+  }
+
+  pImg.addEventListener("load", () => {
+    renderRawCrop();
+    renderStyledLayer();
+    paintPortraitFrame();
+    if (pInView && !pDecoded) {
+      pDecoded = true;
+      runPortraitDecode();
+    }
+  });
+  pImg.addEventListener("error", () => {
+    if (pHint) {
+      pHint.textContent = "PFP.JPG NOT FOUND";
+      pHint.classList.remove("is-hidden");
+    }
+  });
+  pImg.src = "./pfp.jpg";
+  if (pImg.complete && pImg.naturalWidth) {
+    renderRawCrop();
+  }
+  renderStyledLayer();
+  paintPortraitFrame();
+
+  // Map pointer coordinates on .ap-stage -> canvas pixel space accurately even under object-fit: cover
+  function mapStagePointerToCanvas(e) {
+    const r = pStage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / Math.max(1, r.width);
+    const ny = (e.clientY - r.top) / Math.max(1, r.height);
+    const stageAspect = r.width / Math.max(1, r.height);
+    const canvasAspect = P_W / P_H;
+    let cx, cy;
+    if (stageAspect > canvasAspect) {
+      // Container is wider than canvas: vertical edges cropped
+      const visibleH = P_W / stageAspect;
+      const offsetY = (P_H - visibleH) / 2;
+      cx = nx * P_W;
+      cy = offsetY + ny * visibleH;
+    } else {
+      // Container is taller than canvas: horizontal edges cropped
+      const visibleW = P_H * stageAspect;
+      const offsetX = (P_W - visibleW) / 2;
+      cx = offsetX + nx * visibleW;
+      cy = ny * P_H;
+    }
+    return { nx, ny, cx, cy };
+  }
+
+  // Animate lens radius smoothly without extra CPU when idle
+  let pLensRaf = null;
+  function tickPortraitLens() {
+    pLens.x += (pLens.tx - pLens.x) * 0.24;
+    pLens.y += (pLens.ty - pLens.y) * 0.24;
+    pLens.r += (pLens.tr - pLens.r) * 0.2;
+    paintPortraitFrame();
+    const stillMoving =
+      Math.abs(pLens.tx - pLens.x) > 0.3 ||
+      Math.abs(pLens.ty - pLens.y) > 0.3 ||
+      Math.abs(pLens.tr - pLens.r) > 0.3;
+    if (stillMoving || pLens.active) {
+      pLensRaf = requestAnimationFrame(tickPortraitLens);
+    } else {
+      pLens.r = 0;
+      paintPortraitFrame();
+      pLensRaf = null;
+    }
+  }
+  function kickLens() {
+    if (!pLensRaf) pLensRaf = requestAnimationFrame(tickPortraitLens);
+  }
+
+  if (pStage) {
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    pStage.addEventListener("pointermove", (e) => {
+      const { nx, ny, cx, cy } = mapStagePointerToCanvas(e);
+      pLens.tx = cx;
+      pLens.ty = cy;
+      if (pMode !== "raw") {
+        pLens.active = true;
+        pLens.tr = 78;
+        if (pHint) pHint.classList.add("is-hidden");
+        kickLens();
+      }
+      // Subtle 3D tilt + holographic sheen
+      if (canHover && !paused && pCard) {
+        pCard.style.setProperty("--tilt-x", `${((0.5 - ny) * 6).toFixed(2)}deg`);
+        pCard.style.setProperty("--tilt-y", `${((nx - 0.5) * 6).toFixed(2)}deg`);
+        pCard.style.setProperty("--sx", `${(nx * 100).toFixed(1)}%`);
+        pCard.style.setProperty("--sy", `${(ny * 100).toFixed(1)}%`);
+      }
+    });
+    pStage.addEventListener("pointerleave", () => {
+      pLens.active = false;
+      pLens.tr = 0;
+      if (pHint) pHint.classList.remove("is-hidden");
+      if (pCard) {
+        pCard.style.setProperty("--tilt-x", "0deg");
+        pCard.style.setProperty("--tilt-y", "0deg");
+      }
+      kickLens();
+    });
+    pStage.addEventListener("click", (e) => {
+      if (pMode === "raw") return;
+      const { cx, cy } = mapStagePointerToCanvas(e);
+      pLens.tx = cx;
+      pLens.ty = cy;
+      pLens.active = !pLens.active;
+      pLens.tr = pLens.active ? 86 : 0;
+      if (pHint) pHint.classList.toggle("is-hidden", pLens.active);
+      kickLens();
+    });
+  }
+
+  // Mode buttons: DITHER / ASCII / DOTS / RAW
+  pModeBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pMode = btn.dataset.pfMode;
+      pModeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (pHint) pHint.classList.toggle("is-hidden", pMode === "raw");
+      if (pMode === "raw") {
+        pLens.active = false;
+        pLens.tr = 0;
+      }
+      runPortraitDecode();
+    });
+  });
+
+  // Crop / Full toggle with smooth animated camera zoom
+  if (pCropBtn) {
+    pCropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pFullCrop = !pFullCrop;
+      pCropBtn.setAttribute("aria-pressed", String(pFullCrop));
+      pCropBtn.textContent = pFullCrop ? "FULL ⇄" : "CROP ⇄";
+      animatePortraitCrop(pFullCrop);
+    });
+  }
+
+  // Scroll-triggered pixel decode entrance when #about enters viewport
+  if (pCanvas && "IntersectionObserver" in window && !paused) {
+    const pObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            pInView = true;
+            if (!pDecoded && pHasImage) {
+              pDecoded = true;
+              runPortraitDecode();
+            }
+            pObs.unobserve(pCanvas);
+          }
+        });
+      },
+      { threshold: 0.28 }
+    );
+    pObs.observe(pCanvas);
+  }
 
   const artifactItems = [
     { label: "SYSTEMS ARCHITECTURE", d: `<path d="M22 6h4v4h-4V6zm-4 4h12v4H18v-4zm2 4h8v24h-8V14zm-6 24h20v4H14v-4z"/>` },
@@ -1163,7 +1648,6 @@
   function updateScrollChoreography(sy, pageProg) {
     if (paused) {
       workFrames.forEach((wf) => (wf.style.clipPath = "inset(0% 0% 0% 0% round 8px)"));
-      if (portraitCanvasEl) portraitCanvasEl.style.transform = "";
       return;
     }
 
@@ -1178,13 +1662,6 @@
       const insetH = (1 - eased) * 6;
       wf.style.clipPath = `inset(${insetV.toFixed(2)}% ${insetH.toFixed(2)}% ${insetV.toFixed(2)}% ${insetH.toFixed(2)}% round 8px)`;
     });
-
-    // 3) Subtle inner-frame parallax on the halftone portrait canvas so .fx-card hover lift never conflicts
-    if (aboutSection && portraitCanvasEl) {
-      const ar = aboutSection.getBoundingClientRect();
-      const ap = Math.max(-1, Math.min(1, (vh * 0.5 - (ar.top + ar.height * 0.35)) / vh));
-      portraitCanvasEl.style.transform = `scale(1.06) translate3d(0, ${(ap * -10).toFixed(1)}px, 0)`;
-    }
   }
 
   /* =========================================================

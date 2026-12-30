@@ -978,22 +978,31 @@
         </div>
 
         <div class="about-visual-split">
-          <div class="about-portrait-card fx-card" data-fx-card>
+          <div class="about-portrait-card fx-card" id="portrait-card" data-fx-card>
             <span class="pcard-glow" aria-hidden="true"></span>
             <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
             <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
             <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
             <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
-            <div class="ap-bar">
+            <div class="ap-bar ap-bar-modes">
               <span>PORTRAIT.BIN</span>
-              <span>300×400</span>
+              <div class="pf-modes" role="group" aria-label="Portrait render mode">
+                <button type="button" class="pf-mode-btn is-active" data-pf-mode="dither" aria-pressed="true">DITHER</button>
+                <button type="button" class="pf-mode-btn" data-pf-mode="ascii" aria-pressed="false">ASCII</button>
+                <button type="button" class="pf-mode-btn" data-pf-mode="dots" aria-pressed="false">DOTS</button>
+                <button type="button" class="pf-mode-btn" data-pf-mode="raw" aria-pressed="false">RAW</button>
+              </div>
             </div>
-            <div class="ap-stage">
-              <canvas id="portrait-canvas" aria-label="Dithered blue halftone portrait"></canvas>
+            <div class="ap-stage" id="portrait-stage">
+              <canvas id="portrait-canvas" aria-label="Portrait of Prakhar Sahu in a bookstore"></canvas>
+              <span class="ap-sheen" aria-hidden="true"></span>
+              <div class="ap-hint" id="ap-hint" aria-hidden="true">HOVER TO REVEAL</div>
             </div>
             <div class="ap-foot">
-              <span>PRAKHAR SAHU</span>
-              <span class="ap-coord">12.72°N 80.18°E</span>
+              <span class="ap-name">PRAKHAR SAHU</span>
+              <button type="button" class="ap-crop-btn" id="ap-crop-btn" aria-pressed="false" title="Toggle waist-up crop and full photo">
+                CROP ⇄
+              </button>
             </div>
           </div>
 
@@ -1148,6 +1157,7 @@
     </div>
 
     <script src="./symbiote-pixel.js"></script>
+    <script src="./pfp-data.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
