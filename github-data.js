@@ -7,10 +7,10 @@ window.GITHUB_DATA = {
     "followers": 17,
     "mergedPrs": 18,
     "openPrs": 3,
-    "contributionsYear": 155
+    "contributionsYear": 156
   },
   "contributions": {
-    "total": 155,
+    "total": 156,
     "activeDays": 40,
     "startDate": "2025-12-28",
     "endDate": "2026-12-30",
@@ -383,7 +383,7 @@ window.GITHUB_DATA = {
       1,
       12,
       1,
-      4
+      5
     ]
   },
   "languages": [
@@ -404,10 +404,10 @@ window.GITHUB_DATA = {
     }
   ],
   "upstreamStars": {
-    "llm-d/llm-d-router": 532,
+    "llm-d/llm-d-router": 533,
+    "llm-d-incubation/llm-d-validate": 7,
     "froth-labs/Avents": 2,
-    "bold-lab-ai/JaxMARL": 892,
-    "llm-d-incubation/llm-d-validate": 7
+    "bold-lab-ai/JaxMARL": 892
   },
   "recentPrs": [
     {
