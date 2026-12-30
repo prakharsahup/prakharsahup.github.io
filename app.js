@@ -1396,21 +1396,150 @@
   });
 
   /* =========================================================
-     7C. OPENSOURCE REAL GITHUB CONTRIBUTION HEATMAP (prakharsahup)
+     7C. OPENSOURCE REAL GITHUB DATA HYDRATION + HEATMAP
+         Reads window.GITHUB_DATA (auto-updated by GitHub Actions)
      ========================================================= */
   const contribCanvas = document.getElementById("contrib-canvas");
   const heatTip = document.getElementById("oss-heat-tip");
   const WEEKS = 52;
   const DAYS = 7;
-  // Exact contribution levels scraped from github.com/users/prakharsahup/contributions (2025-12-28 → 2026-12-26)
-  const REAL_LEVELS = "00000000000000000010000000000000000000111000000001000000000041000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000001220410000142020104110031100001000014000000000000000000000000010000100010000001001110001310";
+  // Fallback snapshot in case github-data.js is unavailable
+  const FALLBACK_LEVELS = "00000000000000000010000000000000000000111000000001000000000041000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000001220410000142020104110031100001000014000000000000000000000000010000100010000001001110001310";
+  const GH_DATA = window.GITHUB_DATA || null;
   let contribGrid = [];
+
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (ch) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+    ));
+  }
+
+  function hydrateGitHubSection() {
+    if (!GH_DATA) return;
+
+    // 1) Stat cards
+    if (GH_DATA.stats) {
+      const statMap = {
+        "PUBLIC REPOS": GH_DATA.stats.publicRepos,
+        "MERGED PRs": GH_DATA.stats.mergedPrs,
+        "OPEN PRs": GH_DATA.stats.openPrs,
+        "CONTRIBS / YR": GH_DATA.stats.contributionsYear,
+      };
+      document.querySelectorAll(".oss-stat").forEach((el) => {
+        const key = el.querySelector("span")?.textContent?.trim();
+        const valEl = el.querySelector("strong");
+        if (key && valEl && statMap[key] !== undefined) {
+          valEl.textContent = String(statMap[key]);
+        }
+      });
+    }
+
+    // 2) Upstream star counts on ecosystem chips
+    if (GH_DATA.upstreamStars) {
+      document.querySelectorAll(".eco-chip-ext").forEach((chip) => {
+        const href = chip.getAttribute("href") || "";
+        const m = href.match(/github\.com\/([^/]+\/[^/?#]+)/i);
+        const slug = m ? m[1] : "";
+        const stars = slug ? GH_DATA.upstreamStars[slug] : undefined;
+        const small = chip.querySelector("small");
+        if (small && typeof stars === "number" && stars >= 10) {
+          small.textContent = `★${stars}`;
+        }
+      });
+    }
+
+    // 3) Language breakdown bar & legend
+    if (Array.isArray(GH_DATA.languages) && GH_DATA.languages.length) {
+      const colors = ["var(--ink)", "#2ECC71", "#FF6B2B"];
+      const bar = document.querySelector(".oss-lang-bar");
+      if (bar) {
+        bar.innerHTML = GH_DATA.languages
+          .map(
+            (lang, i) =>
+              `<i style="width:${lang.pct}%;background:${colors[i % colors.length]}" title="${escapeHtml(lang.name)} ${lang.pct}%"></i>`
+          )
+          .join("");
+      }
+      const legend = document.querySelector(".oss-act-legend");
+      if (legend) {
+        const activeDays = GH_DATA.contributions?.activeDays;
+        const streakHtml =
+          typeof activeDays === "number"
+            ? `<span class="oss-streak">ACTIVE DAYS <strong>${activeDays} / YR</strong></span>`
+            : "";
+        legend.innerHTML =
+          GH_DATA.languages
+            .map(
+              (lang, i) =>
+                `<span><b style="background:${colors[i % colors.length]}"></b>${escapeHtml(lang.label)} ${lang.pct}%</span>`
+            )
+            .join("") + streakHtml;
+      }
+    }
+
+    // 4) Open & recent upstream PRs
+    if (Array.isArray(GH_DATA.recentPrs) && GH_DATA.recentPrs.length) {
+      const relWrap = document.querySelector(".oss-releases");
+      if (relWrap) {
+        relWrap.innerHTML = GH_DATA.recentPrs
+          .map((pr, i) => {
+            const cls =
+              pr.state === "MERGED"
+                ? "semver-patch"
+                : i === 2
+                ? "semver-major"
+                : "semver-minor";
+            return `<a href="${escapeHtml(pr.url)}" target="_blank" rel="noreferrer" class="rel-row">
+              <div class="rel-main">
+                <span class="rel-repo"><small>${escapeHtml(pr.owner)}/</small><strong>${escapeHtml(pr.name)}</strong></span>
+                <span class="rel-msg">${escapeHtml(pr.title)}</span>
+              </div>
+              <span class="rel-leader" aria-hidden="true"></span>
+              <div class="rel-meta">
+                <span class="semver ${cls}"><em class="sv-bump">#${escapeHtml(pr.number)}</em></span>
+                <span class="rel-time">${escapeHtml(pr.state)}</span>
+              </div>
+            </a>`;
+          })
+          .join("");
+      }
+    }
+
+    // 5) Curated merged upstream PRs ledger
+    if (Array.isArray(GH_DATA.mergedUpstream) && GH_DATA.mergedUpstream.length) {
+      const ledger = document.querySelector(".oss-ledger");
+      if (ledger) {
+        const subhead = ledger.querySelector(".oss-subhead");
+        const rowsHtml = GH_DATA.mergedUpstream
+          .map(
+            (pr) => `<a href="${escapeHtml(pr.url)}" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#${escapeHtml(pr.number)}</span>
+              <span class="lr-repo">${escapeHtml(pr.repo)}</span>
+              <span class="lr-desc">${escapeHtml(pr.title)}</span>
+              <span class="lr-badge">${escapeHtml(pr.state)}</span>
+            </a>`
+          )
+          .join("");
+        ledger.innerHTML = (subhead ? subhead.outerHTML : "") + rowsHtml;
+      }
+    }
+
+    // 6) Footer sync badge
+    const note = document.querySelector(".oss-demo-note");
+    if (note && GH_DATA.syncedLabel && GH_DATA.stats?.contributionsYear !== undefined) {
+      note.textContent = `SYNCED · ${GH_DATA.syncedLabel} · ${GH_DATA.stats.contributionsYear} CONTRIBS`;
+    }
+  }
+
+  hydrateGitHubSection();
 
   function buildContribData() {
     contribGrid = [];
-    const start = new Date("2025-12-28T00:00:00Z");
-    const tail = REAL_LEVELS.slice(-(WEEKS * DAYS));
-    const offset = REAL_LEVELS.length - tail.length;
+    const rawLevels = GH_DATA?.contributions?.levels || FALLBACK_LEVELS;
+    const startStr = GH_DATA?.contributions?.startDate || "2025-12-28";
+    const start = new Date(`${startStr}T00:00:00Z`);
+    const tail = rawLevels.slice(-(WEEKS * DAYS));
+    const offset = rawLevels.length - tail.length;
     for (let w = 0; w < WEEKS; w++) {
       const col = [];
       for (let d = 0; d < DAYS; d++) {

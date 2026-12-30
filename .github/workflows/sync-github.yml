@@ -1,0 +1,44 @@
+name: Sync GitHub Data
+
+on:
+  schedule:
+    # Runs every 6 hours at :17 UTC
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest GitHub profile data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: prakharsahup
+        run: node scripts/sync-github.mjs
+
+      - name: Commit updated github-data.js if changed
+        run: |
+          if git diff --quiet github-data.js; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-data.js
+          git commit -m "chore: sync github-data.js"
+          git push
