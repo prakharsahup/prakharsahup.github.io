@@ -7,10 +7,10 @@ window.GITHUB_DATA = {
     "followers": 17,
     "mergedPrs": 18,
     "openPrs": 3,
-    "contributionsYear": 154
+    "contributionsYear": 155
   },
   "contributions": {
-    "total": 154,
+    "total": 155,
     "activeDays": 40,
     "startDate": "2025-12-28",
     "endDate": "2026-12-30",
@@ -383,7 +383,7 @@ window.GITHUB_DATA = {
       1,
       12,
       1,
-      3
+      4
     ]
   },
   "languages": [
@@ -404,10 +404,10 @@ window.GITHUB_DATA = {
     }
   ],
   "upstreamStars": {
+    "llm-d/llm-d-router": 532,
     "froth-labs/Avents": 2,
     "bold-lab-ai/JaxMARL": 892,
-    "llm-d-incubation/llm-d-validate": 7,
-    "llm-d/llm-d-router": 532
+    "llm-d-incubation/llm-d-validate": 7
   },
   "recentPrs": [
     {
@@ -418,7 +418,7 @@ window.GITHUB_DATA = {
       "title": "sidecar: add POST /drain to wait for pending prefill",
       "url": "https://github.com/llm-d/llm-d-router/pull/5793",
       "state": "OPEN",
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "repo": "llm-d-incubation/llm-d-validate",
