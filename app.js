@@ -44,6 +44,7 @@
     syncThemeUI();
     if (typeof drawPortraitHalftone === "function") drawPortraitHalftone();
     lastCurtainP = -1;
+    if (typeof drawContribHeatmap === "function") drawContribHeatmap();
     if (typeof drawWordmarkFrame === "function") drawWordmarkFrame(performance.now() * 0.001);
   }
 
@@ -281,27 +282,33 @@
     wctx.restore();
   }
 
-  // ASCII experiment mini-canvas inside Side Quests
+  // ASCII experiment mini-canvas inside Open Source activity card
   const asciiCanvas = document.getElementById("ascii-canvas");
-  const actx = asciiCanvas.getContext("2d");
+  const actx = asciiCanvas ? asciiCanvas.getContext("2d") : null;
   const ASCII_CHARS = " .:-=+*#%@";
 
   function drawAscii(t) {
+    if (!asciiCanvas || !actx) return;
+    if (asciiCanvas.parentElement && asciiCanvas.parentElement.hidden) return;
     const r = asciiCanvas.getBoundingClientRect();
-    const w = Math.max(120, Math.floor(r.width || 220));
-    const h = Math.max(100, Math.floor(r.height || 150));
+    const w = Math.max(120, Math.floor(r.width || 620));
+    const h = Math.max(96, Math.floor(r.height || 102));
     if (asciiCanvas.width !== w || asciiCanvas.height !== h) {
       asciiCanvas.width = w;
       asciiCanvas.height = h;
     }
-    actx.fillStyle = "#0F1014";
+    actx.fillStyle = isDark ? "#0B0E17" : "#F4F7FF";
     actx.fillRect(0, 0, w, h);
-    actx.fillStyle = "#E8E8EE";
     actx.font = '10px "VT323", monospace';
     for (let y = 10; y < h; y += 10) {
       for (let x = 4; x < w; x += 8) {
         const v = cloudLum(x * 1.4, y * 1.4, t * 1.2);
         const ci = Math.min(ASCII_CHARS.length - 1, Math.floor(v * ASCII_CHARS.length));
+        if (isDark) {
+          actx.fillStyle = ci > 7 ? "#C7F268" : ci > 5 ? "#5A90FF" : "#56638F";
+        } else {
+          actx.fillStyle = ci > 7 ? "#0146FC" : ci > 5 ? "#4F7FFF" : "#A6B9F2";
+        }
         actx.fillText(ASCII_CHARS[ci], x, y);
       }
     }
@@ -337,7 +344,7 @@
   const aiItems = Array.from(document.querySelectorAll("#ai-list li"));
 
   function tickAI() {
-    if (paused) return;
+    if (paused || !aiPctEl || !aiFillEl || !aiItems.length) return;
     const st = aiSteps[aiIdx];
     aiPctEl.textContent = `${st.pct}%`;
     aiFillEl.style.width = `${st.pct}%`;
@@ -349,7 +356,9 @@
     });
     aiIdx = (aiIdx + 1) % aiSteps.length;
   }
-  setInterval(tickAI, 2100);
+  if (aiPctEl && aiFillEl && aiItems.length) {
+    setInterval(tickAI, 2100);
+  }
 
   /* =========================================================
      4. ABOUT ME: BLUE HALFTONE PORTRAIT + 3×3 DITHERED ARTIFACTS
@@ -403,33 +412,39 @@
   }
   drawPortraitHalftone();
 
-  const artifactIcons = [
-    // Tower
-    `<path d="M22 6h4v4h-4V6zm-4 4h12v4H18v-4zm2 4h8v24h-8V14zm-6 24h20v4H14v-4z"/>`,
-    // Card / Pouch
-    `<path d="M10 14h28v22H10V14zm4 4v14h20V18H14zm3 3h14v3H17v-3zm0 6h8v3h-8v-3z"/>`,
-    // Car
-    `<path d="M12 18l4-7h16l4 7h4v12h-5a3 3 0 0 1-6 0H19a3 3 0 0 1-6 0H8V18h4zm6-3l-2 4h16l-2-4H18z"/>`,
-    // Cap / Helmet
-    `<path d="M12 24a12 12 0 0 1 24 0v6H10v-4h2v-2zm24 4h6v3h-6v-3z"/>`,
-    // Guitar
-    `<path d="M30 8h4v4l-9 9a8 8 0 1 1-4-4l9-9zM16 28a4 4 0 1 0 0 .1z"/>`,
-    // Archway / Portal
-    `<path d="M10 38V18a14 14 0 0 1 28 0v20h-8V20a6 6 0 0 0-12 0v18h-8z"/>`,
-    // Camera / Synth
-    `<path d="M8 15h8l2-4h12l2 4h8v20H8V15zm16 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/>`,
-    // Building
-    `<path d="M12 8h24v32H12V8zm4 4v5h6v-5h-6zm10 0v5h6v-5h-6zm-10 9v5h6v-5h-6zm10 0v5h6v-5h-6zm-5 9v10h6V30h-6z"/>`,
-    // Headphones
-    `<path d="M10 26a14 14 0 0 1 28 0v10h-6V26a8 8 0 0 0-16 0v10h-6V26z"/>`,
+  const artifactItems = [
+    { label: "SYSTEMS ARCHITECTURE", d: `<path d="M22 6h4v4h-4V6zm-4 4h12v4H18v-4zm2 4h8v24h-8V14zm-6 24h20v4H14v-4z"/>` },
+    { label: "COMPUTE & HARDWARE", d: `<path d="M10 14h28v22H10V14zm4 4v14h20V18H14zm3 3h14v3H17v-3zm0 6h8v3h-8v-3z"/>` },
+    { label: "AUTONOMOUS ROBOTICS", d: `<path d="M12 18l4-7h16l4 7h4v12h-5a3 3 0 0 1-6 0H19a3 3 0 0 1-6 0H8V18h4zm6-3l-2 4h16l-2-4H18z"/>` },
+    { label: "EDGE & EMBEDDED AI", d: `<path d="M12 24a12 12 0 0 1 24 0v6H10v-4h2v-2zm24 4h6v3h-6v-3z"/>` },
+    { label: "MUSIC & SYNTHESIS", d: `<path d="M30 8h4v4l-9 9a8 8 0 1 1-4-4l9-9zM16 28a4 4 0 1 0 0 .1z"/>` },
+    { label: "GATEWAYS & PROTOCOLS", d: `<path d="M10 38V18a14 14 0 0 1 28 0v20h-8V20a6 6 0 0 0-12 0v18h-8z"/>` },
+    { label: "COMPUTER VISION", d: `<path d="M8 15h8l2-4h12l2 4h8v20H8V15zm16 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/>` },
+    { label: "DISTRIBUTED CLUSTERS", d: `<path d="M12 8h24v32H12V8zm4 4v5h6v-5h-6zm10 0v5h6v-5h-6zm-10 9v5h6v-5h-6zm10 0v5h6v-5h-6zm-5 9v10h6V30h-6z"/>` },
+    { label: "AUDIO & NLP MODELS", d: `<path d="M10 26a14 14 0 0 1 28 0v10h-6V26a8 8 0 0 0-16 0v10h-6V26z"/>` },
   ];
   const artifactsGrid = document.getElementById("artifacts-grid");
-  artifactsGrid.innerHTML = artifactIcons
-    .map(
-      (d) =>
-        `<div class="artifact-cell"><svg viewBox="0 0 48 48" fill="#0146FC" shape-rendering="crispEdges">${d}</svg></div>`
-    )
-    .join("");
+  const artifactReadout = document.getElementById("artifacts-readout-text");
+  if (artifactsGrid) {
+    artifactsGrid.innerHTML = artifactItems
+      .map(
+        (item, idx) =>
+          `<button type="button" class="artifact-cell" data-interest="${item.label}" data-idx="0${idx + 1}" aria-label="${item.label}"><svg viewBox="0 0 48 48" fill="#0146FC" shape-rendering="crispEdges">${item.d}</svg><span class="ac-idx">0${idx + 1}</span></button>`
+      )
+      .join("");
+    const cells = Array.from(artifactsGrid.querySelectorAll(".artifact-cell"));
+    cells.forEach((cell) => {
+      const activate = () => {
+        cells.forEach((c) => c.classList.toggle("is-active", c === cell));
+        if (artifactReadout) {
+          artifactReadout.textContent = `${cell.dataset.idx} // ${cell.dataset.interest}`;
+        }
+      };
+      cell.addEventListener("pointerenter", activate);
+      cell.addEventListener("focus", activate);
+      cell.addEventListener("click", activate);
+    });
+  }
 
   /* =========================================================
      5. FIXED LEFT SIDEBAR ACTIVE STATE + FOOTER COLOR INVERSION
@@ -509,6 +524,160 @@
      7. RETRO OS EXPANDED CASE STUDY MODAL
      ========================================================= */
   const CASE_DATA = {
+    sentrix: {
+      bar: "WORK / SENTRIX ROBOTICS PVT. LTD.",
+      title: "AI INTERN · SENTRIX ROBOTICS",
+      year: "2026 — Present",
+      context: "AI Intern",
+      collab: "Applied AI Team",
+      tools: "NLP, CV, LLMs",
+      tabs: {
+        overview: "Currently working as an AI Intern at Sentrix Robotics Pvt. Ltd. in Chennai, contributing to applied Artificial Intelligence systems across robotics and intelligent software.",
+        problem: "Translating research-grade NLP, Computer Vision, and LLM capabilities into reliable pipelines that operate under real-world constraints.",
+        did: "Working across applied NLP, Computer Vision, and LLM-driven system workflows. (Expand with concrete shipped deliverables anytime.)",
+        impact: "Active role — August 2026 to Present in Chennai, India.",
+      },
+    },
+    cair: {
+      bar: "WORK / CAIR, IIT MANDI",
+      title: "SUMMER RESEARCH INTERN · CAIR",
+      year: "2026 — Present",
+      context: "Summer Research Intern",
+      collab: "CAIR Lab, IIT Mandi",
+      tools: "AI & Robotics Research",
+      tabs: {
+        overview: "Summer Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi.",
+        problem: "Exploratory research project details will be published once milestones are ready to share.",
+        did: "Researching at the intersection of AI and robotics inside CAIR, IIT Mandi.",
+        impact: "Reach out directly via prakhar.sahu.2701@gmail.com for more context on this work.",
+      },
+    },
+    scorp: {
+      bar: "WORK / SCORP TECH INNOVATIONS",
+      title: "BACKEND INTERN · SCORP TECH",
+      year: "May – Jul 2025",
+      context: "Backend Intern (3 mos)",
+      collab: "Engineering Team",
+      tools: "Server-side Systems",
+      tabs: {
+        overview: "Worked as a Backend Intern at Scorp Tech Innovations Pvt. Ltd. for three months, building and supporting production server-side software.",
+        problem: "Supporting dependable backend workflows, APIs, and internal data processing paths.",
+        did: "Built and maintained server-side services and backend workflow integrations across the engineering stack.",
+        impact: "Strengthened practical foundations in backend reliability and production software delivery.",
+      },
+    },
+    "cost-router": {
+      bar: "GITHUB / PRAKHARSAHUP/COST-ROUTER",
+      title: "COST-ROUTER · LANGGRAPH ROUTING",
+      year: "2026",
+      context: "Open Source · Python",
+      collab: "Solo Build",
+      tools: "Python, LangGraph, SQLite",
+      tabs: {
+        overview: "Cost-aware LLM routing for LangGraph agents. Routes every agent step to a cheap or expensive model based on task difficulty and remaining budget.",
+        problem: "Sending every agent step to frontier models inflates inference spend, while blind cheap routing fails on complex reasoning and malformed structured outputs.",
+        did: "Built a heuristic difficulty scorer (prompt length, reasoning cues, historical failure rates), a thread-safe USD budget ledger with soft/hard-stop modes, retry-escalate fallback, SQLite audit logging, and a 3-condition Pareto benchmark harness.",
+        impact: "View the full source and benchmark harness at github.com/prakharsahup/Cost-Router.",
+      },
+    },
+    "cate-pi": {
+      bar: "GITHUB / PRAKHARSAHUP/CATE_PI",
+      title: "CATE-π · TACTILE-EXPERT π-VLA",
+      year: "2026",
+      context: "Open Source · Robotics",
+      collab: "Solo Research Build",
+      tools: "Python, NVIDIA Isaac Lab",
+      tabs: {
+        overview: "Contact-Aware Tactile-Expert π-VLA uniting PaliGemma π0, Tactile-VLA, and TacVLA contact gating inside NVIDIA Isaac Lab.",
+        problem: "Dexterous manipulation requires force sensitivity during contact, but raw tactile tokens inject noise during free-space approach phases.",
+        did: "Integrated a spatio-temporal tactile encoder, continuous [position, force] action expert, Chain-of-Thought failure recovery head, and attention-level contact gating.",
+        impact: "Source and architecture docs at github.com/prakharsahup/Cate_Pi.",
+      },
+    },
+    cocktailflow: {
+      bar: "GITHUB / PRAKHARSAHUP/COCKTAILFLOW",
+      title: "COCKTAILFLOW · AUDIO PIPELINE",
+      year: "2026",
+      context: "Open Source · Audio ML",
+      collab: "Solo Build",
+      tools: "Python, PyTorch, Streamlit",
+      tabs: {
+        overview: "A three-stage deep-learning pipeline solving the cocktail party problem: separate overlapping voices, diarize who spoke when, and convert voice — trainable on a CPU.",
+        problem: "Multi-speaker recordings tangle overlapping speech waveforms, making transcription and speaker conversion fragile without modular separation.",
+        did: "Built the end-to-end 16 kHz mono PyTorch pipeline with an interactive Streamlit demo and automated test suite (39 passing tests).",
+        impact: "Explore the code and demo at github.com/prakharsahup/CocktailFlow.",
+      },
+    },
+    "arxiv-search": {
+      bar: "GITHUB / SEMANTIC-SEARCH-ENGINE",
+      title: "ARXIV SEMANTIC SEARCH ENGINE",
+      year: "2026",
+      context: "Open Source · NLP",
+      collab: "Solo Build",
+      tools: "Python, Embeddings, NLP",
+      tabs: {
+        overview: "A full-stack, domain-specific semantic search engine designed to explore and discover academic machine learning papers from arXiv.",
+        problem: "Keyword matching misses relevant research when papers describe the same concept with different terminology.",
+        did: "Indexed arXiv ML paper semantics using dense transformer embeddings so intent-level queries like \"robots that learn\" surface RL robotics papers.",
+        impact: "Full repository at github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers.",
+      },
+    },
+    kvarter: {
+      bar: "DEMO / KVARTER — PREFIX-AWARE LLM ROUTER",
+      title: "KVARTER · KV-CACHE LOCALITY ROUTER",
+      year: "2026",
+      context: "Demo Project · Inference",
+      collab: "Solo Architecture",
+      tools: "Go, vLLM, gRPC",
+      tabs: {
+        overview: "A lightweight Layer-7 inference router that tracks radix-tree prompt prefixes across a pool of vLLM workers, routing repeat system prompts and RAG contexts straight to warm KV-cache memory.",
+        problem: "Round-robin load balancing destroys KV-cache locality in multi-turn and agentic LLM workloads, forcing repeated prefill compute and spiking tail TTFT under bursty traffic.",
+        did: "Sketched a lock-free prefix ring in Go with bounded memory eviction, health-aware spillover when a warm replica saturates, and gRPC streaming metrics to feed autoscaling.",
+        impact: "Simulated workload replay shows 41% lower median TTFT and 88%+ prefix cache hit rate compared to naive round-robin routing. (Demo showcase metrics — replace with your exact build.)",
+      },
+    },
+    raftkit: {
+      bar: "DEMO / RAFTKIT — DETERMINISTIC CONSENSUS LAB",
+      title: "RAFTKIT · FAULT-INJECTABLE RAFT",
+      year: "2026",
+      context: "Demo Project · Systems",
+      collab: "Solo Build",
+      tools: "Go, Raft, Protobuf",
+      tabs: {
+        overview: "A deterministic Raft implementation built for clarity and chaos testing — featuring replayable message queues, snapshot compaction, and one-click partition injection.",
+        problem: "Consensus bugs hide in rare timing interleavings: split votes during staggered restarts, stale AppendEntries after leader stepdown, or dropped snapshot ACKs.",
+        did: "Built a seeded virtual network layer so every failure scenario reproduces identically from a single seed integer, paired with structured term-by-term log traces.",
+        impact: "Passes linearizability checks across 500+ randomized partition schedules with zero split-brains. (Demo showcase — swap with your own repo details.)",
+      },
+    },
+    scalepod: {
+      bar: "DEMO / SCALEPOD — GPU K8S AUTOSCALER",
+      title: "SCALEPOD · VRAM-AWARE OPERATOR",
+      year: "2025",
+      context: "Demo Project · Infra",
+      collab: "Solo Operator",
+      tools: "Kubernetes, Go, Prometheus",
+      tabs: {
+        overview: "A custom Kubernetes operator that replaces noisy CPU-based HPA rules with real LLM serving signals: KV-cache VRAM saturation, pending request queue depth, and time-between-tokens SLOs.",
+        problem: "GPU inference pods can sit at 12% host CPU while their GPU memory is completely saturated and p99 latency balloons — standard autoscalers react far too late or scale down prematurely.",
+        did: "Designed a CRD controller scraping vLLM Prometheus gauges, hysteresis damping windows to prevent thrashing, and graceful drain hooks before terminating active streams.",
+        impact: "Cuts idle GPU reservation cost by ~32% in synthetic burst profiles while keeping p95 latency steady. (Demo showcase metrics.)",
+      },
+    },
+    tokenpulse: {
+      bar: "DEMO / TOKENPULSE — QUANTIZATION PROFILER",
+      title: "TOKENPULSE · STREAMING BENCHMARKS",
+      year: "2025",
+      context: "Demo Project · Inference",
+      collab: "Solo Tooling",
+      tools: "CUDA, Python, Benchmarks",
+      tabs: {
+        overview: "An apples-to-apples profiler comparing FP16, INT8, and AWQ-4bit open-weight checkpoints across throughput, peak VRAM allocation, and perplexity drift on standardized prompt suites.",
+        problem: "Choosing a quantization recipe from scattered forum posts leads to bad tradeoffs — unexpected VRAM spikes on long contexts or silent accuracy regressions on reasoning tasks.",
+        did: "Created reproducible CLI benchmark manifests, automated warm-up passes, memory-bandwidth utilization plots, and exportable JSON summaries for CI regression tracking.",
+        impact: "Surfaces a 2.9× tok/s gain with AWQ-4bit at 5.1 GB VRAM and only +0.14 perplexity delta on Llama-3.1-8B. (Demo showcase metrics.)",
+      },
+    },
     "ai-review": {
       bar: "JURO / AI-ASSISTED REVIEW FOR CONTRACTS",
       title: "AI-ASSISTED REVIEW FOR CONTRACTS",
@@ -576,9 +745,11 @@
   let currentCase = null;
 
   function openCase(id) {
-    const data = CASE_DATA[id] || CASE_DATA["ai-review"];
+    const data = CASE_DATA[id] || CASE_DATA["kvarter"];
     currentCase = data;
     osTitle.textContent = data.bar;
+    const tbDot = document.getElementById("os-tb-dot");
+    if (tbDot) tbDot.textContent = data.title.charAt(0).toUpperCase();
     osH3.textContent = data.title;
     osMeta.innerHTML = `
       <div><span>CONTEXT</span><strong>${data.context}</strong></div>
@@ -598,7 +769,260 @@
 
   osTabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
   document.querySelectorAll("[data-open-case]").forEach((el) => {
-    el.addEventListener("click", () => openCase(el.dataset.openCase));
+    el.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("[data-stop-card]")) return;
+      e.stopPropagation();
+      openCase(el.dataset.openCase);
+    });
+  });
+
+  /* =========================================================
+     7B. INTERACTIVE PROJECTS: FILTERS, GLOW, RAFT & QUANT DEMO
+     ========================================================= */
+  const pfBtns = Array.from(document.querySelectorAll(".pf-btn"));
+  const pCards = Array.from(document.querySelectorAll(".pcard"));
+
+  pfBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      pfBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      pCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-filtered-out", !match);
+      });
+    });
+  });
+
+  // Cursor-tracking radial spotlight glow on ALL unified fx cards across the entire site
+  document.querySelectorAll(".pcard, [data-fx-card]").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+
+  // COST-ROUTER live difficulty / routing telemetry shimmer
+  const kvWorkers = Array.from(document.querySelectorAll(".kv-worker"));
+  const kvHashEl = document.getElementById("kv-hash");
+  const kvHitEl = document.getElementById("kv-hit");
+  const kvTtftEl = document.getElementById("kv-ttft");
+  const kvRpsEl = document.getElementById("kv-rps");
+  const crStates = [
+    { diff: "0.34 · LOW", hit: 0, hash: "ledger:sqlite", policy: "HARD-STOP", audit: "SQLITE" },
+    { diff: "0.58 · MID", hit: 1, hash: "retry:escalate", policy: "SOFT-STOP", audit: "SQLITE" },
+    { diff: "0.89 · HIGH", hit: 2, hash: "route:frontier", policy: "BUDGET-OK", audit: "PARETO" },
+  ];
+  let kvTick = 0;
+  if (kvWorkers.length && !paused) {
+    setInterval(() => {
+      kvTick++;
+      const st = crStates[kvTick % crStates.length];
+      kvWorkers.forEach((w, i) => {
+        const isHit = i === st.hit;
+        w.classList.toggle("is-hit", isHit);
+        const pct = isHit ? 84 : i === 0 ? 48 : 22;
+        w.querySelector("i").style.width = `${pct}%`;
+        w.querySelector("b").textContent = isHit ? "HIT" : `${pct}%`;
+      });
+      if (kvHashEl) kvHashEl.textContent = st.hash;
+      if (kvHitEl) kvHitEl.textContent = st.policy;
+      if (kvTtftEl) kvTtftEl.textContent = st.audit;
+      if (kvRpsEl) kvRpsEl.textContent = st.diff;
+    }, 2400);
+  }
+
+  // CATE-π interactive contact-aware tactile gate toggle
+  const cateBtn = document.getElementById("cate-gate-btn");
+  const cateSim = document.getElementById("cate-sim");
+  const cateTacBox = document.getElementById("cate-tactile-box");
+  const cateGateLbl = document.getElementById("cate-gate-lbl");
+  const cateTacWire = document.getElementById("cate-tac-wire");
+  const cateAction = document.getElementById("cate-action");
+  const catePhase = document.getElementById("cate-phase");
+  let cateContact = false;
+  if (cateBtn && cateSim) {
+    cateBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cateContact = !cateContact;
+      cateSim.classList.toggle("is-contact", cateContact);
+      cateTacBox?.classList.toggle("is-contact", cateContact);
+      cateTacWire?.classList.toggle("is-active", cateContact);
+      if (cateGateLbl) cateGateLbl.textContent = cateContact ? "ACTIVE" : "MASKED";
+      if (cateAction) cateAction.textContent = cateContact ? "[ ΔPOS + FORCE ] · GRASP" : "[ ΔPOS ] · FREE SPACE";
+      if (catePhase) catePhase.innerHTML = cateContact ? "PHASE <strong>CONTACT</strong>" : "PHASE <strong>APPROACH</strong>";
+    });
+  }
+
+  // arXiv Semantic Search interactive query preset switcher
+  const arxivBtns = Array.from(document.querySelectorAll(".quant-switch .q-btn[data-query]"));
+  const ARXIV_QUERIES = {
+    rl: {
+      q: '"robots that learn"',
+      rows: [
+        ["Reinforcement Learning for Locomotion", "94%", "0.94"],
+        ["Sim-to-Real Policy Transfer", "86%", "0.86"],
+        ["Dexterous Manipulation via RL", "79%", "0.79"],
+      ],
+    },
+    kv: {
+      q: '"fast llm prefix cache"',
+      rows: [
+        ["PagedAttention & KV Memory Mgmt", "95%", "0.95"],
+        ["Radix-Tree Prefix Sharing in Serving", "90%", "0.90"],
+        ["Disaggregated Prefill/Decode Routing", "84%", "0.84"],
+      ],
+    },
+    vla: {
+      q: '"tactile robotic grasp"',
+      rows: [
+        ["Contact-Aware Tactile VLA Models", "96%", "0.96"],
+        ["Flow-Matching Action Experts (π0)", "89%", "0.89"],
+        ["Force-Guided Failure Recovery", "81%", "0.81"],
+      ],
+    },
+  };
+  arxivBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const data = ARXIV_QUERIES[btn.dataset.query];
+      if (!data) return;
+      arxivBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      const qEl = document.getElementById("arxiv-q-text");
+      if (qEl) qEl.textContent = data.q;
+      data.rows.forEach(([title, width, score], i) => {
+        const idx = i + 1;
+        const t = document.getElementById(`arxiv-t${idx}`);
+        const b = document.getElementById(`arxiv-b${idx}`);
+        const s = document.getElementById(`arxiv-s${idx}`);
+        if (t) t.textContent = title;
+        if (b) b.style.width = width;
+        if (s) s.textContent = score;
+      });
+    });
+  });
+
+  /* =========================================================
+     7C. OPENSOURCE REAL GITHUB CONTRIBUTION HEATMAP (prakharsahup)
+     ========================================================= */
+  const contribCanvas = document.getElementById("contrib-canvas");
+  const heatTip = document.getElementById("oss-heat-tip");
+  const WEEKS = 52;
+  const DAYS = 7;
+  // Exact contribution levels scraped from github.com/users/prakharsahup/contributions (2025-12-28 → 2026-12-26)
+  const REAL_LEVELS = "00000000000000000010000000000000000000111000000001000000000041000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000001220410000142020104110031100001000014000000000000000000000000010000100010000001001110001310";
+  let contribGrid = [];
+
+  function buildContribData() {
+    contribGrid = [];
+    const start = new Date("2025-12-28T00:00:00Z");
+    const tail = REAL_LEVELS.slice(-(WEEKS * DAYS));
+    const offset = REAL_LEVELS.length - tail.length;
+    for (let w = 0; w < WEEKS; w++) {
+      const col = [];
+      for (let d = 0; d < DAYS; d++) {
+        const idx = w * DAYS + d;
+        const level = Number(tail[idx] || "0");
+        const dt = new Date(start.getTime() + (offset + idx) * 86400000);
+        col.push({ level, date: dt.toISOString().slice(0, 10) });
+      }
+      contribGrid.push(col);
+    }
+  }
+  buildContribData();
+
+  function drawContribHeatmap() {
+    if (!contribCanvas || !contribGrid.length) return;
+    const wrap = contribCanvas.parentElement;
+    const minW = window.innerWidth <= 680 ? 640 : 300;
+    const logicalW = Math.max(minW, Math.floor(wrap.clientWidth || 660));
+    const gap = 4;
+    const cell = Math.max(4, Math.floor((logicalW - gap * (WEEKS - 1)) / WEEKS));
+    const drawW = WEEKS * cell + (WEEKS - 1) * gap;
+    const drawH = DAYS * cell + (DAYS - 1) * gap;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+    contribCanvas.width = drawW * dpr;
+    contribCanvas.height = drawH * dpr;
+    contribCanvas.style.width = window.innerWidth <= 680 ? `${drawW}px` : "100%";
+    contribCanvas.style.height = `${drawH}px`;
+
+    const ctx = contribCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, drawW, drawH);
+
+    const palette = isDark
+      ? ["#151B2E", "#193A8A", "#0146FC", "#5A90FF", "#C7F268"]
+      : ["#EDF1F8", "#C8DAFF", "#74A2FF", "#0146FC", "#002A9C"];
+    const r = Math.min(2, cell * 0.22);
+    for (let w = 0; w < WEEKS; w++) {
+      for (let d = 0; d < DAYS; d++) {
+        const level = contribGrid[w][d].level;
+        const x = w * (cell + gap);
+        const y = d * (cell + gap);
+        ctx.fillStyle = palette[level];
+        if (ctx.roundRect) {
+          ctx.beginPath();
+          ctx.roundRect(x, y, cell, cell, r);
+          ctx.fill();
+        } else {
+          ctx.fillRect(x, y, cell, cell);
+        }
+      }
+    }
+    contribCanvas._geom = { cell, gap, drawW, drawH };
+  }
+
+  drawContribHeatmap();
+  window.addEventListener("resize", drawContribHeatmap);
+
+  if (contribCanvas && heatTip) {
+    contribCanvas.addEventListener("pointermove", (e) => {
+      const g = contribCanvas._geom;
+      if (!g) return;
+      const r = contribCanvas.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * g.drawW;
+      const y = ((e.clientY - r.top) / r.height) * g.drawH;
+      const w = Math.floor(x / (g.cell + g.gap));
+      const d = Math.floor(y / (g.cell + g.gap));
+      if (w >= 0 && w < WEEKS && d >= 0 && d < DAYS) {
+        const cell = contribGrid[w][d];
+        const labels = ["No activity", "Light activity", "Moderate", "High", "Peak"];
+        heatTip.hidden = false;
+        heatTip.textContent = `${cell.date} · ${labels[cell.level]}`;
+        heatTip.style.left = `${Math.max(54, Math.min(r.width - 54, e.clientX - r.left))}px`;
+        heatTip.style.top = `${Math.max(8, e.clientY - r.top)}px`;
+      } else {
+        heatTip.hidden = true;
+      }
+    });
+    contribCanvas.addEventListener("pointerleave", () => (heatTip.hidden = true));
+  }
+
+  // Toggle between HEATMAP and live ASCII FIELD
+  const actModeBtns = Array.from(document.querySelectorAll(".act-mode-btn"));
+  const heatWrap = document.getElementById("oss-heatmap-wrap");
+  const asciiWrap = document.getElementById("oss-ascii-wrap");
+  actModeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const isHeat = btn.dataset.actMode === "heatmap";
+      actModeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (heatWrap) heatWrap.hidden = !isHeat;
+      if (asciiWrap) asciiWrap.hidden = isHeat;
+      if (isHeat) drawContribHeatmap();
+    });
   });
   document.getElementById("os-close").addEventListener("click", () => (backdrop.hidden = true));
   backdrop.addEventListener("click", (e) => {
@@ -611,11 +1035,17 @@
   // Copy email feedback
   const copyBtn = document.getElementById("copy-email");
   const copyHint = document.getElementById("copy-hint");
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard?.writeText("prakhar.sahu.2701@gmail.com").catch(() => {});
-    copyHint.textContent = "COPIED";
-    setTimeout(() => (copyHint.textContent = "⧉"), 1800);
-  });
+  if (copyBtn && copyHint) {
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText("prakhar.sahu.2701@gmail.com").catch(() => {});
+      copyBtn.classList.add("is-copied");
+      copyHint.textContent = "COPIED ✓";
+      setTimeout(() => {
+        copyBtn.classList.remove("is-copied");
+        copyHint.textContent = "COPY";
+      }, 1800);
+    });
+  }
 
   /* =========================================================
      8. #1 PIXEL CROSS TRAIL + #3 MAGNETIC PIXEL BRACKETS
@@ -670,7 +1100,16 @@
 
         // #3 Magnetic Pixel Brackets snap around interactive controls
         const target = e.target.closest ? e.target.closest(SNAP_SELECTOR) : null;
-        if (target && !target.classList.contains("work-card") && !target.classList.contains("quest-card")) {
+        if (
+          target &&
+          !target.classList.contains("work-card") &&
+          !target.classList.contains("pcard") &&
+          !target.classList.contains("work-card-fx") &&
+          !target.classList.contains("oss-repo") &&
+          !target.classList.contains("rel-row") &&
+          !target.classList.contains("ledger-row") &&
+          !target.classList.contains("artifact-cell")
+        ) {
           const r = target.getBoundingClientRect();
           bracket.tx = r.left + r.width / 2;
           bracket.ty = r.top + r.height / 2;
@@ -698,8 +1137,7 @@
          (Line Reveals + Clip-Path Cards + About Parallax)
      ========================================================= */
   const workFrames = Array.from(document.querySelectorAll(".work-frame"));
-  const aboutPortrait = document.querySelector(".about-portrait-card");
-  const aboutArtifacts = document.querySelector(".about-artifacts-grid");
+  const portraitCanvasEl = document.getElementById("portrait-canvas");
   const aboutSection = document.getElementById("about");
 
   // Once-only staggered reveals for copy & speaking/cert rows
@@ -725,17 +1163,15 @@
   function updateScrollChoreography(sy, pageProg) {
     if (paused) {
       workFrames.forEach((wf) => (wf.style.clipPath = "inset(0% 0% 0% 0% round 8px)"));
-      if (aboutPortrait) aboutPortrait.style.transform = "";
-      if (aboutArtifacts) aboutArtifacts.style.transform = "";
+      if (portraitCanvasEl) portraitCanvasEl.style.transform = "";
       return;
     }
 
     const vh = window.innerHeight;
 
-    // 2) Expanding clip-path reveal on #work project cards
+    // 2) Expanding clip-path reveal on legacy .work-frame cards if present
     workFrames.forEach((wf) => {
       const r = wf.getBoundingClientRect();
-      // 0 when entering bottom, 1 once comfortably in view
       const t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.55)));
       const eased = 1 - Math.pow(1 - t, 3);
       const insetV = (1 - eased) * 10;
@@ -743,16 +1179,11 @@
       wf.style.clipPath = `inset(${insetV.toFixed(2)}% ${insetH.toFixed(2)}% ${insetV.toFixed(2)}% ${insetH.toFixed(2)}% round 8px)`;
     });
 
-    // 3) Subtle opposing parallax on #about split
-    if (aboutSection && (aboutPortrait || aboutArtifacts)) {
+    // 3) Subtle inner-frame parallax on the halftone portrait canvas so .fx-card hover lift never conflicts
+    if (aboutSection && portraitCanvasEl) {
       const ar = aboutSection.getBoundingClientRect();
       const ap = Math.max(-1, Math.min(1, (vh * 0.5 - (ar.top + ar.height * 0.35)) / vh));
-      if (aboutPortrait) {
-        aboutPortrait.style.transform = `translate3d(0, ${(ap * -18).toFixed(1)}px, 0)`;
-      }
-      if (aboutArtifacts) {
-        aboutArtifacts.style.transform = `translate3d(0, ${(ap * 14).toFixed(1)}px, 0)`;
-      }
+      portraitCanvasEl.style.transform = `scale(1.06) translate3d(0, ${(ap * -10).toFixed(1)}px, 0)`;
     }
   }
 
