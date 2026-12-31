@@ -419,7 +419,7 @@ window.GITHUB_DATA = {
       "title": "sidecar: add POST /drain to wait for pending prefill",
       "url": "https://github.com/llm-d/llm-d-router/pull/5793",
       "state": "OPEN",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     {
       "repo": "llm-d-incubation/llm-d-validate",
