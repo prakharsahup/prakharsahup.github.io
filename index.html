@@ -3,7 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prakhar Sahu — AI &amp; ML Engineer</title>
+    <title>Prakhar Sahu — LLM Inference &amp; AI Infrastructure</title>
+    <meta
+      name="description"
+      content="Prakhar Sahu is an AI &amp; ML undergraduate at VIT Chennai focused on LLM inference, AI infrastructure, distributed systems, and open-source engineering."
+    />
+    <link rel="canonical" href="https://prakharsahu.me/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prakharsahu.me/" />
+    <meta property="og:title" content="Prakhar Sahu — LLM Inference &amp; AI Infrastructure" />
+    <meta
+      property="og:description"
+      content="AI &amp; ML undergraduate at VIT Chennai focused on LLM inference, AI infrastructure, distributed systems, and open-source engineering."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Prakhar Sahu — LLM Inference &amp; AI Infrastructure" />
+    <meta
+      name="twitter:description"
+      content="AI &amp; ML undergraduate at VIT Chennai working on LLM serving, distributed systems, and open-source AI infrastructure."
+    />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="alternate" type="text/markdown" href="./agent.md" title="Agent-readable profile (agent.md)" />
     <link rel="preconnect" href="https://api.fontshare.com" />
@@ -20,10 +38,10 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Live Cursor FX Canvas (#1 Pixel Cross Trail + #3 Magnetic Pixel Brackets) -->
+    <!-- Live Cursor FX Canvas -->
     <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-    <!-- Accessibility Motion & Theme Controls (top-right subtle utility) -->
+    <!-- Accessibility Motion & Theme Controls (top-right utility) -->
     <div class="motion-region" role="region" aria-label="Display settings">
       <button
         type="button"
@@ -43,13 +61,13 @@
 
     <!-- Fixed Left Sidebar Navigation -->
     <nav class="side-nav" id="side-nav" aria-label="Page sections">
-      <a href="#work" class="side-nav-item active" data-section="work">
+      <a href="#opensource" class="side-nav-item active" data-section="opensource">
         <span class="nav-crosses" aria-hidden="true"></span>
         <span class="nav-idx" aria-hidden="true">01</span>
         <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
-          <path d="M2 1h6l2 2v8H2V1zm1 1v8h6V4H7V2H3zm1 3h4v1H4V5zm0 2h4v1H4V7zm0 2h2v1H4V9z" fill="currentColor" />
+          <path d="M9 1h2v2h-1v1H9v1H8v1H7v1h1v1H7v1H6V8H5v1H4v1H3v1H1V9h1V8h1V7h1V6H3V5h1v1h1V5h1V4h1V3h1V2h1V1z" fill="currentColor" />
         </svg>
-        <span class="nav-label">WORK</span>
+        <span class="nav-label">OPENSOURCE</span>
       </a>
       <a href="#projects" class="side-nav-item" data-section="projects">
         <span class="nav-crosses" aria-hidden="true"></span>
@@ -59,13 +77,13 @@
         </svg>
         <span class="nav-label">PROJECTS</span>
       </a>
-      <a href="#playground" class="side-nav-item" data-section="playground">
+      <a href="#work" class="side-nav-item" data-section="work">
         <span class="nav-crosses" aria-hidden="true"></span>
         <span class="nav-idx" aria-hidden="true">03</span>
         <svg class="nav-icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
-          <path d="M9 1h2v2h-1v1H9v1H8v1H7v1h1v1H7v1H6V8H5v1H4v1H3v1H1V9h1V8h1V7h1V6H3V5h1v1h1V5h1V4h1V3h1V2h1V1z" fill="currentColor" />
+          <path d="M2 1h6l2 2v8H2V1zm1 1v8h6V4H7V2H3zm1 3h4v1H4V5zm0 2h4v1H4V7zm0 2h2v1H4V9z" fill="currentColor" />
         </svg>
-        <span class="nav-label">OPENSOURCE</span>
+        <span class="nav-label">WORK</span>
       </a>
       <a href="#about" class="side-nav-item" data-section="about">
         <span class="nav-crosses" aria-hidden="true"></span>
@@ -87,29 +105,10 @@
 
     <!-- Main Centered Editorial Container -->
     <main class="page">
-      <!-- ==================== HERO ==================== -->
+      <!-- ==================== 00: HERO ==================== -->
       <header class="hero" id="top">
-        <div class="top-utility">
-          <div class="weather-wrap">
-            <span id="weather-phrase">CLEAR TODAY</span>
-            <button type="button" class="pixel-link weather-trigger" id="weather-trigger" aria-expanded="false">
-              WHERE I AM
-            </button>
-            <div class="weather-tooltip" id="weather-tooltip" role="tooltip" hidden>
-              <div class="wt-loc">THIRUPORUR · TAMIL NADU, INDIA</div>
-              <div class="wt-cond" id="wt-cond">CLEAR · 28°C</div>
-              <div class="wt-grid">
-                <div><span>FEELS LIKE</span><strong id="wt-feels">30°C</strong></div>
-                <div><span>HUMIDITY</span><strong id="wt-hum">72%</strong></div>
-                <div><span>WIND</span><strong id="wt-wind">12 KM/H</strong></div>
-                <div><span>PRECIP</span><strong id="wt-precip">0.0 MM</strong></div>
-              </div>
-            </div>
-          </div>
-          <div class="hero-status-pill" aria-label="Availability status">
-            <i class="status-dot" aria-hidden="true"></i>
-            <span>BUILDING · 2026</span>
-          </div>
+        <div class="top-utility top-utility-quiet">
+          <span class="hero-kicker">PRAKHARSAHU.ME · CHENNAI, IN</span>
           <div class="live-clock" id="live-clock">12:00 PM IST</div>
         </div>
 
@@ -125,7 +124,7 @@
           <div class="hero-stage">
             <div class="hero-stage-bar">
               <span>00 // PROFILE.SYS</span>
-              <span>12.72°N · 80.18°E</span>
+              <span>VIT CHENNAI · B.TECH AI &amp; ML &apos;28</span>
             </div>
             <div class="wordmark-stage" id="wordmark-stage">
               <canvas id="wordmark-canvas" aria-label="Prakhar Sahu"></canvas>
@@ -135,29 +134,30 @@
 
           <div class="hero-body">
             <h1 class="hero-h1">
-              AI infrastructure engineer.
+              Building systems behind LLM inference.
             </h1>
             <p class="hero-sub">
-              I design and build systems across <strong>LLM inference, distributed consensus, Go, and Kubernetes.</strong>
+              I’m an AI &amp; ML undergraduate at <strong>VIT Chennai</strong> working on <strong>LLM serving, distributed systems, and AI infrastructure</strong>. I contribute to open-source projects and learn by investigating real systems, implementing changes, and testing failure cases.
             </p>
 
-            <div class="hero-focus-pills" aria-label="Core stack">
+            <div class="hero-focus-pills" aria-label="Core focus areas">
               <span><i class="eco-glyph">◈</i>LLM Inference</span>
-              <span><i class="eco-glyph">⊞</i>Distributed Systems</span>
-              <span><i class="eco-glyph">⇄</i>Go</span>
+              <span><i class="eco-glyph">⊞</i>AI Infrastructure</span>
+              <span><i class="eco-glyph">⇄</i>Distributed Systems</span>
+              <span><i class="eco-glyph">▸</i>Go</span>
               <span><i class="eco-glyph">⎈</i>Kubernetes</span>
             </div>
 
             <div class="hero-actions">
-              <a href="#projects" class="hero-cta-primary">
-                <span>EXPLORE PROJECTS</span>
+              <a href="#opensource" class="hero-cta-primary">
+                <span>VIEW OPEN-SOURCE WORK</span>
                 <span aria-hidden="true">↓</span>
               </a>
-              <a href="#work" class="hero-cta-ghost">
-                <span>WORK EXPERIENCE</span>
+              <a href="#projects" class="hero-cta-ghost">
+                <span>SELECTED PROJECTS</span>
               </a>
-              <a href="./agent.html" class="hero-cta-ghost hero-cta-agent">
-                <span>/agent.md</span>
+              <a href="https://github.com/prakharsahup" target="_blank" rel="noreferrer" class="hero-cta-ghost hero-cta-agent">
+                <span>GITHUB</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -165,181 +165,491 @@
 
           <div class="hero-telemetry">
             <div class="ht-cell">
-              <span>BASE</span>
-              <strong>Chennai, IN</strong>
+              <span>FOCUS</span>
+              <strong>LLM Serving &amp; Routing</strong>
             </div>
             <div class="ht-cell">
               <span>EDUCATION</span>
-              <strong>VIT · AI &amp; ML</strong>
+              <strong>VIT Chennai · 2028</strong>
             </div>
             <div class="ht-cell">
-              <span>OPEN TO</span>
-              <strong>Research &amp; Infra</strong>
+              <span>UPSTREAM</span>
+              <strong>llm-d · JaxMARL</strong>
             </div>
           </div>
         </div>
       </header>
 
-      <!-- ==================== WORK ==================== -->
-      <section class="section work-section" id="work">
-        <div class="section-watermark-wrap" aria-hidden="true">
-          <div class="section-watermark">EXPERIENCE</div>
+      <!-- ==================== 01: OPEN SOURCE ==================== -->
+      <section class="section oss-section" id="opensource">
+        <div class="oss-watermark-wrap" aria-hidden="true">
+          <div class="oss-watermark">OPEN SOURCE</div>
         </div>
 
-        <div class="section-header section-header-split section-header-front">
+        <div class="section-header section-header-split oss-header">
           <div class="section-header-left">
             <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-              <path d="M2 1h8l4 4v10H2V1zm2 2v10h8V6H9V3H4zm1 5h6v1.5H5V8zm0 3h4v1.5H5V11z" fill="currentColor" />
+              <path d="M12 1h3v3h-1.5v1.5H12V7h-1.5v1.5H9V10h1.5v1.5H9V13H7.5v-1.5H6V13H4.5v1.5H3V15H1v-2h1.5v-1.5H4V10h1.5V8.5H4V7h1.5v1.5H7V7h1.5V5.5H10V4h1.5V2.5H12V1z" fill="currentColor" />
             </svg>
-            <h2>WORK<sup class="count-sup">03</sup></h2>
+            <h2>OPEN SOURCE<sup class="count-sup">04</sup></h2>
           </div>
-          <span class="section-meta-pill">2025 — PRESENT</span>
+          <div class="oss-header-pills">
+            <a href="https://github.com/prakharsahup" target="_blank" rel="noreferrer" class="oss-pill">GITHUB ↗</a>
+            <a href="https://github.com/pulls?q=author%3Aprakharsahup" target="_blank" rel="noreferrer" class="oss-pill">ALL PRs ↗</a>
+          </div>
         </div>
 
         <p class="section-intro">
-          Internships spanning <strong>applied AI</strong>, <strong>robotics research</strong>, and <strong>server-side backend engineering</strong>. Select any role to open the full brief.
+          Upstream engineering contributions in the <strong>llm-d</strong> inference-serving ecosystem and <strong>JaxMARL</strong>. Below are selected changes explaining the problem, implementation, and current PR status, followed by the full activity log.
         </p>
 
-        <div class="work-timeline" id="work-timeline">
-          <!-- Job 1: Sentrix Robotics -->
-          <div class="wt-item is-current">
-            <span class="wt-node" aria-hidden="true"></span>
-            <article class="work-card-fx fx-card" data-fx-card data-open-case="sentrix">
-              <span class="pcard-glow" aria-hidden="true"></span>
-              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+        <!-- Featured Upstream Contribution Case Studies -->
+        <div class="oss-case-grid" aria-label="Featured upstream contributions">
+          <!-- Case Study A: llm-d-router #5793 -->
+          <article class="oss-case-card fx-card" data-fx-card>
+            <span class="pcard-glow" aria-hidden="true"></span>
+            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
 
-              <div class="wcf-top">
-                <span class="wcf-index">01 // CURRENT</span>
-                <span class="wcf-status is-live"><i class="status-dot" aria-hidden="true"></i>ACTIVE</span>
-              </div>
+            <div class="occ-head">
+              <span class="occ-repo">llm-d/llm-d-router</span>
+              <span class="occ-status is-open">OPEN — IN REVIEW</span>
+            </div>
+            <h3 class="occ-title">Sidecar graceful drain endpoint (<code>POST /drain</code>)</h3>
 
-              <div class="wcf-grid">
-                <div class="job-meta">
-                  <div class="company-lockup">
-                    <span class="company-mark mark-juro" aria-hidden="true">SR</span>
-                    <span class="company-name">Sentrix Robotics Pvt. Ltd.</span>
-                  </div>
-                  <h3 class="job-title">AI INTERN</h3>
-                  <div class="job-date">August 2026 — Present</div>
-                  <div class="job-loc">Chennai, India</div>
-                </div>
-                <div class="job-copy">
-                  <p>Currently working as an AI Intern at Sentrix Robotics Pvt. Ltd. in Chennai, focusing on applied Artificial Intelligence across NLP, Computer Vision, and LLM-driven systems.</p>
-                  <div class="wcf-tags">
-                    <span>NLP</span>
-                    <span>Computer Vision</span>
-                    <span>LLM Systems</span>
-                  </div>
-                </div>
+            <dl class="occ-dl">
+              <div>
+                <dt>Problem</dt>
+                <dd>During shutdown, a sidecar needs a controlled way to wait for already-pending prefill work to finish rather than terminating requests abruptly.</dd>
               </div>
+              <div>
+                <dt>What I changed</dt>
+                <dd>Added a <code>POST /drain</code> endpoint in the sidecar proxy so drain behavior for pending prefill work is explicit and testable.</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>Inspect PR #5793 for the implementation diff, review discussion, and test coverage.</dd>
+              </div>
+            </dl>
 
-              <div class="wcf-footer">
-                <button type="button" class="wcf-cta" data-open-case="sentrix">
-                  <span>INSPECT ROLE BRIEF</span>
-                  <span class="pcard-arrow" aria-hidden="true">↗</span>
-                </button>
-                <span class="wcf-span">2026 → NOW</span>
+            <div class="occ-foot">
+              <span class="occ-date">Synced 2026-12-30</span>
+              <a href="https://github.com/llm-d/llm-d-router/pull/5793" target="_blank" rel="noreferrer" class="occ-link">
+                View PR #5793 ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Case Study B: llm-d-router #5523 -->
+          <article class="oss-case-card fx-card" data-fx-card>
+            <span class="pcard-glow" aria-hidden="true"></span>
+            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+
+            <div class="occ-head">
+              <span class="occ-repo">llm-d/llm-d-router</span>
+              <span class="occ-status is-open">OPEN — IN REVIEW</span>
+            </div>
+            <h3 class="occ-title">Preserve KV-event residuals for non-aligned large blocks</h3>
+
+            <dl class="occ-dl">
+              <div>
+                <dt>Problem</dt>
+                <dd>When an engine’s KV-cache block size is larger than or not aligned with the router’s canonical block geometry, naive mapping can drop residual token information.</dd>
               </div>
-            </article>
+              <div>
+                <dt>What I changed</dt>
+                <dd>Updated KV-events block handling to preserve residuals for non-aligned large engine blocks.</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>Inspect PR #5523 for residual-handling logic, edge-case tests, and maintainer feedback.</dd>
+              </div>
+            </dl>
+
+            <div class="flow-mini" aria-label="Canonical versus larger engine block residual diagram">
+              <div class="fm-row">
+                <span class="fm-lbl">ENGINE</span>
+                <span class="fm-block fm-eng">LARGE BLOCK</span>
+                <span class="fm-block fm-res">RESIDUAL</span>
+              </div>
+              <div class="fm-row">
+                <span class="fm-lbl">ROUTER</span>
+                <span class="fm-block">C1</span>
+                <span class="fm-block">C2</span>
+                <span class="fm-block fm-keep">PRESERVED</span>
+              </div>
+            </div>
+
+            <div class="occ-foot">
+              <span class="occ-date">Synced 2026-12-30</span>
+              <a href="https://github.com/llm-d/llm-d-router/pull/5523" target="_blank" rel="noreferrer" class="occ-link">
+                View PR #5523 ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Case Study C: llm-d-validate #275 -->
+          <article class="oss-case-card fx-card" data-fx-card>
+            <span class="pcard-glow" aria-hidden="true"></span>
+            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+
+            <div class="occ-head">
+              <span class="occ-repo">llm-d-incubation/llm-d-validate</span>
+              <span class="occ-status is-merged">MERGED</span>
+            </div>
+            <h3 class="occ-title">Skip unreachable non-local ingress &amp; add <code>--resume</code></h3>
+
+            <dl class="occ-dl">
+              <div>
+                <dt>Problem</dt>
+                <dd>Validation runs hitting an unreachable non-local ingress endpoint could fail the workflow instead of skipping cleanly or resuming later.</dd>
+              </div>
+              <div>
+                <dt>What I changed</dt>
+                <dd>Updated verification behavior to skip unreachable non-local ingress endpoints and added a <code>--resume</code> flag.</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>Reviewed and merged upstream on 2026-12-30 in <code>llm-d-validate</code>.</dd>
+              </div>
+            </dl>
+
+            <div class="occ-foot">
+              <span class="occ-date">Merged 2026-12-30</span>
+              <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/275" target="_blank" rel="noreferrer" class="occ-link">
+                View PR #275 ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Case Study D: llm-d-router #5706 -->
+          <article class="oss-case-card fx-card" data-fx-card>
+            <span class="pcard-glow" aria-hidden="true"></span>
+            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+
+            <div class="occ-head">
+              <span class="occ-repo">llm-d/llm-d-router</span>
+              <span class="occ-status is-merged">MERGED</span>
+            </div>
+            <h3 class="occ-title">Include multimodal kwargs in estimate media hashes</h3>
+
+            <dl class="occ-dl">
+              <div>
+                <dt>Problem</dt>
+                <dd>Estimated media hashes in the tokenizer path omitted multimodal keyword arguments, risking incorrect cache/hash matching when kwargs differ.</dd>
+              </div>
+              <div>
+                <dt>What I changed</dt>
+                <dd>Included multimodal <code>mm</code> kwargs when computing estimate media hashes in the tokenizer.</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>Reviewed and merged upstream on 2026-12-21 in <code>llm-d-router</code>.</dd>
+              </div>
+            </dl>
+
+            <div class="occ-foot">
+              <span class="occ-date">Merged 2026-12-21</span>
+              <a href="https://github.com/llm-d/llm-d-router/pull/5706" target="_blank" rel="noreferrer" class="occ-link">
+                View PR #5706 ↗
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Role-grouped ecosystem chips -->
+        <div class="oss-eco-bar" aria-label="Open source ecosystem roles">
+          <div class="oss-eco-group">
+            <span class="oss-eco-label">CONTRIBUTOR TO</span>
+            <a href="https://github.com/llm-d/llm-d-router" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">⚡</i>llm-d-router <small>★532</small></a>
+            <a href="https://github.com/llm-d-incubation/llm-d-validate" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">✓</i>llm-d-validate</a>
+            <a href="https://github.com/bold-lab-ai/JaxMARL" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">◇</i>JaxMARL <small>★892</small></a>
+            <a href="https://github.com/froth-labs/Avents" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">◎</i>Avents</a>
+          </div>
+          <div class="oss-eco-group">
+            <span class="oss-eco-label">CREATOR OF</span>
+            <a href="https://github.com/prakharsahup/Cost-Router" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">◈</i>Cost-Router</a>
+            <a href="https://github.com/prakharsahup/Cate_Pi" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">⊞</i>Cate_Pi</a>
+            <a href="https://github.com/prakharsahup/CocktailFlow" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">▤</i>CocktailFlow</a>
+            <a href="https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">⇄</i>arxiv-search</a>
+          </div>
+        </div>
+
+        <!-- Secondary Activity Section: Stats + Heatmap + Lists -->
+        <div class="oss-dashboard-wrap">
+          <div class="oss-dashboard-note">
+            <span>ALL GITHUB ACTIVITY (SNAPSHOT)</span>
+            <span id="oss-sync-meta">LAST SYNCED · 2026-12-30</span>
           </div>
 
-          <!-- Job 2: CAIR, IIT Mandi -->
-          <div class="wt-item is-research">
-            <span class="wt-node" aria-hidden="true"></span>
-            <article class="work-card-fx fx-card" data-fx-card data-open-case="cair">
-              <span class="pcard-glow" aria-hidden="true"></span>
-              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
-
-              <div class="wcf-top">
-                <span class="wcf-index">02 // RESEARCH</span>
-                <span class="wcf-status is-live"><i class="status-dot" aria-hidden="true"></i>ONGOING</span>
-              </div>
-
-              <div class="wcf-grid">
-                <div class="job-meta">
-                  <div class="company-lockup">
-                    <span class="company-mark mark-mono" aria-hidden="true">IIT</span>
-                    <span class="company-name">CAIR, IIT Mandi</span>
-                  </div>
-                  <h3 class="job-title">SUMMER RESEARCH INTERN</h3>
-                  <div class="job-date">May 2026 — Present</div>
-                  <div class="job-loc">IIT Mandi, India</div>
-                </div>
-                <div class="job-copy">
-                  <p>Summer Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi.</p>
-                  <p>Details coming soon — <a href="#contact" class="pixel-link" data-stop-card>Contact me</a> for more information about this research.</p>
-                  <div class="wcf-tags">
-                    <span>AI Research</span>
-                    <span>Robotics</span>
-                    <span>CAIR Lab</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="wcf-footer">
-                <button type="button" class="wcf-cta" data-open-case="cair">
-                  <span>INSPECT ROLE BRIEF</span>
-                  <span class="pcard-arrow" aria-hidden="true">↗</span>
-                </button>
-                <span class="wcf-span">2026 → NOW</span>
-              </div>
-            </article>
+          <div class="oss-stats-strip">
+            <div class="oss-stat"><span>PUBLIC REPOS</span><strong>14</strong></div>
+            <div class="oss-stat"><span>MERGED PRs (ALL)</span><strong>18</strong></div>
+            <div class="oss-stat"><span>OPEN PRs (ALL)</span><strong>3</strong></div>
+            <div class="oss-stat"><span>CONTRIBS (1 YR)</span><strong>155</strong></div>
           </div>
 
-          <!-- Job 3: Scorp Tech Innovations -->
-          <div class="wt-item">
-            <span class="wt-node" aria-hidden="true"></span>
-            <article class="work-card-fx fx-card" data-fx-card data-open-case="scorp">
-              <span class="pcard-glow" aria-hidden="true"></span>
-              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
-              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
-
-              <div class="wcf-top">
-                <span class="wcf-index">03 // ENGINEERING</span>
-                <span class="wcf-status">COMPLETED</span>
+          <!-- Activity Terminal Card (368-day GitHub Heatmap + ASCII Field Toggle) -->
+          <div class="oss-activity-card fx-card" data-fx-card>
+            <span class="pcard-glow" aria-hidden="true"></span>
+            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+            <div class="oss-act-head">
+              <div class="oss-act-title">
+                <span class="status-dot"></span>
+                <span>GITHUB ACTIVITY · @PRAKHARSAHUP (2025-12-28 TO 2026-12-30)</span>
               </div>
-
-              <div class="wcf-grid">
-                <div class="job-meta">
-                  <div class="company-lockup">
-                    <span class="company-mark mark-tred" aria-hidden="true">ST</span>
-                    <span class="company-name">Scorp Tech Innovations Pvt. Ltd.</span>
-                  </div>
-                  <h3 class="job-title">BACKEND INTERN</h3>
-                  <div class="job-date">May 2025 — July 2025</div>
-                  <div class="job-loc">3 Months</div>
-                </div>
-                <div class="job-copy">
-                  <p>Worked as a Backend Intern at Scorp Tech Innovations Pvt. Ltd. (3 months), building and supporting server-side software and backend workflows.</p>
-                  <div class="wcf-tags">
-                    <span>Backend</span>
-                    <span>APIs</span>
-                    <span>Workflows</span>
-                  </div>
-                </div>
+              <div class="oss-act-modes" role="group" aria-label="Activity visualization mode">
+                <button type="button" class="act-mode-btn is-active" data-act-mode="heatmap" aria-pressed="true">HEATMAP</button>
+                <button type="button" class="act-mode-btn" data-act-mode="ascii" aria-pressed="false">ASCII</button>
               </div>
+            </div>
 
-              <div class="wcf-footer">
-                <button type="button" class="wcf-cta" data-open-case="scorp">
-                  <span>INSPECT ROLE BRIEF</span>
-                  <span class="pcard-arrow" aria-hidden="true">↗</span>
-                </button>
-                <span class="wcf-span">3 MOS · 2025</span>
+            <div class="oss-act-body">
+              <div class="oss-heatmap-wrap" id="oss-heatmap-wrap">
+                <canvas id="contrib-canvas" class="oss-contrib-canvas" aria-label="GitHub contribution heatmap for prakharsahup over the past year"></canvas>
+                <div class="oss-heat-tip" id="oss-heat-tip" hidden></div>
               </div>
-            </article>
+              <div class="oss-ascii-wrap" id="oss-ascii-wrap" hidden>
+                <canvas id="ascii-canvas" class="q-ascii-canvas" aria-hidden="true"></canvas>
+              </div>
+            </div>
+
+            <div class="oss-act-foot">
+              <span class="oss-lang-bar" aria-label="Own repository language breakdown">
+                <i style="width:44%;background:var(--ink)" title="TypeScript 44%"></i>
+                <i style="width:39%;background:#2ECC71" title="Python 39%"></i>
+                <i style="width:17%;background:#FF6B2B" title="Notebooks &amp; SQL 17%"></i>
+              </span>
+              <div class="oss-act-legend">
+                <span><b style="background:var(--ink)"></b>TS 44%</span>
+                <span><b style="background:#2ECC71"></b>PY 39%</span>
+                <span><b style="background:#FF6B2B"></b>NB/SQL 17%</span>
+                <span class="oss-streak">ACTIVE DAYS <strong>40 / YR</strong></span>
+              </div>
+            </div>
           </div>
+
+          <!-- Open & Recent Upstream PRs + Own Repositories -->
+          <div class="oss-split" id="oss-repos">
+            <div class="oss-col">
+              <div class="oss-subhead">
+                <span>OPEN &amp; RECENT UPSTREAM PRs</span>
+                <span class="oss-subhead-meta">LLM-D</span>
+              </div>
+
+              <div class="oss-releases">
+                <a href="https://github.com/llm-d/llm-d-router/pull/5793" target="_blank" rel="noreferrer" class="rel-row">
+                  <div class="rel-main">
+                    <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
+                    <span class="rel-msg">sidecar: add POST /drain to wait for pending prefill</span>
+                  </div>
+                  <span class="rel-leader" aria-hidden="true"></span>
+                  <div class="rel-meta">
+                    <span class="semver semver-minor"><em class="sv-bump">#5793</em></span>
+                    <span class="rel-time">OPEN</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/276" target="_blank" rel="noreferrer" class="rel-row">
+                  <div class="rel-main">
+                    <span class="rel-repo"><small>llm-d-incubation/</small><strong>llm-d-validate</strong></span>
+                    <span class="rel-msg">feat(profiles): add an agentgateway gateway-mode profile and smoke job</span>
+                  </div>
+                  <span class="rel-leader" aria-hidden="true"></span>
+                  <div class="rel-meta">
+                    <span class="semver semver-minor"><em class="sv-bump">#276</em></span>
+                    <span class="rel-time">OPEN</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/llm-d/llm-d-router/pull/5523" target="_blank" rel="noreferrer" class="rel-row">
+                  <div class="rel-main">
+                    <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
+                    <span class="rel-msg">fix(kvevents): preserve residuals for non-aligned large engine blocks</span>
+                  </div>
+                  <span class="rel-leader" aria-hidden="true"></span>
+                  <div class="rel-meta">
+                    <span class="semver semver-major"><em class="sv-bump">#5523</em></span>
+                    <span class="rel-time">OPEN</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/275" target="_blank" rel="noreferrer" class="rel-row">
+                  <div class="rel-main">
+                    <span class="rel-repo"><small>llm-d-incubation/</small><strong>llm-d-validate</strong></span>
+                    <span class="rel-msg">feat(verify): skip an unreachable non-local ingress and add --resume</span>
+                  </div>
+                  <span class="rel-leader" aria-hidden="true"></span>
+                  <div class="rel-meta">
+                    <span class="semver semver-patch"><em class="sv-bump">#275</em></span>
+                    <span class="rel-time">MERGED</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/llm-d/llm-d-router/pull/5706" target="_blank" rel="noreferrer" class="rel-row">
+                  <div class="rel-main">
+                    <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
+                    <span class="rel-msg">fix(tokenizer): include mm kwargs in estimate media hashes</span>
+                  </div>
+                  <span class="rel-leader" aria-hidden="true"></span>
+                  <div class="rel-meta">
+                    <span class="semver semver-patch"><em class="sv-bump">#5706</em></span>
+                    <span class="rel-time">MERGED</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="oss-col">
+              <div class="oss-subhead">
+                <span>REPOSITORIES</span>
+                <span class="oss-subhead-meta">OWN · 06</span>
+              </div>
+
+              <div class="oss-repo-grid">
+                <a href="https://github.com/prakharsahup/Cost-Router" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 2h5v3H9v-3z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>Cost-Router</strong>
+                      <span class="or-star">PY</span>
+                    </div>
+                    <p>Cost-aware LLM routing for LangGraph with USD budget ledger.</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/prakharsahup/Cate_Pi" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M6 1h4v4H6V1zM1 6h4v4H1V6zm10 0h4v4h-4V6zM6 11h4v4H6v-4zM5 7.5h6v1H5v-1z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>Cate_Pi</strong>
+                      <span class="or-star">PY</span>
+                    </div>
+                    <p>Contact-aware tactile-expert π-VLA for NVIDIA Isaac Lab.</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/prakharsahup/CocktailFlow" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M2 12h2V6H2v6zm5 0h2V2H7v10zm5 0h2V8h-2v4zM1 13h14v1.5H1V13z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>CocktailFlow</strong>
+                      <span class="or-star">PY</span>
+                    </div>
+                    <p>Voice separation, diarization &amp; conversion pipeline in PyTorch.</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M1 3h6l1 1.5L9 3h6v10H1V3zm2 2v6h10V5H3zm2 2h3v1H5V7zm0 2h6v1H5V9z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>arXiv Search</strong>
+                      <span class="or-star">PY</span>
+                    </div>
+                    <p>Semantic search engine for ML research papers.</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/prakharsahup/thrift-store" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M2 3h12v10H2V3zm1.5 1.5v7h9v-7h-9zM5 7h4v1.5H5V7zm5 0h1v1.5h-1V7z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>thrift-store</strong>
+                      <span class="or-star">TS</span>
+                    </div>
+                    <p>Baaki.store — Next.js, Supabase &amp; GSAP e-commerce build.</p>
+                  </div>
+                </a>
+
+                <a href="https://github.com/prakharsahup/Super-Market-Classification" target="_blank" rel="noreferrer" class="oss-repo">
+                  <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M7 1h2v3h3v2h2v4h-2v2H9v3H7v-3H4v-2H2V6h2V4h3V1zm-1 5v4h4V6H6z" fill="currentColor" />
+                  </svg>
+                  <div class="or-info">
+                    <div class="or-top">
+                      <strong>SuperMarket CV</strong>
+                      <span class="or-star">PY</span>
+                    </div>
+                    <p>YOLOv8 + DeepSORT + OCR automated checkout billing.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curated Merged Upstream PRs Ledger -->
+          <div class="oss-ledger">
+            <div class="oss-subhead">
+              <span>MERGED UPSTREAM PRs</span>
+              <span class="oss-subhead-meta">STATUS</span>
+            </div>
+            <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/275" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#275</span>
+              <span class="lr-repo">llm-d-incubation/llm-d-validate</span>
+              <span class="lr-desc">feat(verify): skip an unreachable non-local ingress and add --resume</span>
+              <span class="lr-badge">MERGED</span>
+            </a>
+            <a href="https://github.com/llm-d/llm-d-router/pull/5706" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#5706</span>
+              <span class="lr-repo">llm-d/llm-d-router</span>
+              <span class="lr-desc">fix(tokenizer): include mm kwargs in estimate media hashes</span>
+              <span class="lr-badge">MERGED</span>
+            </a>
+            <a href="https://github.com/bold-lab-ai/JaxMARL/pull/215" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#215</span>
+              <span class="lr-repo">bold-lab-ai/JaxMARL</span>
+              <span class="lr-desc">Fix off-by-one episode boundary mask in recurrent Q-learning TD target</span>
+              <span class="lr-badge">MERGED</span>
+            </a>
+            <a href="https://github.com/froth-labs/Avents/pull/22" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#22</span>
+              <span class="lr-repo">froth-labs/Avents</span>
+              <span class="lr-desc">chore: restructure repository layout into services and tests directories</span>
+              <span class="lr-badge">MERGED</span>
+            </a>
+            <a href="https://github.com/bold-lab-ai/JaxMARL/pull/205" target="_blank" rel="noreferrer" class="ledger-row">
+              <span class="lr-id">#205</span>
+              <span class="lr-repo">bold-lab-ai/JaxMARL</span>
+              <span class="lr-desc">Fix OvercookedV2 interact wraparound on walkable map edges</span>
+              <span class="lr-badge">MERGED</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="oss-terminal-foot">
+          <a href="https://github.com/prakharsahup" target="_blank" rel="noreferrer" class="oss-cd-link">
+            <span class="cd-prompt">&gt;</span> cd github.com/prakharsahup <span aria-hidden="true">↗</span>
+          </a>
+          <span class="oss-demo-note">SYNCED · 2026-12-30 · 155 CONTRIBS (1 YR)</span>
         </div>
       </section>
 
-      <!-- ==================== PROJECTS ==================== -->
+      <!-- ==================== 02: PROJECTS ==================== -->
       <section class="section projects-section" id="projects">
         <div class="section-watermark-wrap" aria-hidden="true">
           <div class="section-watermark">PROJECTS</div>
@@ -373,7 +683,7 @@
         </div>
 
         <p class="section-intro">
-          Selected builds from <strong>github.com/prakharsahup</strong> across <strong>cost-aware LLM routing</strong>, <strong>tactile robotics VLAs</strong>, <strong>audio ML</strong>, and <strong>semantic search</strong>.
+          Selected projects ordered by relevance to <strong>LLM systems &amp; routing</strong>, followed by <strong>robotics research</strong>, <strong>audio ML</strong>, and <strong>semantic retrieval</strong>. Select any card to read the problem, implementation, and limitations.
         </p>
 
         <div class="projects-showcase" id="projects-showcase">
@@ -391,44 +701,36 @@
                 <span class="pstage-status"><i class="status-dot"></i>PYTHON · LANGGRAPH</span>
               </div>
 
-              <div class="kv-sim" aria-hidden="true">
-                <div class="kv-col kv-ingress">
-                  <div class="kv-node kv-node-src">
-                    <span class="kv-k">DIFFICULTY</span>
-                    <strong class="kv-v" id="kv-rps">0.34 · LOW</strong>
-                  </div>
-                  <div class="kv-packets">
-                    <span class="kv-pkt p1"></span>
-                    <span class="kv-pkt p2"></span>
-                    <span class="kv-pkt p3"></span>
-                  </div>
+              <!-- Self-explanatory architecture flow diagram -->
+              <div class="arch-flow" aria-label="Cost-Router request flow: Request to Difficulty Scorer to Routing Policy and Budget Ledger to Model Call with Retry/Escalate fallback and SQLite Audit Log">
+                <div class="af-step">
+                  <span class="af-k">1. INPUT</span>
+                  <strong>Agent Step</strong>
                 </div>
-                <div class="kv-router-core">
-                  <span class="kv-core-tag">COST ROUTER</span>
-                  <div class="kv-hash" id="kv-hash">ledger:sqlite</div>
+                <span class="af-arrow" aria-hidden="true">→</span>
+                <div class="af-step">
+                  <span class="af-k">2. SCORE</span>
+                  <strong>Task Difficulty</strong>
                 </div>
-                <div class="kv-nodes">
-                  <div class="kv-worker is-hit" data-worker="0">
-                    <span>CHEAP</span>
-                    <div class="kv-meter"><i style="width:86%"></i></div>
-                    <b>HIT</b>
-                  </div>
-                  <div class="kv-worker" data-worker="1">
-                    <span>ESCAL.</span>
-                    <div class="kv-meter"><i style="width:32%"></i></div>
-                    <b>32%</b>
-                  </div>
-                  <div class="kv-worker" data-worker="2">
-                    <span>FRONT.</span>
-                    <div class="kv-meter"><i style="width:18%"></i></div>
-                    <b>18%</b>
-                  </div>
+                <span class="af-arrow" aria-hidden="true">→</span>
+                <div class="af-step is-core">
+                  <span class="af-k">3. POLICY</span>
+                  <strong>Budget Ledger</strong>
+                </div>
+                <span class="af-arrow" aria-hidden="true">→</span>
+                <div class="af-step">
+                  <span class="af-k">4. CALL</span>
+                  <strong>Model Tier</strong>
+                </div>
+                <div class="af-branch">
+                  <span>Malformed / retry failure → <strong>Escalate tier</strong></span>
+                  <span>Every decision → <strong>SQLite audit log</strong></span>
                 </div>
               </div>
 
               <div class="pstage-telemetry">
-                <span>POLICY <strong id="kv-hit">HARD-STOP</strong></span>
-                <span>AUDIT <strong id="kv-ttft">SQLITE</strong></span>
+                <span>STOP MODES <strong>SOFT / HARD</strong></span>
+                <span>AUDIT <strong>SQLITE</strong></span>
                 <span>2026</span>
               </div>
             </div>
@@ -436,22 +738,21 @@
             <div class="pcard-body">
               <div class="pcard-head">
                 <h3 class="proj-title">COST-ROUTER</h3>
-                <span class="pcard-metric">BUDGET LEDGER</span>
+                <span class="pcard-metric">BUDGET ROUTER</span>
               </div>
               <p class="pcard-desc">
-                Cost-aware LLM routing for LangGraph agents. Scores task difficulty, tracks a thread-safe USD budget ledger, retries/escalates malformed outputs, and logs every decision to SQLite.
+                A cost-aware router for LangGraph agents. It estimates task complexity, chooses a model tier according to routing policy and remaining USD budget, tracks spend in a thread-safe ledger, escalates on malformed outputs, and logs every decision to SQLite.
               </p>
               <div class="pcard-tags">
                 <span>Python</span>
                 <span>LangGraph</span>
                 <span>SQLite</span>
-                <span class="ptag-star">REPO</span>
               </div>
             </div>
 
             <div class="pcard-footer">
-              <button type="button" class="pcard-cta" data-open-case="cost-router">
-                <span>INSPECT ARCHITECTURE</span>
+              <button type="button" class="pcard-cta" data-open-case="cost-router" aria-label="Read Cost-Router architecture brief">
+                <span>READ COST-ROUTER BRIEF</span>
                 <span class="pcard-arrow" aria-hidden="true">↗</span>
               </button>
               <a href="https://github.com/prakharsahup/Cost-Router" target="_blank" rel="noreferrer" class="pcard-src" data-stop-card>
@@ -476,17 +777,17 @@
                 </button>
               </div>
 
-              <div class="cate-sim" id="cate-sim" aria-hidden="true">
+              <div class="cate-sim" id="cate-sim" aria-label="Tactile contact gate state diagram">
                 <div class="cate-row">
                   <div class="cate-box is-on"><span>π0 VLM</span><small>PaliGemma</small></div>
-                  <div class="cate-box is-gate" id="cate-tactile-box"><span>TAC-GATE</span><small id="cate-gate-lbl">MASKED</small></div>
+                  <div class="cate-box is-gate" id="cate-tactile-box"><span>CONTACT GATE</span><small id="cate-gate-lbl">MASKED</small></div>
                 </div>
                 <div class="cate-wires">
                   <i class="cate-w"></i>
                   <i class="cate-w is-tac" id="cate-tac-wire"></i>
                 </div>
                 <div class="cate-out">
-                  <span class="cate-out-k">ACTION EXPERT</span>
+                  <span class="cate-out-k">ACTION OUTPUT</span>
                   <strong id="cate-action">[ ΔPOS ] · FREE SPACE</strong>
                 </div>
               </div>
@@ -504,18 +805,18 @@
                 <span class="pcard-metric">TACTILE VLA</span>
               </div>
               <p class="pcard-desc">
-                Contact-aware tactile-expert π-VLA uniting PaliGemma π0, continuous [position, force] actions, CoT failure recovery, and TacVLA contact gating.
+                Exploring a vision-language-action policy that uses tactile/contact information to improve robot manipulation when an object is touched or grasped. Combines PaliGemma π0 with a contact gate in NVIDIA Isaac Lab so tactile signals only activate during contact.
               </p>
               <div class="pcard-tags">
                 <span>Python</span>
                 <span>Isaac Lab</span>
-                <span class="ptag-star">VLA</span>
+                <span>Research</span>
               </div>
             </div>
 
             <div class="pcard-footer">
-              <button type="button" class="pcard-cta" data-open-case="cate-pi">
-                <span>INSPECT</span>
+              <button type="button" class="pcard-cta" data-open-case="cate-pi" aria-label="Read Cate-pi project brief">
+                <span>READ CATE-π BRIEF</span>
                 <span class="pcard-arrow" aria-hidden="true">↗</span>
               </button>
               <a href="https://github.com/prakharsahup/Cate_Pi" target="_blank" rel="noreferrer" class="pcard-src" data-stop-card>
@@ -558,12 +859,12 @@
               </div>
 
               <div class="k8s-rule">
-                <span>SEP → DIARIZE → CONVERT</span>
-                <strong>39 PASS</strong>
+                <span>AUDIO → SEPARATE → DIARIZE → CONVERT</span>
+                <strong>39 TESTS</strong>
               </div>
 
               <div class="pstage-telemetry">
-                <span>TRAIN <strong>CPU-READY</strong></span>
+                <span>RUNS <strong>CPU-READY</strong></span>
                 <span>UI <strong>STREAMLIT</strong></span>
                 <span>2026</span>
               </div>
@@ -572,21 +873,21 @@
             <div class="pcard-body">
               <div class="pcard-head">
                 <h3 class="proj-title">COCKTAILFLOW</h3>
-                <span class="pcard-metric">39 TESTS</span>
+                <span class="pcard-metric">AUDIO PIPELINE</span>
               </div>
               <p class="pcard-desc">
-                Three-stage PyTorch pipeline solving the cocktail party problem: separate overlapping speakers, diarize who spoke when, and convert voice in an interactive demo.
+                Three-stage PyTorch pipeline that separates overlapping speakers, labels who spoke when (diarization), and applies voice conversion in a Streamlit demo. Automated test suite covers pipeline stages and interfaces.
               </p>
               <div class="pcard-tags">
                 <span>PyTorch</span>
                 <span>Streamlit</span>
-                <span class="ptag-star">AUDIO</span>
+                <span>Audio ML</span>
               </div>
             </div>
 
             <div class="pcard-footer">
-              <button type="button" class="pcard-cta" data-open-case="cocktailflow">
-                <span>INSPECT</span>
+              <button type="button" class="pcard-cta" data-open-case="cocktailflow" aria-label="Read CocktailFlow pipeline brief">
+                <span>READ COCKTAILFLOW BRIEF</span>
                 <span class="pcard-arrow" aria-hidden="true">↗</span>
               </button>
               <a href="https://github.com/prakharsahup/CocktailFlow" target="_blank" rel="noreferrer" class="pcard-src" data-stop-card>
@@ -606,7 +907,7 @@
             <div class="pcard-stage pstage-bench">
               <div class="pstage-top">
                 <span class="pstage-badge">04 // RETRIEVAL</span>
-                <div class="quant-switch" role="group" aria-label="Select sample semantic query" data-stop-card>
+                <div class="quant-switch" role="group" aria-label="Select illustrative semantic query example" data-stop-card>
                   <button type="button" class="q-btn is-active" data-query="rl" aria-pressed="true">RL</button>
                   <button type="button" class="q-btn" data-query="kv" aria-pressed="false">KV</button>
                   <button type="button" class="q-btn" data-query="vla" aria-pressed="false">VLA</button>
@@ -614,27 +915,27 @@
               </div>
 
               <div class="bench-visual" aria-hidden="true">
-                <div class="arxiv-q">&gt; query: <strong id="arxiv-q-text">"robots that learn"</strong></div>
+                <div class="arxiv-q">&gt; example query: <strong id="arxiv-q-text">"robots that learn"</strong></div>
                 <div class="bench-row arxiv-row">
                   <span class="bench-label" id="arxiv-t1">Reinforcement Learning for Locomotion</span>
                   <div class="bench-track"><i id="arxiv-b1" style="width:94%"></i></div>
-                  <strong class="bench-num" id="arxiv-s1">0.94</strong>
+                  <strong class="bench-num" id="arxiv-s1">demo</strong>
                 </div>
                 <div class="bench-row arxiv-row">
                   <span class="bench-label" id="arxiv-t2">Sim-to-Real Policy Transfer</span>
                   <div class="bench-track bench-track-vram"><i id="arxiv-b2" style="width:86%"></i></div>
-                  <strong class="bench-num" id="arxiv-s2">0.86</strong>
+                  <strong class="bench-num" id="arxiv-s2">demo</strong>
                 </div>
                 <div class="bench-row arxiv-row">
                   <span class="bench-label" id="arxiv-t3">Dexterous Manipulation via RL</span>
                   <div class="bench-track bench-track-ppl"><i id="arxiv-b3" style="width:79%"></i></div>
-                  <strong class="bench-num" id="arxiv-s3">0.79</strong>
+                  <strong class="bench-num" id="arxiv-s3">demo</strong>
                 </div>
               </div>
 
               <div class="pstage-telemetry">
                 <span>INDEX <strong>ARXIV ML</strong></span>
-                <span>MODE <strong>EMBEDDINGS</strong></span>
+                <span>ILLUSTRATIVE <strong>QUERY UI</strong></span>
                 <span>2026</span>
               </div>
             </div>
@@ -645,19 +946,18 @@
                 <span class="pcard-metric">SEMANTIC</span>
               </div>
               <p class="pcard-desc">
-                Full-stack domain-specific semantic search engine for academic ML papers from arXiv. Retrieves papers by contextual intent using transformer embeddings instead of keyword matching.
+                Search for machine-learning papers by describing the idea or research question instead of guessing exact title keywords. Indexes arXiv paper embeddings for dense similarity retrieval.
               </p>
               <div class="pcard-tags">
                 <span>Python</span>
                 <span>Embeddings</span>
                 <span>NLP</span>
-                <span class="ptag-star">SEARCH</span>
               </div>
             </div>
 
             <div class="pcard-footer">
-              <button type="button" class="pcard-cta" data-open-case="arxiv-search">
-                <span>INSPECT PIPELINE</span>
+              <button type="button" class="pcard-cta" data-open-case="arxiv-search" aria-label="Read arXiv Search pipeline brief">
+                <span>READ ARXIV SEARCH BRIEF</span>
                 <span class="pcard-arrow" aria-hidden="true">↗</span>
               </button>
               <a href="https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers" target="_blank" rel="noreferrer" class="pcard-src" data-stop-card>
@@ -668,300 +968,165 @@
         </div>
       </section>
 
-      <!-- ==================== OPENSOURCE ==================== -->
-      <section class="section oss-section" id="playground">
-        <!-- Giant hollowed display watermark inspired by antfu.me/projects -->
-        <div class="oss-watermark-wrap" aria-hidden="true">
-          <div class="oss-watermark">OPEN SOURCE</div>
+      <!-- ==================== 03: WORK ==================== -->
+      <section class="section work-section" id="work">
+        <div class="section-watermark-wrap" aria-hidden="true">
+          <div class="section-watermark">EXPERIENCE</div>
         </div>
 
-        <div class="section-header section-header-split oss-header">
+        <div class="section-header section-header-split section-header-front">
           <div class="section-header-left">
             <svg class="section-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-              <path d="M12 1h3v3h-1.5v1.5H12V7h-1.5v1.5H9V10h1.5v1.5H9V13H7.5v-1.5H6V13H4.5v1.5H3V15H1v-2h1.5v-1.5H4V10h1.5V8.5H4V7h1.5v1.5H7V7h1.5V5.5H10V4h1.5V2.5H12V1z" fill="currentColor" />
+              <path d="M2 1h8l4 4v10H2V1zm2 2v10h8V6H9V3H4zm1 5h6v1.5H5V8zm0 3h4v1.5H5V11z" fill="currentColor" />
             </svg>
-            <h2>OPENSOURCE</h2>
+            <h2>EXPERIENCE<sup class="count-sup">03</sup></h2>
           </div>
-          <div class="oss-header-pills">
-            <a href="https://github.com/prakharsahup" target="_blank" rel="noreferrer" class="oss-pill">GITHUB ↗</a>
-            <a href="https://github.com/pulls?q=author%3Aprakharsahup" target="_blank" rel="noreferrer" class="oss-pill">ALL PRs ↗</a>
-          </div>
+          <span class="section-meta-pill">2025 — PRESENT</span>
         </div>
 
         <p class="section-intro">
-          Live snapshot from <strong>github.com/prakharsahup</strong> — upstream contributions to <strong>llm-d</strong> and <strong>JaxMARL</strong>, plus my own AI &amp; systems repos.
+          Internships across <strong>applied AI</strong>, <strong>robotics research</strong>, and <strong>backend engineering</strong>. Select any role to open a concise brief.
         </p>
 
-        <!-- Role-grouped ecosystem chips (antfu.me inspired) -->
-        <div class="oss-eco-bar" aria-label="Open source ecosystem roles">
-          <div class="oss-eco-group">
-            <span class="oss-eco-label">CREATOR OF</span>
-            <a href="https://github.com/prakharsahup/Cost-Router" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">◈</i>Cost-Router</a>
-            <a href="https://github.com/prakharsahup/Cate_Pi" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">⊞</i>Cate_Pi</a>
-            <a href="https://github.com/prakharsahup/CocktailFlow" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">▤</i>CocktailFlow</a>
-            <a href="https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers" target="_blank" rel="noreferrer" class="eco-chip"><i class="eco-glyph">⇄</i>arxiv-search</a>
-          </div>
-          <div class="oss-eco-group">
-            <span class="oss-eco-label">CONTRIBUTOR TO</span>
-            <a href="https://github.com/llm-d/llm-d-router" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">⚡</i>llm-d-router <small>★532</small></a>
-            <a href="https://github.com/llm-d-incubation/llm-d-validate" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">✓</i>llm-d-validate</a>
-            <a href="https://github.com/bold-lab-ai/JaxMARL" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">◇</i>JaxMARL <small>★892</small></a>
-            <a href="https://github.com/froth-labs/Avents" target="_blank" rel="noreferrer" class="eco-chip eco-chip-ext"><i class="eco-glyph">◎</i>Avents</a>
-          </div>
-        </div>
+        <div class="work-timeline" id="work-timeline">
+          <!-- Job 1: Sentrix Robotics -->
+          <div class="wt-item is-current">
+            <span class="wt-node" aria-hidden="true"></span>
+            <article class="work-card-fx fx-card" data-fx-card data-open-case="sentrix">
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
 
-        <!-- Real GitHub telemetry strip -->
-        <div class="oss-stats-strip">
-          <div class="oss-stat"><span>PUBLIC REPOS</span><strong>14</strong></div>
-          <div class="oss-stat"><span>MERGED PRs</span><strong>17</strong></div>
-          <div class="oss-stat"><span>OPEN PRs</span><strong>4</strong></div>
-          <div class="oss-stat"><span>CONTRIBS / YR</span><strong>144</strong></div>
-        </div>
+              <div class="wcf-top">
+                <span class="wcf-index">01 // CURRENT</span>
+                <span class="wcf-status is-live"><i class="status-dot" aria-hidden="true"></i>ACTIVE</span>
+              </div>
 
-        <!-- Live Activity Terminal Card (Real 368-day GitHub Heatmap + ASCII Field Toggle) -->
-        <div class="oss-activity-card fx-card" data-fx-card>
-          <span class="pcard-glow" aria-hidden="true"></span>
-          <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
-          <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
-          <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
-          <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
-          <div class="oss-act-head">
-            <div class="oss-act-title">
-              <span class="status-dot"></span>
-              <span>GITHUB PULSE · @PRAKHARSAHUP</span>
-            </div>
-            <div class="oss-act-modes" role="group" aria-label="Activity visualization mode">
-              <button type="button" class="act-mode-btn is-active" data-act-mode="heatmap" aria-pressed="true">HEATMAP</button>
-              <button type="button" class="act-mode-btn" data-act-mode="ascii" aria-pressed="false">ASCII FIELD</button>
-            </div>
-          </div>
-
-          <div class="oss-act-body">
-            <div class="oss-heatmap-wrap" id="oss-heatmap-wrap">
-              <canvas id="contrib-canvas" class="oss-contrib-canvas" aria-label="Real GitHub contribution heatmap for prakharsahup"></canvas>
-              <div class="oss-heat-tip" id="oss-heat-tip" hidden></div>
-            </div>
-            <div class="oss-ascii-wrap" id="oss-ascii-wrap" hidden>
-              <canvas id="ascii-canvas" class="q-ascii-canvas"></canvas>
-            </div>
-          </div>
-
-          <div class="oss-act-foot">
-            <span class="oss-lang-bar" aria-label="Own repository language breakdown">
-              <i style="width:44%;background:var(--ink)" title="TypeScript 44%"></i>
-              <i style="width:39%;background:#2ECC71" title="Python 39%"></i>
-              <i style="width:17%;background:#FF6B2B" title="Notebooks &amp; SQL 17%"></i>
-            </span>
-            <div class="oss-act-legend">
-              <span><b style="background:var(--ink)"></b>TS 44%</span>
-              <span><b style="background:#2ECC71"></b>PY 39%</span>
-              <span><b style="background:#FF6B2B"></b>NB/SQL 17%</span>
-              <span class="oss-streak">ACTIVE DAYS <strong>39 / YR</strong></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Calm Stacked Bands: Real Repos (3-Col) + Real Active/Recent Upstream PRs -->
-        <div class="oss-split" id="oss-repos">
-          <div class="oss-col">
-            <div class="oss-subhead">
-              <span>REPOSITORIES</span>
-              <span class="oss-subhead-meta">OWN · 06</span>
-            </div>
-
-            <div class="oss-repo-grid">
-              <a href="https://github.com/prakharsahup/Cost-Router" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 2h5v3H9v-3z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>Cost-Router</strong>
-                    <span class="or-star">PY</span>
+              <div class="wcf-grid">
+                <div class="job-meta">
+                  <div class="company-lockup">
+                    <span class="company-mark mark-juro" aria-hidden="true">SR</span>
+                    <span class="company-name">Sentrix Robotics Pvt. Ltd.</span>
                   </div>
-                  <p>Cost-aware LLM routing for LangGraph with USD budget ledger.</p>
+                  <h3 class="job-title">AI INTERN</h3>
+                  <div class="job-date">August 2026 — Present</div>
+                  <div class="job-loc">Chennai, India</div>
                 </div>
-              </a>
-
-              <a href="https://github.com/prakharsahup/Cate_Pi" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M6 1h4v4H6V1zM1 6h4v4H1V6zm10 0h4v4h-4V6zM6 11h4v4H6v-4zM5 7.5h6v1H5v-1z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>Cate_Pi</strong>
-                    <span class="or-star">PY</span>
+                <div class="job-copy">
+                  <p>Working as an AI Intern on applied Artificial Intelligence across NLP, Computer Vision, and LLM-driven systems.</p>
+                  <div class="wcf-tags">
+                    <span>Applied AI</span>
+                    <span>Computer Vision</span>
+                    <span>LLM Systems</span>
                   </div>
-                  <p>Contact-aware tactile-expert π-VLA for NVIDIA Isaac Lab.</p>
                 </div>
-              </a>
+              </div>
 
-              <a href="https://github.com/prakharsahup/CocktailFlow" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M2 12h2V6H2v6zm5 0h2V2H7v10zm5 0h2V8h-2v4zM1 13h14v1.5H1V13z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>CocktailFlow</strong>
-                    <span class="or-star">PY</span>
-                  </div>
-                  <p>Voice separation, diarization &amp; conversion pipeline in PyTorch.</p>
-                </div>
-              </a>
-
-              <a href="https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M1 3h6l1 1.5L9 3h6v10H1V3zm2 2v6h10V5H3zm2 2h3v1H5V7zm0 2h6v1H5V9z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>arXiv Search</strong>
-                    <span class="or-star">PY</span>
-                  </div>
-                  <p>Full-stack semantic search engine for ML research papers.</p>
-                </div>
-              </a>
-
-              <a href="https://github.com/prakharsahup/thrift-store" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M2 3h12v10H2V3zm1.5 1.5v7h9v-7h-9zM5 7h4v1.5H5V7zm5 0h1v1.5h-1V7z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>thrift-store</strong>
-                    <span class="or-star">TS</span>
-                  </div>
-                  <p>Baaki.store — Next.js, Supabase &amp; GSAP e-commerce build.</p>
-                </div>
-              </a>
-
-              <a href="https://github.com/prakharsahup/Super-Market-Classification" target="_blank" rel="noreferrer" class="oss-repo">
-                <svg class="or-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-                  <path d="M7 1h2v3h3v2h2v4h-2v2H9v3H7v-3H4v-2H2V6h2V4h3V1zm-1 5v4h4V6H6z" fill="currentColor" />
-                </svg>
-                <div class="or-info">
-                  <div class="or-top">
-                    <strong>SuperMarket CV</strong>
-                    <span class="or-star">PY</span>
-                  </div>
-                  <p>YOLOv8 + DeepSORT + OCR automated fruit checkout billing.</p>
-                </div>
-              </a>
-            </div>
+              <div class="wcf-footer">
+                <button type="button" class="wcf-cta" data-open-case="sentrix" aria-label="Open Sentrix Robotics role brief">
+                  <span>ROLE BRIEF</span>
+                  <span class="pcard-arrow" aria-hidden="true">↗</span>
+                </button>
+                <span class="wcf-span">2026 → NOW</span>
+              </div>
+            </article>
           </div>
 
-          <!-- Right/Band 2: Real Active Open & Recent PRs -->
-          <div class="oss-col">
-            <div class="oss-subhead">
-              <span>OPEN &amp; RECENT UPSTREAM PRs</span>
-              <span class="oss-subhead-meta">LLM-D</span>
-            </div>
+          <!-- Job 2: CAIR, IIT Mandi -->
+          <div class="wt-item is-research">
+            <span class="wt-node" aria-hidden="true"></span>
+            <article class="work-card-fx fx-card" data-fx-card data-open-case="cair">
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
 
-            <div class="oss-releases">
-              <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/276" target="_blank" rel="noreferrer" class="rel-row">
-                <div class="rel-main">
-                  <span class="rel-repo"><small>llm-d-incubation/</small><strong>llm-d-validate</strong></span>
-                  <span class="rel-msg">feat(profiles): add agentgateway mode + smoke job</span>
-                </div>
-                <span class="rel-leader" aria-hidden="true"></span>
-                <div class="rel-meta">
-                  <span class="semver semver-minor"><em class="sv-bump">#276</em></span>
-                  <span class="rel-time">OPEN</span>
-                </div>
-              </a>
+              <div class="wcf-top">
+                <span class="wcf-index">02 // RESEARCH</span>
+                <span class="wcf-status">COMPLETED</span>
+              </div>
 
-              <a href="https://github.com/llm-d-incubation/llm-d-validate/pull/275" target="_blank" rel="noreferrer" class="rel-row">
-                <div class="rel-main">
-                  <span class="rel-repo"><small>llm-d-incubation/</small><strong>llm-d-validate</strong></span>
-                  <span class="rel-msg">feat(verify): skip unreachable ingress + --resume</span>
+              <div class="wcf-grid">
+                <div class="job-meta">
+                  <div class="company-lockup">
+                    <span class="company-mark mark-mono" aria-hidden="true">IIT</span>
+                    <span class="company-name">CAIR, IIT Mandi</span>
+                  </div>
+                  <h3 class="job-title">SUMMER RESEARCH INTERN</h3>
+                  <div class="job-date">Summer 2026</div>
+                  <div class="job-loc">IIT Mandi, India</div>
                 </div>
-                <span class="rel-leader" aria-hidden="true"></span>
-                <div class="rel-meta">
-                  <span class="semver semver-minor"><em class="sv-bump">#275</em></span>
-                  <span class="rel-time">OPEN</span>
+                <div class="job-copy">
+                  <p>Completed a summer research internship at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi, working on research at the intersection of AI and robotics.</p>
+                  <div class="wcf-tags">
+                    <span>AI Research</span>
+                    <span>Robotics</span>
+                    <span>CAIR Lab</span>
+                  </div>
                 </div>
-              </a>
+              </div>
 
-              <a href="https://github.com/llm-d/llm-d-router/pull/5793" target="_blank" rel="noreferrer" class="rel-row">
-                <div class="rel-main">
-                  <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
-                  <span class="rel-msg">sidecar: add POST /drain for pending prefill</span>
-                </div>
-                <span class="rel-leader" aria-hidden="true"></span>
-                <div class="rel-meta">
-                  <span class="semver semver-minor"><em class="sv-bump">#5793</em></span>
-                  <span class="rel-time">OPEN</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/llm-d/llm-d-router/pull/5523" target="_blank" rel="noreferrer" class="rel-row">
-                <div class="rel-main">
-                  <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
-                  <span class="rel-msg">fix(kvevents): preserve residuals for large blocks</span>
-                </div>
-                <span class="rel-leader" aria-hidden="true"></span>
-                <div class="rel-meta">
-                  <span class="semver semver-major"><em class="sv-bump">#5523</em></span>
-                  <span class="rel-time">OPEN</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/llm-d/llm-d-router/pull/5706" target="_blank" rel="noreferrer" class="rel-row">
-                <div class="rel-main">
-                  <span class="rel-repo"><small>llm-d/</small><strong>llm-d-router</strong></span>
-                  <span class="rel-msg">fix(tokenizer): include mm kwargs in media hashes</span>
-                </div>
-                <span class="rel-leader" aria-hidden="true"></span>
-                <div class="rel-meta">
-                  <span class="semver semver-patch"><em class="sv-bump">#5706</em></span>
-                  <span class="rel-time">MERGED</span>
-                </div>
-              </a>
-            </div>
+              <div class="wcf-footer">
+                <button type="button" class="wcf-cta" data-open-case="cair" aria-label="Open CAIR IIT Mandi role brief">
+                  <span>ROLE BRIEF</span>
+                  <span class="pcard-arrow" aria-hidden="true">↗</span>
+                </button>
+                <span class="wcf-span">SUMMER 2026</span>
+              </div>
+            </article>
           </div>
-        </div>
 
-        <!-- Real Merged Upstream PRs Ledger -->
-        <div class="oss-ledger">
-          <div class="oss-subhead">
-            <span>MERGED UPSTREAM PRs</span>
-            <span class="oss-subhead-meta">STATUS</span>
+          <!-- Job 3: Scorp Tech Innovations -->
+          <div class="wt-item">
+            <span class="wt-node" aria-hidden="true"></span>
+            <article class="work-card-fx fx-card" data-fx-card data-open-case="scorp">
+              <span class="pcard-glow" aria-hidden="true"></span>
+              <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
+              <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
+
+              <div class="wcf-top">
+                <span class="wcf-index">03 // ENGINEERING</span>
+                <span class="wcf-status">COMPLETED</span>
+              </div>
+
+              <div class="wcf-grid">
+                <div class="job-meta">
+                  <div class="company-lockup">
+                    <span class="company-mark mark-tred" aria-hidden="true">ST</span>
+                    <span class="company-name">Scorp Tech Innovations Pvt. Ltd.</span>
+                  </div>
+                  <h3 class="job-title">BACKEND INTERN</h3>
+                  <div class="job-date">May 2025 — July 2025</div>
+                  <div class="job-loc">3 Months</div>
+                </div>
+                <div class="job-copy">
+                  <p>Built and supported server-side software and backend workflows during a three-month engineering internship.</p>
+                  <div class="wcf-tags">
+                    <span>Backend</span>
+                    <span>APIs</span>
+                    <span>Server-side</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wcf-footer">
+                <button type="button" class="wcf-cta" data-open-case="scorp" aria-label="Open Scorp Tech Innovations role brief">
+                  <span>ROLE BRIEF</span>
+                  <span class="pcard-arrow" aria-hidden="true">↗</span>
+                </button>
+                <span class="wcf-span">3 MOS · 2025</span>
+              </div>
+            </article>
           </div>
-          <a href="https://github.com/llm-d/llm-d-router/pull/5706" target="_blank" rel="noreferrer" class="ledger-row">
-            <span class="lr-id">#5706</span>
-            <span class="lr-repo">llm-d/llm-d-router</span>
-            <span class="lr-desc">fix(tokenizer): include mm kwargs in estimate media hashes</span>
-            <span class="lr-badge">MERGED</span>
-          </a>
-          <a href="https://github.com/bold-lab-ai/JaxMARL/pull/215" target="_blank" rel="noreferrer" class="ledger-row">
-            <span class="lr-id">#215</span>
-            <span class="lr-repo">bold-lab-ai/JaxMARL</span>
-            <span class="lr-desc">Fix off-by-one episode boundary mask in recurrent Q-learning TD target</span>
-            <span class="lr-badge">MERGED</span>
-          </a>
-          <a href="https://github.com/bold-lab-ai/JaxMARL/pull/205" target="_blank" rel="noreferrer" class="ledger-row">
-            <span class="lr-id">#205</span>
-            <span class="lr-repo">bold-lab-ai/JaxMARL</span>
-            <span class="lr-desc">Fix OvercookedV2 interact wraparound on walkable map edges</span>
-            <span class="lr-badge">MERGED</span>
-          </a>
-          <a href="https://github.com/froth-labs/Avents/pull/22" target="_blank" rel="noreferrer" class="ledger-row">
-            <span class="lr-id">#22</span>
-            <span class="lr-repo">froth-labs/Avents</span>
-            <span class="lr-desc">chore: restructure repository layout into services and tests directories</span>
-            <span class="lr-badge">MERGED</span>
-          </a>
-        </div>
-
-        <div class="oss-terminal-foot">
-          <a href="https://github.com/prakharsahup" target="_blank" rel="noreferrer" class="oss-cd-link">
-            <span class="cd-prompt">&gt;</span> cd github.com/prakharsahup <span aria-hidden="true">↗</span>
-          </a>
-          <span class="oss-demo-note">SYNCED · DEC 2026 · 144 CONTRIBS</span>
         </div>
       </section>
 
-      <!-- ==================== ABOUT ME ==================== -->
+      <!-- ==================== 04: ABOUT ME ==================== -->
       <section class="section about-section" id="about">
         <div class="section-watermark-wrap" aria-hidden="true">
           <div class="section-watermark">ABOUT ME</div>
@@ -974,7 +1139,7 @@
             </svg>
             <h2>ABOUT ME</h2>
           </div>
-          <span class="section-meta-pill">VIT · AI &amp; ML</span>
+          <span class="section-meta-pill">VIT CHENNAI · &apos;28</span>
         </div>
 
         <div class="about-visual-split">
@@ -985,7 +1150,7 @@
             <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
             <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
             <div class="ap-bar ap-bar-modes">
-              <span>PORTRAIT.BIN</span>
+              <span>PORTRAIT</span>
               <div class="pf-modes" role="group" aria-label="Portrait render mode">
                 <button type="button" class="pf-mode-btn is-active" data-pf-mode="dither" aria-pressed="true">DITHER</button>
                 <button type="button" class="pf-mode-btn" data-pf-mode="ascii" aria-pressed="false">ASCII</button>
@@ -994,9 +1159,9 @@
               </div>
             </div>
             <div class="ap-stage" id="portrait-stage">
-              <canvas id="portrait-canvas" aria-label="Portrait of Prakhar Sahu in a bookstore"></canvas>
+              <canvas id="portrait-canvas" aria-label="Portrait of Prakhar Sahu"></canvas>
               <span class="ap-sheen" aria-hidden="true"></span>
-              <div class="ap-hint" id="ap-hint" aria-hidden="true">HOVER TO REVEAL</div>
+              <div class="ap-hint" id="ap-hint" aria-hidden="true">HOVER OR TAP TO REVEAL</div>
             </div>
             <div class="ap-foot">
               <span class="ap-name">PRAKHAR SAHU</span>
@@ -1015,14 +1180,13 @@
 
             <div class="ap-bar">
               <span>BIO.TXT</span>
-              <span>VIT · CHENNAI</span>
+              <span>VIT CHENNAI</span>
             </div>
 
             <div class="about-bio-grid">
               <div class="about-copy">
-                <p>I’m Prakhar Sahu, an AI &amp; Machine Learning undergraduate at <strong>Vellore Institute of Technology</strong> based in Thiruporur, Tamil Nadu.</p>
-                <p>My core interests sit at the intersection of <strong>Natural Language Processing (NLP)</strong>, <strong>Computer Vision</strong>, and <strong>Large Language Models (LLMs)</strong> — combining research curiosity with hands-on systems engineering.</p>
-                <p class="about-note">Swap in your portrait photo and expanded bio notes anytime to make this profile completely yours.</p>
+                <p>I’m an AI &amp; Machine Learning undergraduate at <strong>VIT Chennai</strong>, interested in the systems that make modern AI models useful at scale. My current focus is <strong>LLM inference and AI infrastructure</strong> — especially request routing, KV-cache behavior, distributed serving, and the reliability of model-serving systems.</p>
+                <p>I enjoy learning through open-source contributions, building small systems to understand larger ideas, and testing edge cases rather than stopping at the happy path. I also have experience across robotics research, computer vision, and applied ML.</p>
               </div>
 
               <div class="about-facts">
@@ -1034,7 +1198,7 @@
                 <div class="fact-row">
                   <span class="fact-k">DEGREE</span>
                   <span class="fact-leader" aria-hidden="true"></span>
-                  <strong class="fact-v">BTech AI &amp; ML</strong>
+                  <strong class="fact-v">B.Tech AI &amp; ML</strong>
                 </div>
                 <div class="fact-row">
                   <span class="fact-k">SCHOOL</span>
@@ -1042,47 +1206,28 @@
                   <strong class="fact-v">VIT Chennai</strong>
                 </div>
                 <div class="fact-row">
-                  <span class="fact-k">STACK</span>
+                  <span class="fact-k">GRADUATING</span>
                   <span class="fact-leader" aria-hidden="true"></span>
-                  <strong class="fact-v">Go · K8s · Python</strong>
+                  <strong class="fact-v">2028</strong>
                 </div>
                 <div class="fact-row">
-                  <span class="fact-k">FOCUS</span>
+                  <span class="fact-k">PROFILE</span>
                   <span class="fact-leader" aria-hidden="true"></span>
-                  <strong class="fact-v">LLM Inference</strong>
+                  <a href="./agent.html" class="fact-v pixel-link">/agent.md ↗</a>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- Commented out for now — will rework INTEREST_MATRIX.MAP later
-          <div class="about-artifacts-shell fx-card" data-fx-card>
-            <span class="pcard-glow" aria-hidden="true"></span>
-            <div class="pcard-corner pcard-corner-tl" aria-hidden="true"></div>
-            <div class="pcard-corner pcard-corner-tr" aria-hidden="true"></div>
-            <div class="pcard-corner pcard-corner-bl" aria-hidden="true"></div>
-            <div class="pcard-corner pcard-corner-br" aria-hidden="true"></div>
-            <div class="ap-bar">
-              <span>INTEREST_MATRIX.MAP</span>
-              <span>09 / 09</span>
-            </div>
-            <div class="about-artifacts-grid" id="artifacts-grid" aria-label="Selected interests"></div>
-            <div class="artifacts-readout" id="artifacts-readout" aria-live="polite">
-              <span class="ar-prompt">&gt;</span>
-              <span id="artifacts-readout-text">HOVER A TILE · EXPLORE INTERESTS</span>
-            </div>
-          </div>
-          -->
         </div>
       </section>
     </main>
 
-    <!-- #13 Scroll-Linked Bayer 4×4 Dither Gradient Curtain (Paper -> #0146FC) -->
+    <!-- Scroll-Linked Bayer 4×4 Dither Gradient Curtain -->
     <div class="dither-curtain-wrap" aria-hidden="true">
       <canvas id="dither-curtain-canvas" class="dither-curtain-canvas"></canvas>
     </div>
 
-    <!-- ==================== FOOTER (#contact) ==================== -->
+    <!-- ==================== 05: FOOTER (#contact) ==================== -->
     <footer class="footer" id="contact">
       <div class="footer-band">
         <canvas id="footer-canvas-top" class="footer-dither" aria-hidden="true"></canvas>
@@ -1122,7 +1267,7 @@
       </div>
       <div class="footer-legal">
         <div class="footer-legal-inner">
-          <span>© 2026 PRAKHAR SAHU</span>
+          <span>© 2027 PRAKHAR SAHU</span>
           <span>THIRUPORUR · TAMIL NADU</span>
           <a href="#top" class="footer-top-link">BACK TO TOP ↑</a>
         </div>
@@ -1132,18 +1277,18 @@
     <!-- Floating Cursor Tooltip ("Read more") -->
     <div class="read-more-tip" id="read-more-tip" aria-hidden="true">Read more</div>
 
-    <!-- Floating Speaking Row Preview (with Bayer 8×8 diagonal dither mask) -->
+    <!-- Floating Speaking Row Preview -->
     <div class="speak-preview" id="speak-preview" aria-hidden="true">
       <canvas id="speak-preview-canvas" width="280" height="175"></canvas>
     </div>
 
-    <!-- Retro OS Expanded Case Study Modal -->
+    <!-- Retro OS Expanded Brief Modal -->
     <div class="modal-backdrop" id="modal-backdrop" hidden>
       <div class="os-window" role="dialog" aria-modal="true" aria-labelledby="os-title-text">
         <div class="os-titlebar">
           <div class="os-tb-left">
             <span class="os-tb-dot" id="os-tb-dot">P</span>
-            <span id="os-title-text">DEMO / KVARTER</span>
+            <span id="os-title-text">PROJECT BRIEF</span>
           </div>
           <button type="button" class="os-close" id="os-close" aria-label="Close modal">×</button>
         </div>
@@ -1151,11 +1296,11 @@
           <aside class="os-sidebar">
             <button type="button" class="os-tab active" data-tab="overview">OVERVIEW</button>
             <button type="button" class="os-tab" data-tab="problem">PROBLEM</button>
-            <button type="button" class="os-tab" data-tab="did">WHAT I DID</button>
-            <button type="button" class="os-tab" data-tab="impact">IMPACT</button>
+            <button type="button" class="os-tab" data-tab="did">IMPLEMENTATION</button>
+            <button type="button" class="os-tab" data-tab="impact">VALIDATION</button>
           </aside>
           <div class="os-content">
-            <h3 class="os-h3" id="os-h3">AI-ASSISTED REVIEW FOR CONTRACTS</h3>
+            <h3 class="os-h3" id="os-h3">PROJECT BRIEF</h3>
             <div class="os-meta-grid" id="os-meta-grid"></div>
             <div class="os-panel" id="os-panel"></div>
           </div>

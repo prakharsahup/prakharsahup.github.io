@@ -93,36 +93,38 @@
 
   const weatherBtn = document.getElementById("weather-trigger");
   const weatherTip = document.getElementById("weather-tooltip");
-  weatherBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = weatherTip.hidden;
-    weatherTip.hidden = !open;
-    weatherBtn.setAttribute("aria-expanded", String(open));
-  });
-  document.addEventListener("click", () => {
-    weatherTip.hidden = true;
-    weatherBtn.setAttribute("aria-expanded", "false");
-  });
+  if (weatherBtn && weatherTip) {
+    weatherBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = weatherTip.hidden;
+      weatherTip.hidden = !open;
+      weatherBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", () => {
+      weatherTip.hidden = true;
+      weatherBtn.setAttribute("aria-expanded", "false");
+    });
 
-  fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=12.7250&longitude=80.1880&current=weather_code,is_day,precipitation,temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&timezone=Asia/Kolkata"
-  )
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!data?.current) return;
-      const c = data.current;
-      const code = c.weather_code;
-      const label =
-        code === 0 ? "CLEAR" : code < 4 ? "CLOUDY" : code < 70 ? "RAINY" : "OVERCAST";
-      const tod = c.is_day ? "TODAY" : "TONIGHT";
-      document.getElementById("weather-phrase").textContent = `${label} ${tod}`;
-      document.getElementById("wt-cond").textContent = `${label} · ${Math.round(c.temperature_2m)}°C`;
-      document.getElementById("wt-feels").textContent = `${Math.round(c.apparent_temperature)}°C`;
-      document.getElementById("wt-hum").textContent = `${c.relative_humidity_2m}%`;
-      document.getElementById("wt-wind").textContent = `${Math.round(c.wind_speed_10m)} KM/H`;
-      document.getElementById("wt-precip").textContent = `${Number(c.precipitation).toFixed(1)} MM`;
-    })
-    .catch(() => {});
+    fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=12.7250&longitude=80.1880&current=weather_code,is_day,precipitation,temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&timezone=Asia/Kolkata"
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.current) return;
+        const c = data.current;
+        const code = c.weather_code;
+        const label =
+          code === 0 ? "CLEAR" : code < 4 ? "CLOUDY" : code < 70 ? "RAINY" : "OVERCAST";
+        const tod = c.is_day ? "TODAY" : "TONIGHT";
+        document.getElementById("weather-phrase").textContent = `${label} ${tod}`;
+        document.getElementById("wt-cond").textContent = `${label} · ${Math.round(c.temperature_2m)}°C`;
+        document.getElementById("wt-feels").textContent = `${Math.round(c.apparent_temperature)}°C`;
+        document.getElementById("wt-hum").textContent = `${c.relative_humidity_2m}%`;
+        document.getElementById("wt-wind").textContent = `${Math.round(c.wind_speed_10m)} KM/H`;
+        document.getElementById("wt-precip").textContent = `${Number(c.precipitation).toFixed(1)} MM`;
+      })
+      .catch(() => {});
+  }
 
   /* =========================================================
      2. BAYER 4×4 ORDERED DITHERED CLOUD SHADER (Wordmark + Footer)
@@ -374,7 +376,8 @@
 
   const P_W = 360;
   const P_H = 440;
-  let pMode = "dither";
+  const portraitCanHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let pMode = portraitCanHover ? "dither" : "raw";
   let pFullCrop = false;
   let pDecoded = false;
   let pInView = false;
@@ -848,16 +851,21 @@
   }
 
   // Mode buttons: DITHER / ASCII / DOTS / RAW
+  function syncPortraitModeButtons() {
+    pModeBtns.forEach((b) => {
+      const active = b.dataset.pfMode === pMode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (pHint) pHint.classList.toggle("is-hidden", pMode === "raw");
+  }
+  syncPortraitModeButtons();
+
   pModeBtns.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       pMode = btn.dataset.pfMode;
-      pModeBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      if (pHint) pHint.classList.toggle("is-hidden", pMode === "raw");
+      syncPortraitModeButtons();
       if (pMode === "raw") {
         pLens.active = false;
         pLens.tr = 0;
@@ -1012,29 +1020,29 @@
     sentrix: {
       bar: "WORK / SENTRIX ROBOTICS PVT. LTD.",
       title: "AI INTERN · SENTRIX ROBOTICS",
-      year: "2026 — Present",
+      year: "Aug 2026 — Present",
       context: "AI Intern",
       collab: "Applied AI Team",
-      tools: "NLP, CV, LLMs",
+      tools: "Applied AI, CV, LLMs",
       tabs: {
-        overview: "Currently working as an AI Intern at Sentrix Robotics Pvt. Ltd. in Chennai, contributing to applied Artificial Intelligence systems across robotics and intelligent software.",
-        problem: "Translating research-grade NLP, Computer Vision, and LLM capabilities into reliable pipelines that operate under real-world constraints.",
-        did: "Working across applied NLP, Computer Vision, and LLM-driven system workflows. (Expand with concrete shipped deliverables anytime.)",
-        impact: "Active role — August 2026 to Present in Chennai, India.",
+        overview: "AI Intern at Sentrix Robotics Pvt. Ltd. in Chennai, focusing on applied Artificial Intelligence across NLP, Computer Vision, and LLM-driven systems.",
+        problem: "Translating NLP, Computer Vision, and LLM methods into dependable pipelines under real-world constraints.",
+        did: "Contributing to applied AI work across NLP, Computer Vision, and LLM-driven systems.",
+        impact: "Ongoing role since August 2026 in Chennai, India.",
       },
     },
     cair: {
       bar: "WORK / CAIR, IIT MANDI",
       title: "SUMMER RESEARCH INTERN · CAIR",
-      year: "2026 — Present",
+      year: "Summer 2026",
       context: "Summer Research Intern",
       collab: "CAIR Lab, IIT Mandi",
       tools: "AI & Robotics Research",
       tabs: {
-        overview: "Summer Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi.",
-        problem: "Exploratory research project details will be published once milestones are ready to share.",
-        did: "Researching at the intersection of AI and robotics inside CAIR, IIT Mandi.",
-        impact: "Reach out directly via prakhar.sahu.2701@gmail.com for more context on this work.",
+        overview: "Completed a summer research internship at the Centre for Artificial Intelligence and Robotics (CAIR), Indian Institute of Technology Mandi.",
+        problem: "Investigating research problems at the intersection of artificial intelligence and robotics within the CAIR lab.",
+        did: "Conducted applied research and experimentation with the CAIR group during Summer 2026.",
+        impact: "Completed internship at IIT Mandi. For non-confidential context, reach out at prakhar.sahu.2701@gmail.com.",
       },
     },
     scorp: {
@@ -1045,10 +1053,10 @@
       collab: "Engineering Team",
       tools: "Server-side Systems",
       tabs: {
-        overview: "Worked as a Backend Intern at Scorp Tech Innovations Pvt. Ltd. for three months, building and supporting production server-side software.",
-        problem: "Supporting dependable backend workflows, APIs, and internal data processing paths.",
-        did: "Built and maintained server-side services and backend workflow integrations across the engineering stack.",
-        impact: "Strengthened practical foundations in backend reliability and production software delivery.",
+        overview: "Backend Intern at Scorp Tech Innovations Pvt. Ltd. for three months, building and supporting server-side software and backend workflows.",
+        problem: "Supporting reliable backend APIs, services, and internal workflow paths.",
+        did: "Built and maintained server-side software and backend workflows alongside the engineering team.",
+        impact: "Completed three-month internship (May – July 2025).",
       },
     },
     "cost-router": {
@@ -1059,24 +1067,24 @@
       collab: "Solo Build",
       tools: "Python, LangGraph, SQLite",
       tabs: {
-        overview: "Cost-aware LLM routing for LangGraph agents. Routes every agent step to a cheap or expensive model based on task difficulty and remaining budget.",
-        problem: "Sending every agent step to frontier models inflates inference spend, while blind cheap routing fails on complex reasoning and malformed structured outputs.",
-        did: "Built a heuristic difficulty scorer (prompt length, reasoning cues, historical failure rates), a thread-safe USD budget ledger with soft/hard-stop modes, retry-escalate fallback, SQLite audit logging, and a 3-condition Pareto benchmark harness.",
-        impact: "View the full source and benchmark harness at github.com/prakharsahup/Cost-Router.",
+        overview: "A cost-aware router for LangGraph agents. It estimates task complexity for each agent step, selects a model tier according to routing policy and remaining USD budget, and records decisions for inspection.",
+        problem: "Sending every agent step to expensive frontier models drives up inference spend, while routing everything to smaller models risks failures on complex reasoning or malformed structured outputs.",
+        did: "Implemented a heuristic difficulty scorer, a thread-safe USD budget ledger with soft-stop and hard-stop modes, retry/escalate fallback for malformed outputs, SQLite decision logging, and a 3-condition Pareto benchmark harness.",
+        impact: "Source code, tests, and benchmark harness: https://github.com/prakharsahup/Cost-Router",
       },
     },
     "cate-pi": {
       bar: "GITHUB / PRAKHARSAHUP/CATE_PI",
       title: "CATE-π · TACTILE-EXPERT π-VLA",
       year: "2026",
-      context: "Open Source · Robotics",
+      context: "Open Source · Robotics Research",
       collab: "Solo Research Build",
       tools: "Python, NVIDIA Isaac Lab",
       tabs: {
-        overview: "Contact-Aware Tactile-Expert π-VLA uniting PaliGemma π0, Tactile-VLA, and TacVLA contact gating inside NVIDIA Isaac Lab.",
-        problem: "Dexterous manipulation requires force sensitivity during contact, but raw tactile tokens inject noise during free-space approach phases.",
-        did: "Integrated a spatio-temporal tactile encoder, continuous [position, force] action expert, Chain-of-Thought failure recovery head, and attention-level contact gating.",
-        impact: "Source and architecture docs at github.com/prakharsahup/Cate_Pi.",
+        overview: "Exploring a vision-language-action (VLA) policy that uses tactile/contact feedback to improve robot manipulation when an object is touched or grasped.",
+        problem: "Force sensitivity matters during object contact, but raw tactile tokens can add noise during free-space approach phases.",
+        did: "Integrated PaliGemma π0 with a spatio-temporal tactile encoder, continuous [position, force] action expert, Chain-of-Thought failure recovery head, and TacVLA-style contact gating in NVIDIA Isaac Lab.",
+        impact: "Active research repository: https://github.com/prakharsahup/Cate_Pi",
       },
     },
     cocktailflow: {
@@ -1087,24 +1095,24 @@
       collab: "Solo Build",
       tools: "Python, PyTorch, Streamlit",
       tabs: {
-        overview: "A three-stage deep-learning pipeline solving the cocktail party problem: separate overlapping voices, diarize who spoke when, and convert voice — trainable on a CPU.",
-        problem: "Multi-speaker recordings tangle overlapping speech waveforms, making transcription and speaker conversion fragile without modular separation.",
-        did: "Built the end-to-end 16 kHz mono PyTorch pipeline with an interactive Streamlit demo and automated test suite (39 passing tests).",
-        impact: "Explore the code and demo at github.com/prakharsahup/CocktailFlow.",
+        overview: "Three-stage PyTorch pipeline addressing the cocktail party problem: audio input → speaker separation → diarization (who spoke when) → voice conversion, wrapped in a Streamlit demo.",
+        problem: "Overlapping speech makes downstream transcription and voice conversion unreliable unless speakers are separated and segmented first.",
+        did: "Built the end-to-end 16 kHz mono pipeline trainable on CPU, an interactive Streamlit demo, and an automated pytest suite (39 tests across pipeline stages and interfaces).",
+        impact: "Source code and test suite: https://github.com/prakharsahup/CocktailFlow",
       },
     },
     "arxiv-search": {
       bar: "GITHUB / SEMANTIC-SEARCH-ENGINE",
       title: "ARXIV SEMANTIC SEARCH ENGINE",
       year: "2026",
-      context: "Open Source · NLP",
+      context: "Open Source · Retrieval",
       collab: "Solo Build",
       tools: "Python, Embeddings, NLP",
       tabs: {
-        overview: "A full-stack, domain-specific semantic search engine designed to explore and discover academic machine learning papers from arXiv.",
-        problem: "Keyword matching misses relevant research when papers describe the same concept with different terminology.",
-        did: "Indexed arXiv ML paper semantics using dense transformer embeddings so intent-level queries like \"robots that learn\" surface RL robotics papers.",
-        impact: "Full repository at github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers.",
+        overview: "Search for machine-learning papers from arXiv by describing an idea or research question instead of guessing exact title keywords.",
+        problem: "Keyword matching misses relevant papers when authors use different terminology for the same concept.",
+        did: "Built an embedding-based indexing and similarity retrieval pipeline for arXiv ML papers to surface results by semantic intent.",
+        impact: "Source code: https://github.com/prakharsahup/Semantic-Search-Engine-for-Research-Papers",
       },
     },
     kvarter: {
@@ -1343,31 +1351,31 @@
     });
   }
 
-  // arXiv Semantic Search interactive query preset switcher
+  // arXiv Semantic Search interactive query preset switcher (illustrative only)
   const arxivBtns = Array.from(document.querySelectorAll(".quant-switch .q-btn[data-query]"));
   const ARXIV_QUERIES = {
     rl: {
       q: '"robots that learn"',
       rows: [
-        ["Reinforcement Learning for Locomotion", "94%", "0.94"],
-        ["Sim-to-Real Policy Transfer", "86%", "0.86"],
-        ["Dexterous Manipulation via RL", "79%", "0.79"],
+        ["Reinforcement Learning for Locomotion", "94%", "demo"],
+        ["Sim-to-Real Policy Transfer", "86%", "demo"],
+        ["Dexterous Manipulation via RL", "79%", "demo"],
       ],
     },
     kv: {
       q: '"fast llm prefix cache"',
       rows: [
-        ["PagedAttention & KV Memory Mgmt", "95%", "0.95"],
-        ["Radix-Tree Prefix Sharing in Serving", "90%", "0.90"],
-        ["Disaggregated Prefill/Decode Routing", "84%", "0.84"],
+        ["PagedAttention & KV Memory Mgmt", "95%", "demo"],
+        ["Radix-Tree Prefix Sharing in Serving", "90%", "demo"],
+        ["Disaggregated Prefill/Decode Routing", "84%", "demo"],
       ],
     },
     vla: {
       q: '"tactile robotic grasp"',
       rows: [
-        ["Contact-Aware Tactile VLA Models", "96%", "0.96"],
-        ["Flow-Matching Action Experts (π0)", "89%", "0.89"],
-        ["Force-Guided Failure Recovery", "81%", "0.81"],
+        ["Contact-Aware Tactile VLA Models", "96%", "demo"],
+        ["Flow-Matching Action Experts (π0)", "89%", "demo"],
+        ["Force-Guided Failure Recovery", "81%", "demo"],
       ],
     },
   };
@@ -1415,15 +1423,19 @@
   }
 
   function hydrateGitHubSection() {
-    if (!GH_DATA) return;
+    const syncMeta = document.getElementById("oss-sync-meta");
+    if (!GH_DATA) {
+      if (syncMeta) syncMeta.textContent = "SNAPSHOT FALLBACK · LIVE DATA UNAVAILABLE";
+      return;
+    }
 
-    // 1) Stat cards
+    // 1) Stat cards (explicitly labeled as all-repo totals)
     if (GH_DATA.stats) {
       const statMap = {
         "PUBLIC REPOS": GH_DATA.stats.publicRepos,
-        "MERGED PRs": GH_DATA.stats.mergedPrs,
-        "OPEN PRs": GH_DATA.stats.openPrs,
-        "CONTRIBS / YR": GH_DATA.stats.contributionsYear,
+        "MERGED PRs (ALL)": GH_DATA.stats.mergedPrs,
+        "OPEN PRs (ALL)": GH_DATA.stats.openPrs,
+        "CONTRIBS (1 YR)": GH_DATA.stats.contributionsYear,
       };
       document.querySelectorAll(".oss-stat").forEach((el) => {
         const key = el.querySelector("span")?.textContent?.trim();
@@ -1524,10 +1536,14 @@
       }
     }
 
-    // 6) Footer sync badge
+    // 6) Footer sync badge & dashboard sync timestamp
+    const endDate = GH_DATA.contributions?.endDate || GH_DATA.syncedLabel;
+    if (syncMeta && endDate) {
+      syncMeta.textContent = `LAST SYNCED · ${endDate}`;
+    }
     const note = document.querySelector(".oss-demo-note");
-    if (note && GH_DATA.syncedLabel && GH_DATA.stats?.contributionsYear !== undefined) {
-      note.textContent = `SYNCED · ${GH_DATA.syncedLabel} · ${GH_DATA.stats.contributionsYear} CONTRIBS`;
+    if (note && endDate && GH_DATA.stats?.contributionsYear !== undefined) {
+      note.textContent = `SYNCED · ${endDate} · ${GH_DATA.stats.contributionsYear} CONTRIBS (1 YR)`;
     }
   }
 
